@@ -1,66 +1,224 @@
-# Home Lab Network Architecture
+# Phase 03 – SSL/TLS Certificate Remediation
 
-## Overview
+## Objective
 
-The cybersecurity home lab was designed using VMware Workstation with separate NAT and host-only network interfaces.
+Establish trusted HTTPS access to the Wazuh Dashboard without browser certificate warnings.
 
-This architecture provides internet connectivity for system updates while allowing security monitoring traffic to travel over an isolated virtual network.
+## Initial Issue
 
-## Network Topology
+Accessing the Wazuh Dashboard from Google Chrome returned:
 
-```mermaid
-flowchart TD
-    HOST["Physical Windows Host<br/>192.168.168.1"]
-    VMNET["VMnet1 Host-Only Network<br/>192.168.168.0/24"]
-    WAZUH["Wazuh OVA<br/>192.168.168.10"]
-    WIN["WIN11-HELPDESK<br/>Wazuh Agent"]
-    KALI["Kali Linux<br/>Planned Integration"]
-    NAT["VMware NAT Network"]
-    INTERNET["Internet / Updates"]
-
-    HOST -->|HTTPS 443| VMNET
-    WIN -->|TCP 1514 and 1515| VMNET
-    VMNET --> WAZUH
-    KALI -.->|Planned| VMNET
-    WAZUH --> NAT
-    WIN --> NAT
-    NAT --> INTERNET
+```text
+NET::ERR_CERT_AUTHORITY_INVALID
 ```
 
-## Network Interfaces
+Further investigation identified a separate certificate identity issue: the original dashboard certificate did not include the Wazuh host-only IP address in its Subject Alternative Name.
 
-| System | Interface | Network Type | Address |
-|---|---|---|---|
-| Wazuh OVA | eth0 | NAT | 192.168.77.131 |
-| Wazuh OVA | eth1 | Host-only | 192.168.168.10 |
-| Windows Host | VMnet1 | Host-only | 192.168.168.1 |
-| Windows VM | Primary adapter | NAT | DHCP |
-| Windows VM | Secondary adapter | Host-only | VMnet1 subnet |
+## Root Cause Analysis
 
-The Wazuh NAT address shown above was observed during the original configuration and may change if assigned through DHCP.
+Two certificate validation problems were identified:
 
-## Communication Ports
+1. The original certificate authority was not trusted by the Windows host.
+2. The original dashboard certificate was not valid for the selected host-only IP address.
 
-| Port | Protocol | Purpose |
-|---|---|---|
-| 443 | TCP | Wazuh Dashboard |
-| 1514 | TCP | Agent communication |
-| 1515 | TCP | Agent enrollment |
-| 22 | TCP | SSH and SCP administration |
+The original certificate SAN included 127.0.0.1 rather than the intended dashboard address of 192.168.168.10.
 
-## Security Design Decisions
+## Step 1 – Inspect the Existing Certificate
 
-- NAT provides internet connectivity without requiring bridged networking.
-- Host-only networking provides a private communication path between lab systems.
-- A static manager address prevents endpoint communication failures caused by address changes.
-- HTTPS protects dashboard communication.
-- Endpoint monitoring traffic is directed toward the manager's host-only address.
+```bash
+sudo openssl x509 \
+-in /etc/wazuh-dashboard/certs/wazuh-dashboard.pem \
+-noout -subject -issuer -dates -ext subjectAltName
+```
+
+Certificate IP verification was also performed.
+
+The original certificate chain could be validated against its CA, but IP identity verification failed.
+
+## Step 2 – Back Up Existing Configuration
+
+The original dashboard certificates and configuration were backed up under:
+
+```text
+/root/wazuh-dashboard-backup/
+```
+
+The backup directory was restricted to root access.
+
+This provided a rollback path before replacing the browser-facing certificate.
+
+## Step 3 – Create a Dedicated Certificate Authority
+
+A dedicated private Certificate Authority was generated using OpenSSL.
+
+CA details:
+
+| Attribute | Value |
+|---|---|
+| Common Name | Wazuh Lab Root CA |
+| Organization | HomeLab |
+| Key algorithm | RSA |
+| Key size | 4096 bits |
+| Validity | Approximately 10 years |
+| Basic constraints | CA:TRUE, pathlen:0 |
+| Key usage | Certificate signing and CRL signing |
+
+The public CA certificate and private signing key were stored in a protected server directory.
+
+## Step 4 – Generate a New Dashboard Certificate
+
+A new RSA 2048-bit dashboard private key and certificate signing request were generated.
+
+The following certificate extension configuration illustrates the implemented identity and usage settings:
+
+```ini
+basicConstraints = critical,CA:FALSE
+keyUsage = critical,digitalSignature,keyEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = IP:192.168.168.10,IP:127.0.0.1,DNS:wazuh-dashboard
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid,issuer
+```
+
+The dashboard certificate was signed by the dedicated private CA with a validity period of 365 days.
+
+## Step 5 – Validate the New Certificate
+
+```bash
+sudo openssl verify \
+-CAfile /root/wazuh-dashboard-tls/lab-ca.pem \
+-purpose sslserver \
+-verify_ip 192.168.168.10 \
+/root/wazuh-dashboard-tls/dashboard.pem
+```
+
+The certificate passed chain, server-purpose and IP identity validation.
+
+## Step 6 – Install the Dashboard Certificate
+
+The new certificate and private key were installed at:
+
+```text
+/etc/wazuh-dashboard/certs/lab-dashboard.pem
+/etc/wazuh-dashboard/certs/lab-dashboard-key.pem
+```
+
+Ownership was assigned to wazuh-dashboard and file permissions were restricted to mode 400.
+
+The following settings were updated in:
+
+```text
+/etc/wazuh-dashboard/opensearch_dashboards.yml
+```
+
+```yaml
+server.ssl.certificate: "/etc/wazuh-dashboard/certs/lab-dashboard.pem"
+server.ssl.key: "/etc/wazuh-dashboard/certs/lab-dashboard-key.pem"
+```
+
+The original internal Wazuh certificate trust configuration was preserved.
+
+## Step 7 – Restart and Validate the Dashboard
+
+```bash
+sudo systemctl restart wazuh-dashboard
+sudo systemctl is-active wazuh-dashboard
+```
+
+The HTTPS listener was verified.
+
+```bash
+sudo ss -lntp | grep ':443'
+```
+
+Server-side HTTPS validation:
+
+```bash
+sudo curl --cacert /root/wazuh-dashboard-tls/lab-ca.pem \
+-I https://192.168.168.10
+```
+
+Observed response:
+
+```text
+HTTP/1.1 302 Found
+location: /app/login?
+```
+
+This confirmed that the HTTPS server was responding with a valid certificate for the intended address.
+
+## Step 8 – Configure Windows Certificate Trust
+
+The public CA certificate was exported in DER format and securely transferred to the physical Windows host using SCP.
+
+The SSH host fingerprint was checked as part of the secure transfer procedure.
+
+The public certificate was imported into the current user's trusted root certificate store.
+
+```powershell
+Import-Certificate `
+-FilePath "$env:USERPROFILE\Downloads\wazuh-lab-ca.cer" `
+-CertStoreLocation Cert:\CurrentUser\Root
+```
+
+Certificate installation was verified using:
+
+```powershell
+Get-ChildItem Cert:\CurrentUser\Root |
+Where-Object {$_.Subject -like "*Wazuh Lab Root CA*"} |
+Format-List Subject,Issuer,Thumbprint,NotBefore,NotAfter
+```
+
+## Step 9 – Resolve the Windows Revocation Check Issue
+
+Windows curl returned:
+
+```text
+CRYPT_E_NO_REVOCATION_CHECK (0x80092012)
+```
+
+The dedicated lab CA did not provide certificate revocation information through CRL or OCSP infrastructure.
+
+Testing was performed using:
+
+```powershell
+curl.exe --ssl-revoke-best-effort -I https://192.168.168.10
+```
+
+This accommodated unavailable revocation information for the individual test without globally disabling certificate validation.
+
+Trusted dashboard access was subsequently reported as working.
+
+## Certificate Lifecycle
+
+| Certificate | Expiration |
+|---|---|
+| Dashboard certificate | November 29, 2027 |
+| Lab Root CA | November 26, 2036 |
 
 ## Security Limitations
 
-- Host-only networking does not isolate the VMs from the physical host.
-- The Wazuh Manager was observed listening on all interfaces for ports 1514 and 1515.
-- Interface-specific firewall restrictions remain a future hardening task.
-- NAT connectivity remains available for authorized software downloads and updates.
+- Certificate revocation infrastructure has not been implemented.
+- The private CA signing key requires secure storage.
+- The dashboard certificate must be renewed before expiration.
+- This configuration represents an isolated lab implementation rather than a production PKI deployment.
 
-[Return to Project Overview](../README.md)
+## Project Evidence
+
+Add sanitized screenshots showing:
+
+- Original browser certificate error
+- Original certificate SAN
+- Successful certificate verification
+- Windows trusted root certificate entry
+- Secure dashboard access
+
+## Outcome
+
+Trusted HTTPS communication was established while preserving the original internal Wazuh certificate infrastructure.
+
+## Lessons Learned
+
+Certificate validation involves more than encryption. It also requires certificate chain trust, server identity verification, validity checks and appropriate certificate lifecycle management.
+
+[Previous: Network Configuration](02-network-configuration.md) | [Next: Windows Agent Installation](04-windows-agent-installation.md)
