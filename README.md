@@ -1,115 +1,21 @@
 # Wazuh SIEM/XDR – Windows Endpoint Security Monitoring
 
-## Project Overview
+## 1. Project Overview
 
-This project demonstrates the implementation of a Security Operations Center (SOC) home lab using Wazuh SIEM/XDR, VMware Workstation and Windows 11.
+This project demonstrates the deployment and configuration of a Wazuh SIEM/XDR solution within a virtualized cybersecurity home lab using VMware Workstation.
 
-The objective was to establish a centralized security monitoring environment capable of collecting, analyzing and detecting security events from a Windows endpoint.
+The primary objective was to integrate a Windows 11 endpoint with a Wazuh Manager, establish secure communication, collect Windows security events and validate threat detection through simulated authentication failures.
 
-Throughout the project, I implemented network segmentation, configured secure dashboard access, deployed a Windows security agent, troubleshot enrollment failures and validated Windows authentication monitoring.
+The project also involved troubleshooting network connectivity, Windows service permissions, agent enrollment failures, SSL/TLS certificates and Windows security auditing.
 
-## Project Status
+## 2. References
 
-**Operational — Windows endpoint monitoring established.**
-
-## Objectives
-
-- Deploy a centralized Wazuh SIEM/XDR environment.
-- Establish isolated communication between virtual machines.
-- Implement trusted SSL/TLS dashboard access.
-- Deploy and register a Wazuh Windows agent.
-- Collect Windows security telemetry.
-- Detect and investigate failed authentication events.
-- Apply structured troubleshooting and root cause analysis.
-
-## Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Wazuh SIEM/XDR | Centralized security monitoring |
-| VMware Workstation | Virtualization and network segmentation |
-| Windows 11 | Monitored endpoint |
-| Linux | Wazuh server environment |
-| PowerShell | Windows administration |
-| Bash | Linux administration |
-| OpenSSL | Certificate generation and validation |
-| Windows Event Viewer | Security event analysis |
-| Kali Linux | Planned security simulations |
-
-## Lab Architecture
-
-The environment uses NAT networking for internet connectivity and host-only networking for isolated security monitoring.
-
-| System | Role | IP Address |
-|---|---|---|
-| Physical Windows Host | SOC analyst workstation | 192.168.168.1 |
-| Wazuh OVA | SIEM/XDR server | 192.168.168.10 |
-| WIN11-HELPDESK | Monitored endpoint | VMnet1 subnet |
-| Kali Linux | Future security testing | Pending integration |
-
-See the [Network Architecture](architecture/network-diagram.md) for additional details.
-
-## Project Documentation
-
-| Phase | Documentation |
-|---|---|
-| 01 | [Wazuh Server Setup](documentation/01-wazuh-server-setup.md) |
-| 02 | [Network Configuration](documentation/02-network-configuration.md) |
-| 03 | [SSL/TLS Certificate Remediation](documentation/03-ssl-tls-remediation.md) |
-| 04 | [Windows Agent Installation](documentation/04-windows-agent-installation.md) |
-| 05 | [Agent Troubleshooting](documentation/05-agent-troubleshooting.md) |
-| 06 | [Authentication Monitoring](documentation/06-authentication-monitoring.md) |
-
-## Security Monitoring Use Case
-
-The initial detection scenario involved generating a failed Windows authentication attempt and investigating the corresponding Windows Security Event ID 4625 using Wazuh.
-
-This exercise demonstrated the workflow of endpoint event generation, security log collection, centralized analysis and alert investigation.
-
-See [Authentication Monitoring](documentation/06-authentication-monitoring.md).
-
-## Challenges Resolved
-
-| Challenge | Resolution |
-|---|---|
-| Dashboard SSL/TLS trust error | Created a dedicated Certificate Authority and trusted dashboard certificate |
-| Certificate IP address mismatch | Configured the appropriate Subject Alternative Name |
-| Windows service permission error | Used elevated PowerShell |
-| Agent enrollment failure | Corrected the configured Wazuh Manager IP address |
-| Authentication monitoring issue | Investigated Windows audit policies and security event logs |
-| Audit policy command error | Corrected PowerShell command syntax |
-
-## Skills Demonstrated
-
-- SIEM/XDR administration
-- Endpoint security monitoring
-- Security log analysis
-- Network segmentation
-- TCP/IP troubleshooting
-- Public Key Infrastructure
-- Windows and Linux administration
-- Root cause analysis
-- Security alert investigation
-- Configuration management and recovery planning
-
-## Future Enhancements
-
-- [ ] Microsoft Sysmon integration
-- [ ] Microsoft Defender monitoring
-- [ ] Advanced PowerShell logging
-- [ ] File Integrity Monitoring
-- [ ] Vulnerability detection
-- [ ] Custom detection rules
-- [ ] Controlled security simulations
-- [ ] MITRE ATT&CK mapping
-- [ ] Incident investigation reports
-
-## References
-
-- [Wazuh Documentation](https://documentation.wazuh.com/)
-- [Microsoft Security Auditing](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/)
-- [MITRE ATT&CK](https://attack.mitre.org/)
+- [Wazuh Official Documentation](https://documentation.wazuh.com/)
+- [Wazuh Windows Agent Installation](https://documentation.wazuh.com/current/installation-guide/wazuh-agent/wazuh-agent-package-windows.html)
+- [Wazuh Windows Deployment Variables](https://documentation.wazuh.com/current/user-manual/agent/agent-enrollment/deployment-variables/deployment-variables-windows.html)
+- [Microsoft Windows Security Auditing – Event ID 4625](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625)
+- [MITRE ATT&CK Framework](https://attack.mitre.org/)
 
 ## Disclaimer
 
-This project was conducted in an authorized cybersecurity home lab for educational purposes, defensive security monitoring and professional development.
+This project was conducted within an authorized cybersecurity home lab for educational purposes, defensive security monitoring and professional development.
