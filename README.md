@@ -1,224 +1,115 @@
-# Phase 03 – SSL/TLS Certificate Remediation
+# Wazuh SIEM/XDR – Windows Endpoint Security Monitoring
 
-## Objective
+## Project Overview
 
-Establish trusted HTTPS access to the Wazuh Dashboard without browser certificate warnings.
+This project demonstrates the implementation of a Security Operations Center (SOC) home lab using Wazuh SIEM/XDR, VMware Workstation and Windows 11.
 
-## Initial Issue
+The objective was to establish a centralized security monitoring environment capable of collecting, analyzing and detecting security events from a Windows endpoint.
 
-Accessing the Wazuh Dashboard from Google Chrome returned:
+Throughout the project, I implemented network segmentation, configured secure dashboard access, deployed a Windows security agent, troubleshot enrollment failures and validated Windows authentication monitoring.
 
-```text
-NET::ERR_CERT_AUTHORITY_INVALID
-```
+## Project Status
 
-Further investigation identified a separate certificate identity issue: the original dashboard certificate did not include the Wazuh host-only IP address in its Subject Alternative Name.
+**Operational — Windows endpoint monitoring established.**
 
-## Root Cause Analysis
+## Objectives
 
-Two certificate validation problems were identified:
+- Deploy a centralized Wazuh SIEM/XDR environment.
+- Establish isolated communication between virtual machines.
+- Implement trusted SSL/TLS dashboard access.
+- Deploy and register a Wazuh Windows agent.
+- Collect Windows security telemetry.
+- Detect and investigate failed authentication events.
+- Apply structured troubleshooting and root cause analysis.
 
-1. The original certificate authority was not trusted by the Windows host.
-2. The original dashboard certificate was not valid for the selected host-only IP address.
+## Technologies Used
 
-The original certificate SAN included 127.0.0.1 rather than the intended dashboard address of 192.168.168.10.
-
-## Step 1 – Inspect the Existing Certificate
-
-```bash
-sudo openssl x509 \
--in /etc/wazuh-dashboard/certs/wazuh-dashboard.pem \
--noout -subject -issuer -dates -ext subjectAltName
-```
-
-Certificate IP verification was also performed.
-
-The original certificate chain could be validated against its CA, but IP identity verification failed.
-
-## Step 2 – Back Up Existing Configuration
-
-The original dashboard certificates and configuration were backed up under:
-
-```text
-/root/wazuh-dashboard-backup/
-```
-
-The backup directory was restricted to root access.
-
-This provided a rollback path before replacing the browser-facing certificate.
-
-## Step 3 – Create a Dedicated Certificate Authority
-
-A dedicated private Certificate Authority was generated using OpenSSL.
-
-CA details:
-
-| Attribute | Value |
+| Technology | Purpose |
 |---|---|
-| Common Name | Wazuh Lab Root CA |
-| Organization | HomeLab |
-| Key algorithm | RSA |
-| Key size | 4096 bits |
-| Validity | Approximately 10 years |
-| Basic constraints | CA:TRUE, pathlen:0 |
-| Key usage | Certificate signing and CRL signing |
+| Wazuh SIEM/XDR | Centralized security monitoring |
+| VMware Workstation | Virtualization and network segmentation |
+| Windows 11 | Monitored endpoint |
+| Linux | Wazuh server environment |
+| PowerShell | Windows administration |
+| Bash | Linux administration |
+| OpenSSL | Certificate generation and validation |
+| Windows Event Viewer | Security event analysis |
+| Kali Linux | Planned security simulations |
 
-The public CA certificate and private signing key were stored in a protected server directory.
+## Lab Architecture
 
-## Step 4 – Generate a New Dashboard Certificate
+The environment uses NAT networking for internet connectivity and host-only networking for isolated security monitoring.
 
-A new RSA 2048-bit dashboard private key and certificate signing request were generated.
+| System | Role | IP Address |
+|---|---|---|
+| Physical Windows Host | SOC analyst workstation | 192.168.168.1 |
+| Wazuh OVA | SIEM/XDR server | 192.168.168.10 |
+| WIN11-HELPDESK | Monitored endpoint | VMnet1 subnet |
+| Kali Linux | Future security testing | Pending integration |
 
-The following certificate extension configuration illustrates the implemented identity and usage settings:
+See the [Network Architecture](architecture/network-diagram.md) for additional details.
 
-```ini
-basicConstraints = critical,CA:FALSE
-keyUsage = critical,digitalSignature,keyEncipherment
-extendedKeyUsage = serverAuth
-subjectAltName = IP:192.168.168.10,IP:127.0.0.1,DNS:wazuh-dashboard
-subjectKeyIdentifier = hash
-authorityKeyIdentifier = keyid,issuer
-```
+## Project Documentation
 
-The dashboard certificate was signed by the dedicated private CA with a validity period of 365 days.
-
-## Step 5 – Validate the New Certificate
-
-```bash
-sudo openssl verify \
--CAfile /root/wazuh-dashboard-tls/lab-ca.pem \
--purpose sslserver \
--verify_ip 192.168.168.10 \
-/root/wazuh-dashboard-tls/dashboard.pem
-```
-
-The certificate passed chain, server-purpose and IP identity validation.
-
-## Step 6 – Install the Dashboard Certificate
-
-The new certificate and private key were installed at:
-
-```text
-/etc/wazuh-dashboard/certs/lab-dashboard.pem
-/etc/wazuh-dashboard/certs/lab-dashboard-key.pem
-```
-
-Ownership was assigned to wazuh-dashboard and file permissions were restricted to mode 400.
-
-The following settings were updated in:
-
-```text
-/etc/wazuh-dashboard/opensearch_dashboards.yml
-```
-
-```yaml
-server.ssl.certificate: "/etc/wazuh-dashboard/certs/lab-dashboard.pem"
-server.ssl.key: "/etc/wazuh-dashboard/certs/lab-dashboard-key.pem"
-```
-
-The original internal Wazuh certificate trust configuration was preserved.
-
-## Step 7 – Restart and Validate the Dashboard
-
-```bash
-sudo systemctl restart wazuh-dashboard
-sudo systemctl is-active wazuh-dashboard
-```
-
-The HTTPS listener was verified.
-
-```bash
-sudo ss -lntp | grep ':443'
-```
-
-Server-side HTTPS validation:
-
-```bash
-sudo curl --cacert /root/wazuh-dashboard-tls/lab-ca.pem \
--I https://192.168.168.10
-```
-
-Observed response:
-
-```text
-HTTP/1.1 302 Found
-location: /app/login?
-```
-
-This confirmed that the HTTPS server was responding with a valid certificate for the intended address.
-
-## Step 8 – Configure Windows Certificate Trust
-
-The public CA certificate was exported in DER format and securely transferred to the physical Windows host using SCP.
-
-The SSH host fingerprint was checked as part of the secure transfer procedure.
-
-The public certificate was imported into the current user's trusted root certificate store.
-
-```powershell
-Import-Certificate `
--FilePath "$env:USERPROFILE\Downloads\wazuh-lab-ca.cer" `
--CertStoreLocation Cert:\CurrentUser\Root
-```
-
-Certificate installation was verified using:
-
-```powershell
-Get-ChildItem Cert:\CurrentUser\Root |
-Where-Object {$_.Subject -like "*Wazuh Lab Root CA*"} |
-Format-List Subject,Issuer,Thumbprint,NotBefore,NotAfter
-```
-
-## Step 9 – Resolve the Windows Revocation Check Issue
-
-Windows curl returned:
-
-```text
-CRYPT_E_NO_REVOCATION_CHECK (0x80092012)
-```
-
-The dedicated lab CA did not provide certificate revocation information through CRL or OCSP infrastructure.
-
-Testing was performed using:
-
-```powershell
-curl.exe --ssl-revoke-best-effort -I https://192.168.168.10
-```
-
-This accommodated unavailable revocation information for the individual test without globally disabling certificate validation.
-
-Trusted dashboard access was subsequently reported as working.
-
-## Certificate Lifecycle
-
-| Certificate | Expiration |
+| Phase | Documentation |
 |---|---|
-| Dashboard certificate | November 29, 2027 |
-| Lab Root CA | November 26, 2036 |
+| 01 | [Wazuh Server Setup](documentation/01-wazuh-server-setup.md) |
+| 02 | [Network Configuration](documentation/02-network-configuration.md) |
+| 03 | [SSL/TLS Certificate Remediation](documentation/03-ssl-tls-remediation.md) |
+| 04 | [Windows Agent Installation](documentation/04-windows-agent-installation.md) |
+| 05 | [Agent Troubleshooting](documentation/05-agent-troubleshooting.md) |
+| 06 | [Authentication Monitoring](documentation/06-authentication-monitoring.md) |
 
-## Security Limitations
+## Security Monitoring Use Case
 
-- Certificate revocation infrastructure has not been implemented.
-- The private CA signing key requires secure storage.
-- The dashboard certificate must be renewed before expiration.
-- This configuration represents an isolated lab implementation rather than a production PKI deployment.
+The initial detection scenario involved generating a failed Windows authentication attempt and investigating the corresponding Windows Security Event ID 4625 using Wazuh.
 
-## Project Evidence
+This exercise demonstrated the workflow of endpoint event generation, security log collection, centralized analysis and alert investigation.
 
-Add sanitized screenshots showing:
+See [Authentication Monitoring](documentation/06-authentication-monitoring.md).
 
-- Original browser certificate error
-- Original certificate SAN
-- Successful certificate verification
-- Windows trusted root certificate entry
-- Secure dashboard access
+## Challenges Resolved
 
-## Outcome
+| Challenge | Resolution |
+|---|---|
+| Dashboard SSL/TLS trust error | Created a dedicated Certificate Authority and trusted dashboard certificate |
+| Certificate IP address mismatch | Configured the appropriate Subject Alternative Name |
+| Windows service permission error | Used elevated PowerShell |
+| Agent enrollment failure | Corrected the configured Wazuh Manager IP address |
+| Authentication monitoring issue | Investigated Windows audit policies and security event logs |
+| Audit policy command error | Corrected PowerShell command syntax |
 
-Trusted HTTPS communication was established while preserving the original internal Wazuh certificate infrastructure.
+## Skills Demonstrated
 
-## Lessons Learned
+- SIEM/XDR administration
+- Endpoint security monitoring
+- Security log analysis
+- Network segmentation
+- TCP/IP troubleshooting
+- Public Key Infrastructure
+- Windows and Linux administration
+- Root cause analysis
+- Security alert investigation
+- Configuration management and recovery planning
 
-Certificate validation involves more than encryption. It also requires certificate chain trust, server identity verification, validity checks and appropriate certificate lifecycle management.
+## Future Enhancements
 
-[Previous: Network Configuration](02-network-configuration.md) | [Next: Windows Agent Installation](04-windows-agent-installation.md)
+- [ ] Microsoft Sysmon integration
+- [ ] Microsoft Defender monitoring
+- [ ] Advanced PowerShell logging
+- [ ] File Integrity Monitoring
+- [ ] Vulnerability detection
+- [ ] Custom detection rules
+- [ ] Controlled security simulations
+- [ ] MITRE ATT&CK mapping
+- [ ] Incident investigation reports
+
+## References
+
+- [Wazuh Documentation](https://documentation.wazuh.com/)
+- [Microsoft Security Auditing](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/)
+- [MITRE ATT&CK](https://attack.mitre.org/)
+
+## Disclaimer
+
+This project was conducted in an authorized cybersecurity home lab for educational purposes, defensive security monitoring and professional development.
