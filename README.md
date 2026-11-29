@@ -1,4 +1,4 @@
-# wazuh-windows-endpoint-monitoring
+# wazuh-windows-endpoint-monitoring 
 # Wazuh SIEM/XDR – Windows Endpoint Security Monitoring
 
 ## 1. Project Overview
