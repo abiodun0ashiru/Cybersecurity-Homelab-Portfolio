@@ -1,4 +1,4 @@
-# Wazuh SIEM/XDR – Windows Endpoint Security Monitoring
+# Home Lab Network Architecture
 
 ## Project Overview
 
@@ -110,6 +110,6 @@ See [Authentication Monitoring](documentation/06-authentication-monitoring.md).
 - [Microsoft Security Auditing](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/)
 - [MITRE ATT&CK](https://attack.mitre.org/)
 
-## Disclaimer
+## Network Interfaces
 
 This project was conducted in an authorized cybersecurity home lab for educational purposes, defensive security monitoring and professional development.
