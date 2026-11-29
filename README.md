@@ -1,115 +1,66 @@
-# Wazuh SIEM/XDR – Windows Endpoint Security Monitoring
+# Home Lab Network Architecture
 
-## Project Overview
+## Overview
 
-This project demonstrates the implementation of a Security Operations Center (SOC) home lab using Wazuh SIEM/XDR, VMware Workstation and Windows 11.
+The cybersecurity home lab was designed using VMware Workstation with separate NAT and host-only network interfaces.
 
-The objective was to establish a centralized security monitoring environment capable of collecting, analyzing and detecting security events from a Windows endpoint.
+This architecture provides internet connectivity for system updates while allowing security monitoring traffic to travel over an isolated virtual network.
 
-Throughout the project, I implemented network segmentation, configured secure dashboard access, deployed a Windows security agent, troubleshot enrollment failures and validated Windows authentication monitoring.
+## Network Topology
 
-## Project Status
+```mermaid
+flowchart TD
+    HOST["Physical Windows Host<br/>192.168.168.1"]
+    VMNET["VMnet1 Host-Only Network<br/>192.168.168.0/24"]
+    WAZUH["Wazuh OVA<br/>192.168.168.10"]
+    WIN["WIN11-HELPDESK<br/>Wazuh Agent"]
+    KALI["Kali Linux<br/>Planned Integration"]
+    NAT["VMware NAT Network"]
+    INTERNET["Internet / Updates"]
 
-**Operational — Windows endpoint monitoring established.**
+    HOST -->|HTTPS 443| VMNET
+    WIN -->|TCP 1514 and 1515| VMNET
+    VMNET --> WAZUH
+    KALI -.->|Planned| VMNET
+    WAZUH --> NAT
+    WIN --> NAT
+    NAT --> INTERNET
+```
 
-## Objectives
+## Network Interfaces
 
-- Deploy a centralized Wazuh SIEM/XDR environment.
-- Establish isolated communication between virtual machines.
-- Implement trusted SSL/TLS dashboard access.
-- Deploy and register a Wazuh Windows agent.
-- Collect Windows security telemetry.
-- Detect and investigate failed authentication events.
-- Apply structured troubleshooting and root cause analysis.
+| System | Interface | Network Type | Address |
+|---|---|---|---|
+| Wazuh OVA | eth0 | NAT | 192.168.77.131 |
+| Wazuh OVA | eth1 | Host-only | 192.168.168.10 |
+| Windows Host | VMnet1 | Host-only | 192.168.168.1 |
+| Windows VM | Primary adapter | NAT | DHCP |
+| Windows VM | Secondary adapter | Host-only | VMnet1 subnet |
 
-## Technologies Used
+The Wazuh NAT address shown above was observed during the original configuration and may change if assigned through DHCP.
 
-| Technology | Purpose |
-|---|---|
-| Wazuh SIEM/XDR | Centralized security monitoring |
-| VMware Workstation | Virtualization and network segmentation |
-| Windows 11 | Monitored endpoint |
-| Linux | Wazuh server environment |
-| PowerShell | Windows administration |
-| Bash | Linux administration |
-| OpenSSL | Certificate generation and validation |
-| Windows Event Viewer | Security event analysis |
-| Kali Linux | Planned security simulations |
+## Communication Ports
 
-## Lab Architecture
-
-The environment uses NAT networking for internet connectivity and host-only networking for isolated security monitoring.
-
-| System | Role | IP Address |
+| Port | Protocol | Purpose |
 |---|---|---|
-| Physical Windows Host | SOC analyst workstation | 192.168.168.1 |
-| Wazuh OVA | SIEM/XDR server | 192.168.168.10 |
-| WIN11-HELPDESK | Monitored endpoint | VMnet1 subnet |
-| Kali Linux | Future security testing | Pending integration |
+| 443 | TCP | Wazuh Dashboard |
+| 1514 | TCP | Agent communication |
+| 1515 | TCP | Agent enrollment |
+| 22 | TCP | SSH and SCP administration |
 
-See the [Network Architecture](architecture/network-diagram.md) for additional details.
+## Security Design Decisions
 
-## Project Documentation
+- NAT provides internet connectivity without requiring bridged networking.
+- Host-only networking provides a private communication path between lab systems.
+- A static manager address prevents endpoint communication failures caused by address changes.
+- HTTPS protects dashboard communication.
+- Endpoint monitoring traffic is directed toward the manager's host-only address.
 
-| Phase | Documentation |
-|---|---|
-| 01 | [Wazuh Server Setup](documentation/01-wazuh-server-setup.md) |
-| 02 | [Network Configuration](documentation/02-network-configuration.md) |
-| 03 | [SSL/TLS Certificate Remediation](documentation/03-ssl-tls-remediation.md) |
-| 04 | [Windows Agent Installation](documentation/04-windows-agent-installation.md) |
-| 05 | [Agent Troubleshooting](documentation/05-agent-troubleshooting.md) |
-| 06 | [Authentication Monitoring](documentation/06-authentication-monitoring.md) |
+## Security Limitations
 
-## Security Monitoring Use Case
+- Host-only networking does not isolate the VMs from the physical host.
+- The Wazuh Manager was observed listening on all interfaces for ports 1514 and 1515.
+- Interface-specific firewall restrictions remain a future hardening task.
+- NAT connectivity remains available for authorized software downloads and updates.
 
-The initial detection scenario involved generating a failed Windows authentication attempt and investigating the corresponding Windows Security Event ID 4625 using Wazuh.
-
-This exercise demonstrated the workflow of endpoint event generation, security log collection, centralized analysis and alert investigation.
-
-See [Authentication Monitoring](documentation/06-authentication-monitoring.md).
-
-## Challenges Resolved
-
-| Challenge | Resolution |
-|---|---|
-| Dashboard SSL/TLS trust error | Created a dedicated Certificate Authority and trusted dashboard certificate |
-| Certificate IP address mismatch | Configured the appropriate Subject Alternative Name |
-| Windows service permission error | Used elevated PowerShell |
-| Agent enrollment failure | Corrected the configured Wazuh Manager IP address |
-| Authentication monitoring issue | Investigated Windows audit policies and security event logs |
-| Audit policy command error | Corrected PowerShell command syntax |
-
-## Skills Demonstrated
-
-- SIEM/XDR administration
-- Endpoint security monitoring
-- Security log analysis
-- Network segmentation
-- TCP/IP troubleshooting
-- Public Key Infrastructure
-- Windows and Linux administration
-- Root cause analysis
-- Security alert investigation
-- Configuration management and recovery planning
-
-## Future Enhancements
-
-- [ ] Microsoft Sysmon integration
-- [ ] Microsoft Defender monitoring
-- [ ] Advanced PowerShell logging
-- [ ] File Integrity Monitoring
-- [ ] Vulnerability detection
-- [ ] Custom detection rules
-- [ ] Controlled security simulations
-- [ ] MITRE ATT&CK mapping
-- [ ] Incident investigation reports
-
-## References
-
-- [Wazuh Documentation](https://documentation.wazuh.com/)
-- [Microsoft Security Auditing](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/)
-- [MITRE ATT&CK](https://attack.mitre.org/)
-
-## Disclaimer
-
-This project was conducted in an authorized cybersecurity home lab for educational purposes, defensive security monitoring and professional development.
+[Return to Project Overview](../README.md)
