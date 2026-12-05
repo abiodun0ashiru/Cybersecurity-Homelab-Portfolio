@@ -1,99 +1,112 @@
-## Built and configured a Windows VM via VMWare Workstation Pro ##
-  ## Chose Windows VM because it is the most common OS supported in entry-level helpdesk jobs ##
+# Windows 11 Help Desk & Desktop Support Lab
 
-## Practiced local user account creation, password management, and user permissions ##
-  ## Created admin and standard user accounts, disabled and enabled them via Windows Settings and/or Command Prompt
+**Status:** Windows VM deployed; foundational support exercises practiced. Additional validation evidence is planned.
 
-## Troubleshot simulated desktop support issues involving system performance, application errors, Windows updates, and device management.
-  ## Installed Wazuh OVA file on host machine then proceeded to open in VMWare Workstation Pro
-    ## Opted to upgrade VM to latest hardware compatibility version
-    ## Altered VM instead of cloning
-    ## Edited VM settings
-      ## Selected NAT for Network Adapter because allows Wazuh server to access Internet through host machine, required for downloading updates and communicating with external resources
-      ## Added Network Adapter 2 and selected "VMnet1 (Host-only)" to allow secure communication b/t VMs w/o exposing traffic to physical network
-    ## Powered on VM, typed in login credentials the provided a command for "sudo vi /etc/sysconfig/network-scripts/ifcfg-eth1" static IP address
-      ## entered info as follows:
-        ## DEVICE=eth1 (specifies i'm configuring Network Adapter 2 attached)
-        ## ONBOOT=yes (automates network interface startup)
-        ## BOOTPROTO=no (disables automatic IP assignment through DHCP, allowing me to use static IP address instead)
-        ## TYPE=Ethernet (identifies interface as standard ethernet network connection)
-        ## NM_CONTROLLED=no (prevents network manager from automatically this interface, ensuring that settings in this configuration file remain unchanged)
-        ## IPADDR=192.168.168.10 (assigns static IP address to Network Adapter 2, used to access Wazuh web interface from VM browser.. w/in subnet)
-        ## NETMASK=255.255.255.0 (defines subnet mask, which determines network range and allows devices on same network to communicate with each other)
-        ## DNS=8.8.8.8 (sets Google's public DNS server)
-      ## Typed ":wq" to save and exit editor
-    ## Entered command "sudo service systemd-sysctl restart network" to restart network service so new config takes effect
-  ## Ran static IP 192.168.168.10 in web browser and received security warning (NET::ERR_CERT_AUTHORITY_INVALID)
-    ## Found existing certificate was generated for the localhost IP address (127.0.0.1), rather than the private IP address 192.168.168.10 used to access the Dashboard
-    ## Prepped to regenerate Dashboard certificate via:
-      ## locating root CA private key "sudo find / -type f -name "root-ca.key" 2>/dev/null"
-      ## locating Wazuh certificate generation tool "sudo find / -type f -name "wazuh-certs-tool.sh" 2>/dev/null"
-      ## verifying existing certificate's trust chain independently of the IP address "sudo openssl verify -CAfile /etc/wazuh-dashboard/certs/root-ca.pem /etc/wazuh-dashboard/certs/wazuh-dashboard.pem"
-    ## Created secure backup directory "sudo mkdir -p /root/wazuh-dashboard-backup"
-    ## Restricted access to the backup directory "sudo chmod 700 /root/wazuh-dashboard-backup"
-    ## Backed up the existing certificates "sudo cp -a /etc/wazuh-dashboard/certs /root/wazuh-dashboard-backup/"
-    ## Backed up the Dashboard configuration file "sudo cp -a /etc/wazuh-dashboard/opensearch_dashboards.yml /root/wazuh-dashboard-backup/"
-    ## Verified backup "sudo ls -lR /root/wazuh-dashboard-backup/"
-    ## Generated new local CA
-      ## Create a secure certificate workspace "sudo mkdir -m 700 /root/wazuh-dashboard-tls"
-      ## Generate the new CA private key "sudo openssl genrsa -out /root/wazuh-dashboard-tls/lab-ca.key 4096"
-      ## Generate the new root CA certificate "sudo openssl req -x509 -new -sha256 \
-                                                -key /root/wazuh-dashboard-tls/lab-ca.key \
-                                                -days 3650 \
-                                                -out /root/wazuh-dashboard-tls/lab-ca.pem \
-                                                -subj "/O=HomeLab/CN=Wazuh Lab Root CA" \
-                                                -addext "basicConstraints=critical,CA:TRUE,pathlen:0" \
-                                                -addext "keyUsage=critical,keyCertSign,cRLSign""
-      ## Generate a new Dashboard private key "sudo openssl genrsa -out /root/wazuh-dashboard-tls/dashboard.key 2048"
-      ## Generate a Certificate Signing Request (CSR) "sudo openssl req -new \
-                                                        -key /root/wazuh-dashboard-tls/dashboard.key \
-                                                        -out /root/wazuh-dashboard-tls/dashboard.csr \
-                                                        -subj "/O=HomeLab/CN=wazuh-dashboard""
-      ## Create the certificate extension configuration "sudo tee /root/wazuh-dashboard-tls/dashboard.ext >/dev/null <<'EOF'
-                                                          basicConstraints=critical,CA:FALSE
-                                                          keyUsage=critical,digitalSignature,keyEncipherment
-                                                          extendedKeyUsage=serverAuth
-                                                          subjectAltName=IP:192.168.168.10,IP:127.0.0.1,DNS:wazuh-dashboard
-                                                          subjectKeyIdentifier=hash
-                                                          authorityKeyIdentifier=keyid,issuer
-                                                          EOF"
-      ## Sign the new Dashboard certificate "sudo openssl x509 -req \
-                                              -in /root/wazuh-dashboard-tls/dashboard.csr \
-                                              -CA /root/wazuh-dashboard-tls/lab-ca.pem \
-                                              -CAkey /root/wazuh-dashboard-tls/lab-ca.key \
-                                              -CAcreateserial \
-                                              -out /root/wazuh-dashboard-tls/dashboard.pem \
-                                              -days 365 -sha256 \
-                                              -extfile /root/wazuh-dashboard-tls/dashboard.ext"
-    ## Install the new Dashboard certificate "sudo install -o wazuh-dashboard -g wazuh-dashboard -m 400 /root/wazuh-dashboard-tls/dashboard.pem /etc/wazuh-dashboard/certs/lab-dashboard.pem"
-    ## Install the new Dashboard private key "sudo install -o wazuh-dashboard -g wazuh-dashboard -m 400 /root/wazuh-dashboard-tls/dashboard.key /etc/wazuh-dashboard/certs/lab-dashboard-key.pem"
-    ## Verified hash match
-  ## Discovered that issue is that "Type=ethernet" matches both Network Adapters
-    ## Separated them so eth0 (Network Adapter) continues using DHCP for NAT and Internet access and eth1 (Network Adapter 2) receives permanent static IP for private VM communication
-      ## ran "sudo tee /etc/systemd/network/20-eth0.network > /dev/null <<'EOF'
-         [Match]
-         Name=eth0
+## Project overview
 
-         [Network]
-         DHCP=ipv4
-         EOF"
-so eth0 retains DHCP so Wazuh server continues accessing Internet through VMWare NAT
-      ## ran "sudo tee /etc/systemd/network/30-eth1.network > /dev/null <<'EOF'
-         [Match]
-         Name=eth1
+Built a Windows 11 virtual workstation using VMware Workstation Pro to practice common entry-level IT support tasks in a controlled environment. The lab combines desktop administration, local account management, diagnostic utilities, and endpoint security troubleshooting.
 
-         [Network]
-         Address=192.168.168.10/24
-         DHCP=no
-         EOF"
-to assign permanent private IP address
-    ## Ran commands "sudo networkctl reload" and "sudo networkctl reconfigure eth1" to RELOAD and RECONFIGURE only eth1
+**Relevant roles:** Help Desk Technician, IT Support Specialist, Service Desk Analyst, Desktop Support Technician.
 
-    ## subnet IP: 192.168.168.0
-    ## subnet mask: 255.255.255.0
-    ## NAT gateway: none
-    ## DHCP pool: 192.168.168.128-154
-    ## new static IP: 192.168.168.10
-## Used Task Manager, Device Manager, Computer Management, and Event Viewer to diagnose common Windows issues
+## Environment
 
-## Documented troubleshooting procedures and resolutions
+| Component | Technology |
+|---|---|
+| Workstation | Windows 11 virtual machine |
+| Hypervisor | VMware Workstation Pro |
+| Administration | Windows Settings, Command Prompt, PowerShell |
+| Diagnostics | Task Manager, Device Manager, Computer Management, Event Viewer |
+| Security monitoring | Wazuh Windows agent and Linux-based Wazuh server |
+
+## Hands-on accomplishments
+
+| Area | Work performed |
+|---|---|
+| Workstation deployment | Built and configured a Windows virtual machine for desktop support practice. |
+| Local account administration | Created administrator and standard user accounts; practiced password management and enabling/disabling accounts. |
+| Access management | Practiced local user permissions and the distinction between administrative and standard access. |
+| Desktop troubleshooting | Practiced simulated performance, application, Windows Update and device-management issues using built-in diagnostic tools. |
+| Endpoint support | Installed and troubleshot the Wazuh Windows agent as part of the separate security monitoring project. |
+| Documentation | Recorded configuration changes, troubleshooting steps and technical findings. |
+
+## Windows diagnostic toolkit
+
+| Tool | Support application |
+|---|---|
+| Task Manager | Inspect processes, resource utilization and performance. |
+| Device Manager | Investigate device status and driver-related issues. |
+| Computer Management | Inspect local users, groups and administrative settings. |
+| Event Viewer | Review system, application and security events. |
+| Windows Settings / Command Prompt | Manage local accounts and inspect workstation configuration. |
+| PowerShell | Perform elevated service administration and endpoint troubleshooting. |
+
+## Documented troubleshooting case studies
+
+The following cases were performed during the Wazuh integration and demonstrate transferable desktop support skills.
+
+### Case 01 — Windows service permission error
+
+- **Issue:** Administrative operations on the Wazuh Windows service encountered a permission error.
+- **Diagnosis:** Investigated the privilege level of the command session.
+- **Corrective action:** Used elevated PowerShell to manage the service.
+- **Evidence:** [Agent troubleshooting documentation](../../blob/08-Wazuh/documentation/05-agent-troubleshooting.md).
+- **Competencies:** Windows services, administrative privileges, command-line troubleshooting.
+
+### Case 02 — Endpoint agent registration failure
+
+- **Issue:** The Windows endpoint could not register correctly with the Wazuh manager.
+- **Diagnosis:** Investigated agent configuration and server addressing.
+- **Corrective action:** Corrected the configured manager IP address.
+- **Evidence:** [Agent troubleshooting documentation](../../blob/08-Wazuh/documentation/05-agent-troubleshooting.md).
+- **Competencies:** Application configuration, TCP/IP, endpoint connectivity, root-cause analysis.
+
+### Case 03 — Browser certificate warning
+
+- **Issue:** Accessing the Wazuh dashboard produced NET::ERR_CERT_AUTHORITY_INVALID.
+- **Diagnosis:** Investigated certificate trust and the mismatch between the certificate identity and dashboard access address.
+- **Corrective action:** Worked through local CA and dashboard certificate remediation, including appropriate subject alternative names.
+- **Evidence:** [TLS remediation documentation](../../blob/08-Wazuh/documentation/03-ssl-tls-remediation.md).
+- **Competencies:** HTTPS, certificate trust, browser troubleshooting, secure access.
+
+### Case 04 — Windows authentication event visibility
+
+- **Issue:** Investigated failed authentication events and their visibility in centralized monitoring.
+- **Diagnosis:** Reviewed Windows audit policies and security event logs, including Event ID 4625.
+- **Evidence:** [Authentication monitoring documentation](../../blob/08-Wazuh/documentation/06-authentication-monitoring.md).
+- **Competencies:** Event Viewer, audit policies, security log analysis.
+
+## Troubleshooting methodology
+
+1. Identify symptoms and expected behavior.
+2. Gather error messages, logs and configuration details.
+3. Isolate the likely cause using relevant diagnostic tools.
+4. Apply a controlled corrective action.
+5. Validate functionality and record the result.
+6. Document the resolution in a format another technician can follow.
+
+## Evidence and validation
+
+| Evidence | Status |
+|---|---|
+| Windows VM deployment and local account exercises | Recorded in original lab notes; standalone screenshots to be added |
+| Desktop performance, update, application and device exercises | Practice recorded; individual ticket outcomes not yet documented |
+| Wazuh endpoint integration and troubleshooting | [Implementation documentation](../../tree/08-Wazuh/documentation) |
+| Wazuh technical screenshots | [Screenshot evidence](../../blob/08-Wazuh/screenshots/screenshots.md) |
+| Original working notes | [Historical archive](archive/windows-lab-original-notes.md) |
+
+## Next steps
+
+- [ ] Capture sanitized screenshots of Windows VM setup and local account management.
+- [ ] Document individual help desk tickets for performance, application, update and device issues with actual findings and validation results.
+- [ ] Practice and document NTFS permissions, password resets and account recovery.
+- [ ] Expand into Windows Server, Active Directory, domain joining and Group Policy.
+
+## Skills demonstrated
+
+Windows 11 · VMware Workstation Pro · Desktop support · Local account administration · Windows diagnostic tools · PowerShell · Command Prompt · Endpoint troubleshooting · TCP/IP · Technical documentation
+
+---
+
+[Homelab overview](README.md) · [Full Wazuh project](../../tree/08-Wazuh) · [Portfolio home](../../tree/main)
+
+*Independent educational homelab; not professional enterprise employment. No credentials or private keys are included.*
