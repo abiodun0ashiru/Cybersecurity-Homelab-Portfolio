@@ -20,6 +20,53 @@ I am currently seeking an entry-level IT opportunity where I can support end use
 
 ---
 
+## Completed Projects
+
+### 01 — Windows Workstation Deployment
+
+**Objective:** Establish a virtual Windows workstation for desktop administration, endpoint security, and IT support exercises.
+
+**Accomplishments:**
+- Successfully deployed a Windows virtual machine.
+- Established a controlled environment for technical troubleshooting.
+- Configured the workstation for integration with security monitoring infrastructure.
+- Utilized Windows administrative tools during endpoint troubleshooting.
+
+**Skills Demonstrated:** Windows administration, virtualization, endpoint configuration, PowerShell, technical troubleshooting.
+
+### 02 — Linux Server Deployment
+
+**Objective:** Establish a Linux environment for server administration, networking, and security infrastructure.
+
+**Accomplishments:**
+- Successfully deployed a Linux virtual machine.
+- Utilized Linux command-line tools for system troubleshooting.
+- Configured virtual network connectivity.
+- Established infrastructure supporting centralized security monitoring.
+
+**Skills Demonstrated:** Linux administration, Bash, virtualization, network configuration, service troubleshooting.
+
+### 03 — Wazuh SIEM/XDR Implementation
+
+**Objective:** Deploy a centralized security monitoring platform and integrate a Windows endpoint within a controlled virtual environment.
+
+**Accomplishments:**
+- Deployed and configured Wazuh security monitoring infrastructure.
+- Installed and registered a Windows endpoint agent.
+- Troubleshot endpoint registration and network connectivity issues.
+- Investigated SSL/TLS certificate trust issues.
+- Utilized administrative tools to resolve Windows service permission issues.
+- Investigated Windows authentication events and audit policies.
+- Documented technical challenges, corrective actions, and supporting evidence.
+
+**Skills Demonstrated:** SIEM/XDR, endpoint security, TCP/IP, log analysis, PowerShell, Bash, certificate troubleshooting, root cause analysis, and technical documentation.
+
+**Project Status:** Completed
+
+[View Full Wazuh Project](https://github.com/abiodun0ashiru/Cybersecurity-Homelab-Portfolio/tree/08-Wazuh)
+
+---
+
 ## About This Portfolio
 
 This portfolio showcases my hands-on experience building, configuring, securing, and troubleshooting a virtualized IT environment.
@@ -162,21 +209,30 @@ This approach emphasizes accurate diagnosis, minimal disruption, clear communica
 
 ### Phase 1 — IT Support and Infrastructure Fundamentals
 
-- [x] Windows and Linux virtual machine deployment
+**Status: Foundational implementation completed**
+
+- [x] Windows virtual machine deployment
+- [x] Linux virtual machine deployment
 - [x] Virtual network configuration
+- [x] NAT and host-only networking
 - [x] Network connectivity troubleshooting
 - [x] Windows service administration
 - [x] Software and endpoint agent installation
 - [x] Application configuration troubleshooting
-- [x] SSL/TLS certificate management
+- [x] SSL/TLS certificate troubleshooting
 - [x] System log analysis
 - [x] Virtual machine snapshots and recovery preparation
 - [x] Technical documentation
+- [ ] Windows and Linux user account administration
+- [ ] File system and permission management
+- [ ] Operating system backup and restoration
 
 ### Phase 2 — Enterprise IT Support
 
-- [ ] Windows Server administration
-- [ ] Active Directory Domain Services
+**Status: Planned**
+
+- [ ] Windows Server deployment and administration
+- [ ] Active Directory Domain Services (AD DS)
 - [ ] User and group account management
 - [ ] Password resets and account unlocks
 - [ ] Group Policy administration
@@ -190,9 +246,13 @@ This approach emphasizes accurate diagnosis, minimal disruption, clear communica
 
 ### Phase 3 — Cybersecurity Operations
 
+**Status: Initial implementation completed; continued development planned**
+
 - [x] Wazuh SIEM/XDR deployment
-- [x] Windows endpoint security monitoring
-- [x] Windows authentication auditing
+- [x] Windows endpoint agent deployment
+- [x] Endpoint connectivity troubleshooting
+- [x] Centralized security monitoring
+- [x] Windows authentication auditing investigation
 - [ ] Microsoft Sysmon integration
 - [ ] Vulnerability scanning and remediation
 - [ ] Network traffic analysis with Wireshark
@@ -202,6 +262,8 @@ This approach emphasizes accurate diagnosis, minimal disruption, clear communica
 - [ ] SOC alert triage
 - [ ] Incident response investigations
 - [ ] Security automation
+
+This roadmap reflects my commitment to developing practical IT support, infrastructure administration, and cybersecurity skills through hands-on implementation, troubleshooting, and technical documentation.
 
 ---
 
