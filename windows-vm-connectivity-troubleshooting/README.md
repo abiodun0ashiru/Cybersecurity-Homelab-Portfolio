@@ -134,3 +134,16 @@ Proposed remediation: start both host services and set automatic startup, verify
 ## Partial remediation — VMware services restored (2026-12-07)
 
 Administrator PowerShell evidence confirms `Set-Service` configured `VMnetDHCP` and `VMware NAT Service` for Automatic startup and `Start-Service` restored both to Running. Host VMnet8 remains `169.254.171.44/16` and VMnet1 remains `169.254.121.219/16`. Service restoration is verified; full network recovery is not. Next: inspect Virtual Network Editor subnets and host adapter DHCP/address origins, then renew guest DHCP and retest connectivity. Avoid resetting virtual networks or changing the Wazuh manager address. Suggested evidence filename: `09-vmware-services-restored.png` (image upload pending).
+
+
+## Network recovery verified — 2026-12-07
+
+Virtual Network Editor confirms VMnet8 NAT `192.168.77.0/24` and VMnet1 host-only `192.168.168.0/24`, both with host adapters and DHCP enabled. Host IPv4 addresses recovered via DHCP to `192.168.77.1` and `192.168.168.1` (Preferred). Guest Ethernet0 and Ethernet1 are both Up. Following `ipconfig /renew`, Ethernet0 received `192.168.77.130/24`, gateway and DNS `192.168.77.2`; Ethernet1 received `192.168.168.129/24`, no default gateway, DNS `192.168.168.1`. `Test-NetConnection 1.1.1.1 -Port 443` returned True via Ethernet0. No manual static addressing or network reset was needed. Stopped VMware services are strongly supported as the primary contributing cause; why they stopped remains unknown. DNS, default route inspection, Wazuh TCP/1514 and active agent telemetry validation remain pending. Retain DHCP on the endpoint unless a specific need for static addressing arises.
+
+### Supporting screenshot index (binary upload pending)
+
+- `10-vmnet8-nat-configuration.png`: Verified NAT subnet and DHCP settings.
+- `11-vmnet1-host-only-configuration.png`: Verified private subnet and DHCP settings.
+- `12-host-ip-address-recovery.png`: Both host adapters recovered preferred DHCP addresses.
+- `13-guest-dhcp-renewal.png`: Both guest links Up and valid IPv4 leases restored.
+- `14-external-tcp-validation.png`: External TCP/443 succeeds via NAT; guest IP and DNS settings displayed.
