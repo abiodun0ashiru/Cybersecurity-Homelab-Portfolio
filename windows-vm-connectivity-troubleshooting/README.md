@@ -122,3 +122,10 @@ Get-NetIPConfiguration
 ```
 
 **Status:** Investigation remains open. VMware settings screenshots reviewed; image files not yet uploaded. No repair or successful connectivity validation claimed.
+
+
+## Host-side service and addressing diagnosis — 2026-12-07
+
+Host PowerShell evidence confirms VMware DHCP (`VMnetDHCP`) and VMware NAT (`VMware NAT Service`) are stopped. VMnet8 and VMnet1 are Up but have APIPA addresses `169.254.171.44/16` and `169.254.121.219/16` respectively. Guest Ethernet0 is disconnected; Ethernet1 is Up with `169.254.159.247` and no default gateway. These findings establish host service failure and invalid addressing for the intended lab networks; the cause of the disconnected guest link remains unverified.
+
+Proposed remediation: start both host services and set automatic startup, verify host addresses against Virtual Network Editor, renew guest DHCP and retest adapter status, IP configuration, external TCP/443, DNS and Wazuh TCP/1514. Do not reset virtual networks or alter the Wazuh static address. If host APIPA persists, inspect virtual network configuration before assigning addresses. Repair and validation are pending. Two supporting screenshots reviewed; binary upload pending.
