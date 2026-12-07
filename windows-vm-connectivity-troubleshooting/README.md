@@ -129,3 +129,8 @@ Get-NetIPConfiguration
 Host PowerShell evidence confirms VMware DHCP (`VMnetDHCP`) and VMware NAT (`VMware NAT Service`) are stopped. VMnet8 and VMnet1 are Up but have APIPA addresses `169.254.171.44/16` and `169.254.121.219/16` respectively. Guest Ethernet0 is disconnected; Ethernet1 is Up with `169.254.159.247` and no default gateway. These findings establish host service failure and invalid addressing for the intended lab networks; the cause of the disconnected guest link remains unverified.
 
 Proposed remediation: start both host services and set automatic startup, verify host addresses against Virtual Network Editor, renew guest DHCP and retest adapter status, IP configuration, external TCP/443, DNS and Wazuh TCP/1514. Do not reset virtual networks or alter the Wazuh static address. If host APIPA persists, inspect virtual network configuration before assigning addresses. Repair and validation are pending. Two supporting screenshots reviewed; binary upload pending.
+
+
+## Partial remediation — VMware services restored (2026-12-07)
+
+Administrator PowerShell evidence confirms `Set-Service` configured `VMnetDHCP` and `VMware NAT Service` for Automatic startup and `Start-Service` restored both to Running. Host VMnet8 remains `169.254.171.44/16` and VMnet1 remains `169.254.121.219/16`. Service restoration is verified; full network recovery is not. Next: inspect Virtual Network Editor subnets and host adapter DHCP/address origins, then renew guest DHCP and retest connectivity. Avoid resetting virtual networks or changing the Wazuh manager address. Suggested evidence filename: `09-vmware-services-restored.png` (image upload pending).
