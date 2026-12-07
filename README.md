@@ -59,6 +59,7 @@ See the [Network Architecture](architecture/network-diagram.md) for additional d
 | 04 | [Windows Agent Installation](documentation/04-windows-agent-installation.md) |
 | 05 | [Agent Troubleshooting](documentation/05-agent-troubleshooting.md) |
 | 06 | [Authentication Monitoring](documentation/06-authentication-monitoring.md) |
+| 07 | [Windows VM Network Connectivity Troubleshooting — In Progress](documentation/07-windows-vm-network-connectivity-troubleshooting.md) |
 
 ## Security Monitoring Use Case
 
