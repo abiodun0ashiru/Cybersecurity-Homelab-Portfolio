@@ -98,3 +98,27 @@ Windows 11 troubleshooting; network interface analysis; DHCP/APIPA diagnosis; TC
 ## Change log
 
 - **2026-12-07 — Initial investigation documented.** Recorded symptoms, actual command results, expected network architecture, and a controlled troubleshooting plan. No successful repair claimed.
+
+
+## Follow-up investigation — VMware adapter settings
+
+**2026-12-07:** Two VMware Workstation settings screenshots confirm Network Adapter 1 is configured as NAT and Network Adapter 2 as Host-only. Both show Connected and Connect at power on checked. No adapter setting change is currently indicated. This does not establish that the guest link is now operational or that VMnet services are functioning.
+
+### Next diagnostic steps (pending)
+
+- Inspect Virtual Network Editor: VMnet8 NAT, DHCP, subnet and NAT gateway; VMnet1 host-only subnet and host adapter. Do not restore defaults.
+- On the physical Windows host, inspect VMware NAT/DHCP service status and VMware virtual adapter IPv4 configuration.
+- Inside WIN11-HELPDESK, rerun `Get-NetAdapter` and `Get-NetIPConfiguration` to compare current guest state with the earlier disconnected/APIPA findings.
+- Confirm adapter identity before assigning static addressing or changing DHCP settings.
+
+```powershell
+# Physical Windows host
+Get-Service | Where-Object { $_.DisplayName -match "VMware.*(NAT|DHCP)" } | Format-Table Name, DisplayName, Status
+Get-NetAdapter | Where-Object { $_.InterfaceDescription -match "VMware" } | Format-Table Name, Status, MacAddress
+Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.InterfaceAlias -match "VMnet" } | Format-Table InterfaceAlias, IPAddress, PrefixLength
+# Windows guest
+Get-NetAdapter | Format-Table Name, Status, MacAddress, ifIndex
+Get-NetIPConfiguration
+```
+
+**Status:** Investigation remains open. VMware settings screenshots reviewed; image files not yet uploaded. No repair or successful connectivity validation claimed.
