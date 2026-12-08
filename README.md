@@ -32,6 +32,14 @@ The Windows VM serves as a controlled practice workstation for entry-level IT su
 
 > The linked notes include early work-in-progress command records for the Wazuh server as well as the Windows workstation. Refer to the [dedicated Wazuh documentation](../../tree/08-Wazuh/documentation) for the structured server implementation. These are lab exercises, not production IT deployments.
 
+### VMware workstation provisioning
+
+![Windows 11 VM hardware and network settings](screenshots/windows-11-vmware-hardware-settings.png)
+
+*VMware shows 4 GB of RAM, two processors, a 64 GB virtual disk, and separate NAT and host-only network adapters.*
+
+[Network adapter and DHCP troubleshooting](https://github.com/abiodun0ashiru/Cybersecurity-Homelab-Portfolio/blob/01-Network-Infrastructure/windows-vm-connectivity-troubleshooting/README.md)
+
 ## Linux / Security Server Foundation
 
 The Linux environment is used for Wazuh administration, networking, and security monitoring. Documented tasks include:
