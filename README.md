@@ -6,4 +6,4 @@ Hands-on IT support labs covering TCP/IP, DHCP, DNS, virtual networking, routing
 
 | Case study | Skills | Status |
 |---|---|---|
-| [Windows 11 VM Network Connectivity Failure](windows-vm-connectivity-troubleshooting/README.md) | VMware, PowerShell, DHCP/APIPA, routing, DNS, TCP connectivity | Investigation in progress |
+| [Windows 11 VM Network Connectivity Failure](windows-vm-connectivity-troubleshooting/README.md) | VMware, PowerShell, DHCP/APIPA, routing, DNS, TCP connectivity | DHCP, DNS, routing, and external TCP verified |
