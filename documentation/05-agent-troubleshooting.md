@@ -269,3 +269,7 @@ Follow-up inspection recorded 3.8 GiB RAM, 2.9 GiB used, 701 MiB available, no s
 #### Host capacity assessment
 
 Windows PowerShell (`Get-CimInstance Win32_ComputerSystem`) reported 15.81 GiB of physical host memory. Proposed remediation is to test an 8 GiB Wazuh VM allocation with the other guests powered off, retaining four vCPUs and existing network settings. Host memory headroom must be monitored before restarting other guests. The allocation change and service recovery have not yet been verified.
+
+#### Post-upgrade validation — partial recovery
+
+After increasing guest RAM, `free -h` reported 7.7 GiB total and 2.4 GiB available. The indexer and dashboard were active; TCP 1514 and 1515 were listening, and agent 001 appeared Active. However, systemd still reported `failed (Result: timeout)` for the manager, with its startup script terminated by SIGTERM and several child processes remaining operational. Full recovery is not yet verified. Next steps: inspect the effective `TimeoutStartUSec` and unit configuration, consider a reversible five-minute startup timeout override if the current value is shorter, perform a controlled restart, and validate service status and fresh event ingestion. Memory pressure remains a possible contributing factor rather than a proven root cause.
