@@ -253,3 +253,11 @@ This incident demonstrated structured diagnostics, elimination of hypotheses, ro
 Next diagnostics: timestamped TCP tests on both ports, manager service/process status, listening sockets, manager logs, registered agents and version. No reinstallation, firewall changes or registration deletion performed. Agent reconnection and fresh telemetry remain unverified.
 
 Evidence: administrator PowerShell log access and running service with connection errors (screenshots pending upload).
+
+### Incident 03 – Manager-side fault isolation
+
+Timestamped Windows tests at 20:28:50 local time on December 7 confirmed ICMP reachability from Ethernet1 (192.168.168.129) to 192.168.168.10, but TCP/1514 and TCP/1515 both failed. Linux interface inspection confirmed eth0 192.168.77.131/24 and eth1 192.168.168.10/24. Manager version v4.14.11, revision rc2, was verified.
+
+`systemctl status wazuh-manager` reported `failed (Result: timeout)` since December 8 01:09:52 UTC, with ExecStart terminated by SIGTERM. `wazuh-control status` showed remoted, authd, db, analysisd and other core processes stopped while apid remained running. `ss` returned no matching listeners on 1514 or 1515. Manager logs and agent_control reported unavailable `queue/db/wdb` socket. Agent ID 001 remained listed with Unknown status.
+
+**Immediate cause:** manager startup timeout and unavailable communication services. Underlying reason for the timeout remains unconfirmed; database corruption and version mismatch are not established. Next steps: inspect RAM, CPU, disk, systemd startup timeout, boot journal, kernel OOM events and indexer/dashboard status before remediation. Recovery and fresh telemetry remain pending.
