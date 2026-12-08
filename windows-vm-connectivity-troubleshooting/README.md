@@ -81,7 +81,19 @@ Four PowerShell screenshots from December 7, 2026 were supplied in the troublesh
 3. Missing IPv4 default route and failed external IP/DNS tests;
 4. Failed Wazuh TCP connection and WazuhSvc running.
 
-**Repository evidence status:** Screenshot descriptions recorded here. Original image files are not yet committed into this repository; add redacted copies after review.
+The three screenshots below show the initial guest-side findings.
+
+![Windows guest adapter status and APIPA address](screenshots/windows-disconnected-adapter-and-apipa.png)
+
+*The NAT adapter showed Media disconnected. The second adapter had a self-assigned 169.254 address and no default gateway.*
+
+![Missing IPv4 default route and failed internet checks](screenshots/windows-missing-default-route-and-dns-failure.png)
+
+*PowerShell found no IPv4 default route, TCP/443 to a public IP failed, and the DNS lookup timed out.*
+
+![Running Wazuh agent with a failed manager connection](screenshots/wazuh-agent-running-with-tcp-failure.png)
+
+*The Windows agent service was running while TCP/1514 to the manager failed, which helped isolate the connectivity problem.*
 
 ## Root cause and remediation
 
@@ -121,8 +133,12 @@ Get-NetAdapter | Format-Table Name, Status, MacAddress, ifIndex
 Get-NetIPConfiguration
 ```
 
-**Status:** Investigation remains open. VMware settings screenshots reviewed; image files not yet uploaded. No repair or successful connectivity validation claimed.
+**Status at this stage:** The VMware settings confirmed the intended adapter configuration. Guest connectivity still needed validation.
 
+
+![VMware NAT and VMnet1 adapter configuration](screenshots/vmware-nat-and-host-only-adapters.png)
+
+*VMware settings show a NAT adapter for outbound traffic and a second adapter on the VMnet1 host-only network.*
 
 ## Host-side service and addressing diagnosis — 2026-12-07
 
@@ -138,7 +154,11 @@ Administrator PowerShell evidence confirms `Set-Service` configured `VMnetDHCP` 
 
 ## Network recovery verified — 2026-12-07
 
-Virtual Network Editor confirms VMnet8 NAT `192.168.77.0/24` and VMnet1 host-only `192.168.168.0/24`, both with host adapters and DHCP enabled. Host IPv4 addresses recovered via DHCP to `192.168.77.1` and `192.168.168.1` (Preferred). Guest Ethernet0 and Ethernet1 are both Up. Following `ipconfig /renew`, Ethernet0 received `192.168.77.130/24`, gateway and DNS `192.168.77.2`; Ethernet1 received `192.168.168.129/24`, no default gateway, DNS `192.168.168.1`. `Test-NetConnection 1.1.1.1 -Port 443` returned True via Ethernet0. No manual static addressing or network reset was needed. Stopped VMware services are strongly supported as the primary contributing cause; why they stopped remains unknown. DNS, default route inspection, Wazuh TCP/1514 and active agent telemetry validation remain pending. Retain DHCP on the endpoint unless a specific need for static addressing arises.
+Virtual Network Editor confirms VMnet8 NAT `192.168.77.0/24` and VMnet1 host-only `192.168.168.0/24`, both with host adapters and DHCP enabled. Host IPv4 addresses recovered via DHCP to `192.168.77.1` and `192.168.168.1` (Preferred). Guest Ethernet0 and Ethernet1 are both Up. Following `ipconfig /renew`, Ethernet0 received `192.168.77.130/24`, gateway and DNS `192.168.77.2`; Ethernet1 received `192.168.168.129/24`, no default gateway, DNS `192.168.168.1`. `Test-NetConnection 1.1.1.1 -Port 443` returned True via Ethernet0. No manual static addressing or network reset was needed. Stopped VMware services are strongly supported as the primary contributing cause; why they stopped remains unknown. The subsequent checks below verified DNS and the default route. A separate [Wazuh agent investigation](https://github.com/abiodun0ashiru/Cybersecurity-Homelab-Portfolio/blob/08-Wazuh/documentation/05-agent-troubleshooting.md#incident-03--agent-communication-after-vmware-network-recovery-2026-12-07) recorded a successful TCP/1514 probe followed by later failures. Fresh endpoint telemetry remains unverified. Retain DHCP on the endpoint unless a specific need for static addressing arises.
+
+![Restored DNS, external TCP/443 and IPv4 default route](screenshots/dns-and-default-route-validation.png)
+
+*After recovery, PowerShell returned DNS records, reached external TCP/443, and showed an IPv4 default route on Ethernet0.*
 
 ### Supporting screenshot index (binary upload pending)
 
