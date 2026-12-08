@@ -273,3 +273,7 @@ Windows PowerShell (`Get-CimInstance Win32_ComputerSystem`) reported 15.81 GiB o
 #### Post-upgrade validation — partial recovery
 
 After increasing guest RAM, `free -h` reported 7.7 GiB total and 2.4 GiB available. The indexer and dashboard were active; TCP 1514 and 1515 were listening, and agent 001 appeared Active. However, systemd still reported `failed (Result: timeout)` for the manager, with its startup script terminated by SIGTERM and several child processes remaining operational. Full recovery is not yet verified. Next steps: inspect the effective `TimeoutStartUSec` and unit configuration, consider a reversible five-minute startup timeout override if the current value is shorter, perform a controlled restart, and validate service status and fresh event ingestion. Memory pressure remains a possible contributing factor rather than a proven root cause.
+
+#### Startup timeout remediation — successful startup result
+
+The vendor unit specifies `TimeoutSec=45`. A persistent systemd drop-in at `/etc/systemd/system/wazuh-manager.service.d/override.conf` sets `[Service]` and `TimeoutStartSec=300`. Effective properties show `TimeoutStartUSec=5min`, `TimeoutStopUSec=45s`, and `Result=success`. Logs show successful indexer connector initialization, vulnerability scanner startup and completed SCA evaluation. The immediate failure mechanism was the startup deadline; the underlying reason for slow initialization remains unconfirmed. Full service status, endpoint connectivity, fresh event ingestion and reboot persistence remain to be validated.
