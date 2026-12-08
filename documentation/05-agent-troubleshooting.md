@@ -245,3 +245,11 @@ Effective troubleshooting requires comparing the intended configuration against 
 This incident demonstrated structured diagnostics, elimination of hypotheses, root cause identification and controlled remediation.
 
 [Previous: Windows Agent Installation](04-windows-agent-installation.md) | [Next: Authentication Monitoring](06-authentication-monitoring.md)
+
+## Incident 03 – Agent communication after VMware network recovery (2026-12-07)
+
+**Status: Investigation in progress.** Following restoration of VMware NAT/DHCP, DNS, default routing and a successful TCP/1514 test, elevated PowerShell resolved protected agent log access. `Get-Service -Name WazuhSvc` confirmed Running. Agent logs show attempts to the intended manager `192.168.168.10`, with Error 1216 (connection refused on TCP/1514), Error 1208 (enrollment connection failure on TCP/1515), and Warning 4101 (waiting for server reply). Visible errors extend through approximately 20:14:36. Their relationship to the successful TCP test remains unverified; the version warning alone does not establish incompatibility.
+
+Next diagnostics: timestamped TCP tests on both ports, manager service/process status, listening sockets, manager logs, registered agents and version. No reinstallation, firewall changes or registration deletion performed. Agent reconnection and fresh telemetry remain unverified.
+
+Evidence: administrator PowerShell log access and running service with connection errors (screenshots pending upload).
