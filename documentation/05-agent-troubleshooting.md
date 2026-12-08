@@ -265,3 +265,7 @@ Timestamped Windows tests at 20:28:50 local time on December 7 confirmed ICMP re
 #### Resource and service diagnostics
 
 Follow-up inspection recorded 3.8 GiB RAM, 2.9 GiB used, 701 MiB available, no swap, four logical CPUs, and 33 GB available on the 50 GB root filesystem (36% used). The kernel journal search returned no matching OOM messages. Manager result remained `timeout`; indexer and dashboard were active. The configured timeout duration was not returned by the initial query. Limited memory headroom is a working hypothesis, not a confirmed root cause. Proposed next step: verify physical host capacity, increase Wazuh VM RAM to 8 GB if feasible, and validate service startup, listeners and agent reconnection. Recovery remains pending.
+
+#### Host capacity assessment
+
+Windows PowerShell (`Get-CimInstance Win32_ComputerSystem`) reported 15.81 GiB of physical host memory. Proposed remediation is to test an 8 GiB Wazuh VM allocation with the other guests powered off, retaining four vCPUs and existing network settings. Host memory headroom must be monitored before restarting other guests. The allocation change and service recovery have not yet been verified.
