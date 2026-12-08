@@ -117,6 +117,14 @@ Add screenshots of:
 - Windows ipconfig results
 - Successful TCP connectivity tests
 
+![Wazuh Linux interface and outbound ping results](../screenshots/wazuh-linux-interface-and-outbound-ping.png)
+
+*Linux reported the private interface online and routable. A separate outbound ICMP test received all four replies.*
+
+![Linux IPv4 routing table for NAT and host-only networks](../screenshots/wazuh-linux-nat-and-host-only-routes.png)
+
+*The routing table shows the default route on eth0 and a directly connected lab subnet on eth1.*
+
 ## Outcome
 
 A functional virtual network was established, allowing Windows endpoints to communicate with the Wazuh Manager through an isolated host-only network.

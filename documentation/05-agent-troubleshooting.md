@@ -252,6 +252,10 @@ This incident demonstrated structured diagnostics, elimination of hypotheses, ro
 
 Next diagnostics: timestamped TCP tests on both ports, manager service/process status, listening sockets, manager logs, registered agents and version. No reinstallation, firewall changes or registration deletion performed. Agent reconnection and fresh telemetry remain unverified.
 
+![Successful TCP/1514 probe and Windows agent log errors](../screenshots/wazuh-tcp-1514-and-agent-log-access-errors.png)
+
+*TCP/1514 succeeded over Ethernet1 at the time of this test. Separate PowerShell attempts to read the agent log returned path and access errors.*
+
 Evidence: administrator PowerShell log access and running service with connection errors (screenshots pending upload).
 
 ### Incident 03 – Manager-side fault isolation
@@ -277,3 +281,7 @@ After increasing guest RAM, `free -h` reported 7.7 GiB total and 2.4 GiB availab
 #### Startup timeout remediation — successful startup result
 
 The vendor unit specifies `TimeoutSec=45`. A persistent systemd drop-in at `/etc/systemd/system/wazuh-manager.service.d/override.conf` sets `[Service]` and `TimeoutStartSec=300`. Effective properties show `TimeoutStartUSec=5min`, `TimeoutStopUSec=45s`, and `Result=success`. Logs show successful indexer connector initialization, vulnerability scanner startup and completed SCA evaluation. The immediate failure mechanism was the startup deadline; the underlying reason for slow initialization remains unconfirmed. Full service status, endpoint connectivity, fresh event ingestion and reboot persistence remain to be validated.
+
+![Wazuh Manager systemd startup override and successful result](../screenshots/wazuh-systemd-startup-timeout-validation.png)
+
+*Systemd reported a five-minute startup timeout, a 45-second stop timeout, and Result=success after applying the drop-in.*

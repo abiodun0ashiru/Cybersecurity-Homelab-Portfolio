@@ -203,6 +203,10 @@ Add sanitized screenshots showing:
 - Windows trusted root certificate entry
 - Secure dashboard access
 
+![Chrome privacy warning before Wazuh TLS remediation](../screenshots/wazuh-dashboard-browser-certificate-warning.png)
+
+*Chrome displayed a privacy warning when opening the Wazuh dashboard. This captures the symptom that prompted certificate inspection.*
+
 ## Outcome
 
 Trusted HTTPS communication was established while preserving the original internal Wazuh certificate infrastructure.
