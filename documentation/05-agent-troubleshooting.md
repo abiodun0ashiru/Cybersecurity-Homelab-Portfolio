@@ -278,10 +278,20 @@ Windows PowerShell (`Get-CimInstance Win32_ComputerSystem`) reported 15.81 GiB o
 
 After increasing guest RAM, `free -h` reported 7.7 GiB total and 2.4 GiB available. The indexer and dashboard were active; TCP 1514 and 1515 were listening, and agent 001 appeared Active. However, systemd still reported `failed (Result: timeout)` for the manager, with its startup script terminated by SIGTERM and several child processes remaining operational. Full recovery is not yet verified. Next steps: inspect the effective `TimeoutStartUSec` and unit configuration, consider a reversible five-minute startup timeout override if the current value is shorter, perform a controlled restart, and validate service status and fresh event ingestion. Memory pressure remains a possible contributing factor rather than a proven root cause.
 
+![Wazuh agent Active and manager ports listening during partial recovery](../screenshots/wazuh-agent-active-and-manager-ports-listening.png)
+
+*Agent 001 appeared Active and TCP/1514 and TCP/1515 were listening after the RAM increase. The manager unit still reported a startup timeout at this checkpoint.*
+
 #### Startup timeout remediation — successful startup result
 
-The vendor unit specifies `TimeoutSec=45`. A persistent systemd drop-in at `/etc/systemd/system/wazuh-manager.service.d/override.conf` sets `[Service]` and `TimeoutStartSec=300`. Effective properties show `TimeoutStartUSec=5min`, `TimeoutStopUSec=45s`, and `Result=success`. Logs show successful indexer connector initialization, vulnerability scanner startup and completed SCA evaluation. The immediate failure mechanism was the startup deadline; the underlying reason for slow initialization remains unconfirmed. Full service status, endpoint connectivity, fresh event ingestion and reboot persistence remain to be validated.
+The vendor unit specifies `TimeoutSec=45`. A persistent systemd drop-in at `/etc/systemd/system/wazuh-manager.service.d/override.conf` sets `[Service]` and `TimeoutStartSec=300`. Effective properties show `TimeoutStartUSec=5min`, `TimeoutStopUSec=45s`, and `Result=success`. Logs show successful indexer connector initialization, vulnerability scanner startup and completed SCA evaluation. The immediate failure mechanism was the startup deadline; the underlying reason for slow initialization remains unconfirmed. A later review of the restart capture verified the manager, indexer and dashboard were all active. Post-remediation endpoint connectivity, fresh event ingestion and reboot persistence remain to be validated.
 
 ![Wazuh Manager systemd startup override and successful result](../screenshots/wazuh-systemd-startup-timeout-validation.png)
 
 *Systemd reported a five-minute startup timeout, a 45-second stop timeout, and Result=success after applying the drop-in.*
+
+### Related portfolio evidence
+
+- [SIEM agent connection and enrollment logs](https://github.com/abiodun0ashiru/Cybersecurity-Homelab-Portfolio/blob/02-SIEM-Monitoring/README.md)
+- [Incident triage and verified service recovery](https://github.com/abiodun0ashiru/Cybersecurity-Homelab-Portfolio/blob/04-Incident-Response/README.md)
+- [Host and VM resource diagnostics and the systemd override](https://github.com/abiodun0ashiru/Cybersecurity-Homelab-Portfolio/blob/06-Linux-Windows-Security/README.md)
