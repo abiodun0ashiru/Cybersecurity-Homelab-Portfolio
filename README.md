@@ -1,28 +1,36 @@
-# IT & Cybersecurity Homelab Portfolio
+# Abiodun Ashiru | IT & Cybersecurity Homelab
 
-I'm Abiodun Ashiru, a CompTIA Security+ certified professional targeting IT support, help desk, and service desk roles. I use this VMware homelab to practice Windows and Linux administration, network troubleshooting, and endpoint monitoring.
+CompTIA Security+ certified IT support candidate with 3+ years of customer-facing experience and 99% customer satisfaction at Nike. I document how I diagnose faults, restore service and verify the outcome across Windows, Linux and VMware.
 
-## Featured project — Wazuh Windows endpoint monitoring
+**Target roles** Help desk, service desk, desktop and technical support, junior systems administration, and entry-level cybersecurity.
 
-I deployed Wazuh and enrolled a Windows 11 endpoint. When the dashboard showed a certificate warning, I diagnosed trust and certificate identity issues, configured a trusted lab certificate, and verified HTTPS access. When the Windows agent failed to enroll, I corrected its configured manager IP and verified registration.
+## Featured evidence
 
-- [Full Wazuh project](08-Wazuh/README.md)
-- [TLS diagnosis and validation screenshots](08-Wazuh/documentation/03-ssl-tls-remediation.md)
-- [Agent troubleshooting and recovery evidence](08-Wazuh/documentation/05-agent-troubleshooting.md)
-- [Screenshot gallery](08-Wazuh/screenshots/screenshots.md) · [Network architecture](08-Wazuh/architecture/network-diagram.md)
+- [Windows VM network recovery](02-Networking-and-Diagnostics/windows-vm-connectivity-troubleshooting/README.md) explains how I restored DHCP, DNS, routing and external TCP connectivity.
+- [Wazuh SIEM](07-Wazuh-SIEM/README.md) documents Windows enrollment, dashboard TLS remediation and manager recovery. Fresh Windows telemetry and reboot validation are pending.
+- [Windows IT support](01-Windows-IT-Support/README.md) includes the workstation notes and a roadmap for support exercises.
 
-In a later outage, I verified that the Wazuh services restarted successfully. Fresh endpoint telemetry and reboot validation are pending.
+## Project index
 
-## Lab write-ups
+| Project | Skills or focus | Status |
+|---|---|---|
+| [Homelab Infrastructure](00-Homelab-Infrastructure/README.md) | VMware provisioning and lab topology | Operational |
+| [Windows IT Support](01-Windows-IT-Support/README.md) | Windows VM and local-account practice | In Progress |
+| [Networking and Diagnostics](02-Networking-and-Diagnostics/README.md) | VMware DHCP, DNS, routing and TCP recovery | Operational |
+| [Active Directory](03-Active-Directory/README.md) | Windows Server, AD DS, DNS and Group Policy | Planned |
+| [PowerShell Automation](04-PowerShell-Automation/README.md) | Read-only Windows inventory and diagnostics | Planned |
+| [Help Desk Ticketing](05-Help-Desk-Ticketing/README.md) | Simulated ticket triage and closure | In Progress |
+| [Linux Administration](06-Linux-Administration/README.md) | systemd, journal and resource diagnostics | In Progress |
+| [Wazuh SIEM](07-Wazuh-SIEM/README.md) | Windows enrollment, TLS and service recovery | Operational |
+| [Threat Detection and Incident Response](08-Threat-Detection-and-Incident-Response/README.md) | Windows logon auditing and operational incident documentation | In Progress |
+| [Vulnerability Management](09-Vulnerability-Management/README.md) | Asset inventory, risk prioritization and patch validation | Planned |
 
-| Lab | What the write-up demonstrates |
-| --- | --- |
-| [Windows 11 VM network recovery](01-Network-Infrastructure/windows-vm-connectivity-troubleshooting/README.md) | Restored VMware NAT and DHCP services and verified guest IP addressing, DNS, the default route, and outbound TCP/443. |
-| [Virtual homelab foundations](00-Homelabs/README.md) | Provisioned the Windows workstation and Linux security server and documented the VMware setup. |
-| [Linux service troubleshooting](06-Linux-Windows-Security/README.md) | Investigated a Wazuh startup timeout and documented the systemd configuration change and service validation. |
-| [SIEM monitoring](02-SIEM-Monitoring/README.md) | Investigated agent communication and verified listening ports during recovery. |
-| [Monitoring outage and recovery](04-Incident-Response/README.md) | Documented the outage and verified that the Wazuh manager, indexer, and dashboard were active after restart. |
+## Environment and troubleshooting
 
-See the [lab roadmap](ROADMAP.md) for in-progress and planned work and the [evidence index](screenshots/README.md) for screenshots.
+[Architecture and inventory](00-Homelab-Infrastructure/README.md) cover VMware Workstation, Windows 11, Kali Linux and the Wazuh appliance. Demonstrated work includes PowerShell network probes, Linux shell and systemd diagnostics, DHCP and DNS recovery, Windows service checks, endpoint enrollment and technical documentation. Active Directory, reusable automation and ticketing workflows are development priorities.
 
-[LinkedIn](https://www.linkedin.com/in/jefferson-ashiru-41883122a/)
+I identify the symptom and impact, collect evidence, isolate the cause, choose and apply a correction, verify recovery, document the result, and record preventive follow-up.
+
+**Certifications** CompTIA Security+ and Google AI Professional Certificate.
+
+[Development roadmap](ROADMAP.md) · [Screenshot index](screenshots/README.md) · [GitHub profile](https://github.com/abiodun0ashiru)

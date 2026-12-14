@@ -1,65 +1,16 @@
-# Lab Roadmap
+# Homelab development roadmap
 
-[Portfolio](README.md)
+1. [Homelab Infrastructure](00-Homelab-Infrastructure/README.md) · **Operational**. Record actual guest resources and adapter settings, capture a baseline, and verify snapshot recovery on a practice VM.
+2. [Windows IT Support](01-Windows-IT-Support/README.md) · **In Progress**. Record baseline identity, disk space, and service state. Practice local account resets and disablement, NTFS and share access, Windows Update, app crashes, performance, disk cleanup, and file restoration. Capture before-and-after validation.
+3. [Networking and Diagnostics](02-Networking-and-Diagnostics/README.md) · **Operational**. Inventory the lab IPs. Reproduce incorrect DNS and subnet settings on the practice endpoint, restore adapters and DHCP, and capture ICMP and DNS traffic in Wireshark.
+4. [Active Directory](03-Active-Directory/README.md) · **Planned**. Provision an isolated Windows Server and a domain-capable Windows client. Configure AD DS and DNS, create OUs and role groups, join the client, validate a GPO and shared-folder permissions. Document onboarding, password reset, account unlock, and offboarding.
+5. [PowerShell Automation](04-PowerShell-Automation/README.md) · **Planned**. Build and test `Get-SystemHealth.ps1`, `Get-ServiceStatus.ps1`, `Get-EventLogSummary.ps1`, `Test-NetworkConnectivity.ps1`, and `Get-LocalAccountInventory.ps1`. Cover disk, memory, services, logs, TCP and local accounts. Validate CSV output and exercise an error path.
+6. [Help Desk Ticketing](05-Help-Desk-Ticketing/README.md) · **In Progress**. Set up GLPI or a local tracker. Record impact, urgency, priority, diagnostics, cause, resolution, validation, closure and evidence for each lab ticket. Publish a knowledge-base article for a repeatable fix.
+7. [Linux Administration](06-Linux-Administration/README.md) · **In Progress**. Use Kali or a separate Linux guest to practice users and groups, ownership and permissions, SSH keys, service and process management, disk inspection, package updates, log review, and baseline hardening.
+8. [Wazuh SIEM](07-Wazuh-SIEM/README.md) · **Operational**. Verify services after a reboot, capture fresh Windows telemetry, and then exercise file integrity monitoring, Sysmon collection, a second endpoint and monitoring rules.
+9. [Threat Detection and Incident Response](08-Threat-Detection-and-Incident-Response/README.md) · **In Progress**. Capture and correlate a local Windows Security 4625 event with its Wazuh alert. Add Sysmon and file integrity triage, false-positive analysis, ATT&CK mapping where supported, and an isolated containment and recovery tabletop.
+10. [Vulnerability Management](09-Vulnerability-Management/README.md) · **Planned**. Inventory authorized lab assets, review Wazuh vulnerability findings, verify CVEs and CVSS context, prioritize a patch, recheck exposure and publish a before-and-after remediation report.
 
-## Phase 1 — IT Support and Infrastructure Fundamentals
+## Next VMware exercise
 
-**Status: Foundational implementation completed**
-
-- [x] Windows virtual machine deployment
-- [x] Linux virtual machine deployment
-- [x] Virtual network configuration
-- [x] NAT and host-only networking
-- [x] Network connectivity troubleshooting
-- [x] Windows service administration
-- [x] Software and endpoint agent installation
-- [x] Application configuration troubleshooting
-- [x] SSL/TLS certificate troubleshooting
-- [x] System log analysis
-- [x] Virtual machine snapshots and recovery preparation
-- [x] Technical documentation
-- [ ] Windows and Linux user account administration
-- [ ] File system and permission management
-- [ ] Operating system backup and restoration
-
-## Phase 2 — Enterprise IT Support
-
-**Status: Planned**
-
-- [ ] Windows Server deployment and administration
-- [ ] Active Directory Domain Services (AD DS)
-- [ ] User and group account management
-- [ ] Password resets and account unlocks
-- [ ] Group Policy administration
-- [ ] DNS and DHCP configuration
-- [ ] Shared folders and NTFS permissions
-- [ ] Remote Desktop support
-- [ ] IT ticketing and incident management
-- [ ] Microsoft 365 administration
-- [ ] Microsoft Entra ID fundamentals
-- [ ] PowerShell automation
-
-## Phase 3 — Cybersecurity Operations
-
-**Status: Initial implementation completed; continued development planned**
-
-- [x] Wazuh SIEM/XDR deployment
-- [x] Windows endpoint agent deployment
-- [x] Endpoint connectivity troubleshooting
-- [x] Centralized security monitoring
-- [x] Windows authentication auditing investigation
-- [ ] Microsoft Sysmon integration
-- [ ] Vulnerability scanning and remediation
-- [ ] Network traffic analysis with Wireshark
-- [ ] Custom security detection rules
-- [ ] Threat hunting
-- [ ] MITRE ATT&CK mapping
-- [ ] SOC alert triage
-- [ ] Incident response investigations
-- [ ] Security automation
-
-## Work in progress
-
-- [Windows authentication detection](03-Threat-Detection/README.md) documents Event ID 4625. Fresh post-recovery alert verification is pending.
-- [Vulnerability management](05-Vulnerability-Management/README.md) records the scanner startup checkpoint. Verified endpoint findings are pending.
-- [Additional projects](07-Projects/README.md)
+On the Windows 11 practice VM, capture a baseline and take a snapshot. Create a standard test account, sign in, reset its password from an administrator session, confirm the new password works, then disable the test account and verify sign-in is blocked. Re-enable it and verify recovery. Record the symptom, actions and validation as a simulated support ticket. Capture screenshots without passwords or personal information.
