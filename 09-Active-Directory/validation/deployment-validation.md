@@ -41,3 +41,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-15 — Verified Step 05. The A record resolved DC01 to 192.168.168.20 and the LDAP SRV record targeted dc01.corp.example.test. SYSVOL and NETLOGON were present. DCDiag passed DC01 connectivity and DNS tests and the enterprise DNS test for corp.example.test.
 
 - 2026-12-15 — Verified Step 06 in Active Directory Users and Computers. Five top-level OUs are visible under corp.example.test: Contractors, Employees, Workstations, Groups, and Disable Accounts. The offboarding OU is spelled Disable Accounts in the lab and Disabled Accounts in the build guide.
+
+- 2026-12-15 — Confirmed the offboarding OU was renamed to Disabled Accounts. All five top-level lab OUs now match the build guide.
