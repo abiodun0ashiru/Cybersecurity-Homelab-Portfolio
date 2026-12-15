@@ -12,7 +12,7 @@
 | 06 | Five OUs | ADUC tree | Verified |
 | 07 | Ten fictional accounts | Sanitized user list | Verified |
 | 08 | Security groups | Groups and nested Finance membership | Verified |
-| 09 | Windows 11 join | Domain identity and secure channel | In progress |
+| 09 | Windows 11 join | Domain identity and secure channel | Verified |
 | 10 | Three GPOs | Applied computer policies | Pending |
 | 11 | SMB and NTFS | Authorized and denied tests | Pending |
 | 12 | RDP | Authorized workstation session | Pending |
@@ -57,3 +57,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-15 — Step 09 is blocked on workstation edition. Settings confirms Windows 11 Home, which lacks on-premises AD domain join. DNS and DC discovery passed. Resume with a domain-join-capable Windows edition.
 
 - 2026-12-15 — Step 09: ADUC on DC01 shows the new workstation computer object in the Workstations OU. Workstation secure channel and employee sign-in remain pending verification.
+
+- 2026-12-15 — Verified Step 09. The separate WIN11-AD-LAB VM runs Windows 11 Enterprise Evaluation and joined corp.example.test. The computer object is in the Workstations OU. Employee sign-in returned corp\employee01 in whoami, and Test-ComputerSecureChannel returned True.
