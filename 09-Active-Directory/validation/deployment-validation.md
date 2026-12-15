@@ -7,7 +7,7 @@
 | 01 | Server VM | Server edition and Desktop Experience screenshot | Verified |
 | 02 | Static IP and hostname | Sanitized hostname and adapter output | Verified |
 | 03 | AD DS role | Feature installation output | Verified |
-| 04 | Domain controller | Domain and controller output | Pending |
+| 04 | Domain controller | Domain and controller output | Verified |
 | 05 | DNS | A record, SRV lookup and DNS test | Pending |
 | 06 | Five OUs | ADUC tree | Pending |
 | 07 | Ten fictional accounts | Sanitized user list | Pending |
@@ -35,3 +35,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-15 — Verified Step 02 from the server console. Windows hostname is DC01. Ethernet0 has static IPv4 192.168.168.20/24, DHCP disabled, and no default gateway. AD DNS validation is scheduled for Step 05.
 
 - 2026-12-15 — Verified Step 03. PowerShell role installation on DC01 returned Success=True, Restart Needed=No, and Exit Code=Success after installing AD DS with management tools. Domain controller promotion is pending.
+
+- 2026-12-15 — Verified Step 04. Get-ADDomain returned corp.example.test with NetBIOS name CORP. Get-ADDomainController returned DC01.corp.example.test at 192.168.168.20. DNS validation remains pending.
