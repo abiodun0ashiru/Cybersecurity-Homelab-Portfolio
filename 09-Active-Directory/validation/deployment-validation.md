@@ -12,7 +12,7 @@
 | 06 | Five OUs | ADUC tree | Verified |
 | 07 | Ten fictional accounts | Sanitized user list | Verified |
 | 08 | Security groups | Groups and nested Finance membership | Verified |
-| 09 | Windows 11 join | Domain identity and secure channel | Pending |
+| 09 | Windows 11 join | Domain identity and secure channel | In progress |
 | 10 | Three GPOs | Applied computer policies | Pending |
 | 11 | SMB and NTFS | Authorized and denied tests | Pending |
 | 12 | RDP | Authorized workstation session | Pending |
@@ -47,3 +47,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-15 — Verified Step 07 in Active Directory Users and Computers. The Employees OU contains ten fictional users, Employee 01 through Employee 10. Employee 10 is disabled for the onboarding exercise.
 
 - 2026-12-15 — Verified Step 08 group creation and Finance nesting from ADUC screenshots. Four security groups are visible in the Groups OU, and GG-Finance is a direct member of DL-Finance-Modify. Individual employee memberships were not shown.
+
+- 2026-12-15 — Step 09 pre-join check: Windows 11 Ethernet1 had a lab-subnet IPv4 address, but the default DNS lookup for the domain controller LDAP SRV record timed out. Next checks are the adapter DNS configuration and a direct DNS query to DC01. Root cause and domain join remain pending.
