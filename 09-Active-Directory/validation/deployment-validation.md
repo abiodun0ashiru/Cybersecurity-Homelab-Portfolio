@@ -11,7 +11,7 @@
 | 05 | DNS | A record, SRV lookup and DNS test | Verified |
 | 06 | Five OUs | ADUC tree | Verified |
 | 07 | Ten fictional accounts | Sanitized user list | Verified |
-| 08 | Security groups | Groups and nested Finance membership | Pending |
+| 08 | Security groups | Groups and nested Finance membership | Verified |
 | 09 | Windows 11 join | Domain identity and secure channel | Pending |
 | 10 | Three GPOs | Applied computer policies | Pending |
 | 11 | SMB and NTFS | Authorized and denied tests | Pending |
@@ -45,3 +45,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-15 — Confirmed the offboarding OU was renamed to Disabled Accounts. All five top-level lab OUs now match the build guide.
 
 - 2026-12-15 — Verified Step 07 in Active Directory Users and Computers. The Employees OU contains ten fictional users, Employee 01 through Employee 10. Employee 10 is disabled for the onboarding exercise.
+
+- 2026-12-15 — Verified Step 08 group creation and Finance nesting from ADUC screenshots. Four security groups are visible in the Groups OU, and GG-Finance is a direct member of DL-Finance-Modify. Individual employee memberships were not shown.
