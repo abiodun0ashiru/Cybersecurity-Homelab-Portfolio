@@ -55,3 +55,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-15 — Step 09 DNS retest passed. Ethernet1 now uses 192.168.168.20 for IPv4 DNS. The LDAP SRV lookup returned dc01.corp.example.test on port 389, and nltest successfully discovered DC01 for corp.example.test. Domain join and employee sign-in remain pending verification.
 
 - 2026-12-15 — Step 09 is blocked on workstation edition. Settings confirms Windows 11 Home, which lacks on-premises AD domain join. DNS and DC discovery passed. Resume with a domain-join-capable Windows edition.
+
+- 2026-12-15 — Step 09: ADUC on DC01 shows the new workstation computer object in the Workstations OU. Workstation secure channel and employee sign-in remain pending verification.
