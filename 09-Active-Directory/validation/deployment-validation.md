@@ -13,7 +13,7 @@
 | 07 | Ten fictional accounts | Sanitized user list | Verified |
 | 08 | Security groups | Groups and nested Finance membership | Verified |
 | 09 | Windows 11 join | Domain identity and secure channel | Verified |
-| 10 | Three GPOs | Applied computer policies | Pending |
+| 10 | Three GPOs | Applied computer policies | In progress |
 | 11 | SMB and NTFS | Authorized and denied tests | Pending |
 | 12 | RDP | Authorized workstation session | Pending |
 | 13 | Help desk tickets | At least eight validated write-ups | Pending |
@@ -59,3 +59,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-15 — Step 09: ADUC on DC01 shows the new workstation computer object in the Workstations OU. Workstation secure channel and employee sign-in remain pending verification.
 
 - 2026-12-15 — Verified Step 09. The separate WIN11-AD-LAB VM runs Windows 11 Enterprise Evaluation and joined corp.example.test. The computer object is in the Workstations OU. Employee sign-in returned corp\employee01 in whoami, and Test-ComputerSecureChannel returned True.
+
+- 2026-12-15 — Step 10: Three enabled GPO links appear on the Workstations OU. The workstation computer policy report confirms OU placement and lists only Default Domain Policy under applied GPOs. Custom GPO settings, filtering, and client application remain under investigation.
