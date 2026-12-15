@@ -29,3 +29,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-15 — Verified Step 01 from the VMware console screenshot. About Windows shows Windows Server 2025 Standard Evaluation, version 24H2, OS build 26100.34034. The desktop and Server Manager confirm Desktop Experience. Activation, update completion, and host-only networking remain pending verification.
 
 - 2026-12-15 — Step 02 baseline: the server console shows one Ethernet adapter with a DHCP lease on the lab subnet and no default gateway. Windows still reports its generated hostname. Static IPv4, the DC01 hostname, and VMware VMnet assignment are pending verification.
+
+- 2026-12-15 — Verified the Windows hostname is DC01 after reboot. Ethernet0 still uses DHCP and has no default gateway. Step 02 remains in progress pending static IPv4 verification.
