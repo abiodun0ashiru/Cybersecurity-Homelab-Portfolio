@@ -51,3 +51,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-15 — Step 09 pre-join check: Windows 11 Ethernet1 had a lab-subnet IPv4 address, but the default DNS lookup for the domain controller LDAP SRV record timed out. Next checks are the adapter DNS configuration and a direct DNS query to DC01. Root cause and domain join remain pending.
 
 - 2026-12-15 — Step 09 diagnosis: Ethernet1 was configured with IPv4 DNS server 192.168.168.1. A direct LDAP SRV lookup from Windows 11 against 192.168.168.20 succeeded and returned dc01.corp.example.test. Changing the workstation resolver to DC01 and retesting default DNS and domain discovery are pending.
+
+- 2026-12-15 — Step 09 DNS retest passed. Ethernet1 now uses 192.168.168.20 for IPv4 DNS. The LDAP SRV lookup returned dc01.corp.example.test on port 389, and nltest successfully discovered DC01 for corp.example.test. Domain join and employee sign-in remain pending verification.
