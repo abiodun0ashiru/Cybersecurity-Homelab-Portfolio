@@ -10,7 +10,7 @@
 | 04 | Domain controller | Domain and controller output | Verified |
 | 05 | DNS | A record, SRV lookup and DNS test | Verified |
 | 06 | Five OUs | ADUC tree | Verified |
-| 07 | Ten fictional accounts | Sanitized user list | Pending |
+| 07 | Ten fictional accounts | Sanitized user list | Verified |
 | 08 | Security groups | Groups and nested Finance membership | Pending |
 | 09 | Windows 11 join | Domain identity and secure channel | Pending |
 | 10 | Three GPOs | Applied computer policies | Pending |
@@ -43,3 +43,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-15 — Verified Step 06 in Active Directory Users and Computers. Five top-level OUs are visible under corp.example.test: Contractors, Employees, Workstations, Groups, and Disable Accounts. The offboarding OU is spelled Disable Accounts in the lab and Disabled Accounts in the build guide.
 
 - 2026-12-15 — Confirmed the offboarding OU was renamed to Disabled Accounts. All five top-level lab OUs now match the build guide.
+
+- 2026-12-15 — Verified Step 07 in Active Directory Users and Computers. The Employees OU contains ten fictional users, Employee 01 through Employee 10. Employee 10 is disabled for the onboarding exercise.
