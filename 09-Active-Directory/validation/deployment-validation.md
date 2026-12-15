@@ -5,7 +5,7 @@
 | Step | Milestone | Evidence required | Status |
 |---|---|---|---|
 | 01 | Server VM | Server edition and Desktop Experience screenshot | Verified |
-| 02 | Static IP and hostname | Sanitized hostname and adapter output | Pending |
+| 02 | Static IP and hostname | Sanitized hostname and adapter output | In progress |
 | 03 | AD DS role | Feature installation output | Pending |
 | 04 | Domain controller | Domain and controller output | Pending |
 | 05 | DNS | A record, SRV lookup and DNS test | Pending |
@@ -27,3 +27,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-15 — VMware console screenshot shows the Windows Server desktop and Server Manager. Defender and Windows Security updates were downloading or installing. Edition (winver), successful update installation, and activation are pending verification.
 
 - 2026-12-15 — Verified Step 01 from the VMware console screenshot. About Windows shows Windows Server 2025 Standard Evaluation, version 24H2, OS build 26100.34034. The desktop and Server Manager confirm Desktop Experience. Activation, update completion, and host-only networking remain pending verification.
+
+- 2026-12-15 — Step 02 baseline: the server console shows one Ethernet adapter with a DHCP lease on the lab subnet and no default gateway. Windows still reports its generated hostname. Static IPv4, the DC01 hostname, and VMware VMnet assignment are pending verification.
