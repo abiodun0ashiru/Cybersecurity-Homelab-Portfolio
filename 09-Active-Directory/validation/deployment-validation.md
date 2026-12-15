@@ -9,7 +9,7 @@
 | 03 | AD DS role | Feature installation output | Verified |
 | 04 | Domain controller | Domain and controller output | Verified |
 | 05 | DNS | A record, SRV lookup and DNS test | Verified |
-| 06 | Five OUs | ADUC tree | Pending |
+| 06 | Five OUs | ADUC tree | Verified |
 | 07 | Ten fictional accounts | Sanitized user list | Pending |
 | 08 | Security groups | Groups and nested Finance membership | Pending |
 | 09 | Windows 11 join | Domain identity and secure channel | Pending |
@@ -39,3 +39,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-15 — Verified Step 04. Get-ADDomain returned corp.example.test with NetBIOS name CORP. Get-ADDomainController returned DC01.corp.example.test at 192.168.168.20. DNS validation remains pending.
 
 - 2026-12-15 — Verified Step 05. The A record resolved DC01 to 192.168.168.20 and the LDAP SRV record targeted dc01.corp.example.test. SYSVOL and NETLOGON were present. DCDiag passed DC01 connectivity and DNS tests and the enterprise DNS test for corp.example.test.
+
+- 2026-12-15 — Verified Step 06 in Active Directory Users and Computers. Five top-level OUs are visible under corp.example.test: Contractors, Employees, Workstations, Groups, and Disable Accounts. The offboarding OU is spelled Disable Accounts in the lab and Disabled Accounts in the build guide.
