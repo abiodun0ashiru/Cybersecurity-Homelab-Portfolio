@@ -4,7 +4,7 @@
 
 | Step | Milestone | Evidence required | Status |
 |---|---|---|---|
-| 01 | Server VM | Server edition and Desktop Experience screenshot | In progress |
+| 01 | Server VM | Server edition and Desktop Experience screenshot | Verified |
 | 02 | Static IP and hostname | Sanitized hostname and adapter output | Pending |
 | 03 | AD DS role | Feature installation output | Pending |
 | 04 | Domain controller | Domain and controller output | Pending |
@@ -25,3 +25,5 @@
 For each milestone record the date, changes made, actual result, issue or fix, and a relative evidence link. Update a row to Verified only after checking its result. Document failures and retests in the same log.
 
 - 2026-12-15 — VMware console screenshot shows the Windows Server desktop and Server Manager. Defender and Windows Security updates were downloading or installing. Edition (winver), successful update installation, and activation are pending verification.
+
+- 2026-12-15 — Verified Step 01 from the VMware console screenshot. About Windows shows Windows Server 2025 Standard Evaluation, version 24H2, OS build 26100.34034. The desktop and Server Manager confirm Desktop Experience. Activation, update completion, and host-only networking remain pending verification.
