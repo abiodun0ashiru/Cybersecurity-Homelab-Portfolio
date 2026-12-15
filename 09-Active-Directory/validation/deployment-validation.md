@@ -4,7 +4,7 @@
 
 | Step | Milestone | Evidence required | Status |
 |---|---|---|---|
-| 01 | Server VM | Server edition and Desktop Experience screenshot | Pending |
+| 01 | Server VM | Server edition and Desktop Experience screenshot | In progress |
 | 02 | Static IP and hostname | Sanitized hostname and adapter output | Pending |
 | 03 | AD DS role | Feature installation output | Pending |
 | 04 | Domain controller | Domain and controller output | Pending |
@@ -23,3 +23,5 @@
 ## Progress log
 
 For each milestone record the date, changes made, actual result, issue or fix, and a relative evidence link. Update a row to Verified only after checking its result. Document failures and retests in the same log.
+
+- 2026-12-15 — VMware console screenshot shows the Windows Server desktop and Server Manager. Defender and Windows Security updates were downloading or installing. Edition (winver), successful update installation, and activation are pending verification.
