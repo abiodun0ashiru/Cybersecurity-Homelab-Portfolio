@@ -97,3 +97,14 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-16 — Dashboard reported it was not ready. Service checks showed wazuh-indexer failed while wazuh-dashboard and wazuh-manager were active. The manager restart reported starting wazuh-authd, but TCP 1515 was not yet reverified. The visible indexer journal contained Java warnings without a decisive failure cause.
 
 - 2026-12-16 — Indexer status showed a startup timeout (exit status 143). Disk usage was 42%. A manual `systemctl start wazuh-indexer` brought the indexer to `active`. The underlying cause of the timeout, dashboard readiness, and TCP 1515 reachability from DC01 remain unverified.
+
+
+## Screenshot evidence
+
+![The workstation session ran under the domain employee account.](../screenshots/domain-sign-in.jpg)
+
+The workstation session ran under the domain employee account.
+
+![The workstation secure-channel check returned True.](../screenshots/secure-channel.jpg)
+
+The workstation secure-channel check returned True.

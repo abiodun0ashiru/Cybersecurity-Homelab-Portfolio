@@ -7,3 +7,14 @@ See the [deployment validation log](../validation/deployment-validation.md) for 
 ## Practice retest — December 16, 2026
 
 The exercise tested removing and restoring `CORP\rdp-support` in the workstation's Remote Desktop Users group. Screenshots show the reproduced remote logon authorization denial and a successful RDP session at `192.168.168.131`. In the successful session, `whoami` returned `corp\rdp-support` and `hostname` returned `DESKTOP-2HB1KMT`.
+
+
+## Screenshot evidence
+
+![Remote Desktop rejected the account before authorization.](../screenshots/rdp-denied.jpg)
+
+Remote Desktop rejected the account before authorization.
+
+![The retest confirmed the workstation hostname and domain support account.](../screenshots/rdp-restored.jpg)
+
+The retest confirmed the workstation hostname and domain support account.
