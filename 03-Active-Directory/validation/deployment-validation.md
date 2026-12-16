@@ -77,3 +77,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-16 — [Account lockout and recovery](../troubleshooting/account-lockout.md) verified. DC01 reported `LockedOut = True` after three failed attempts. A subsequent workstation sign-in returned `corp\employee03`. Two of eight required tickets are verified.
 
 - 2026-12-16 — [Finance employee onboarding](../troubleshooting/employee-onboarding.md) verified. Employee 10 appeared in `GG-Finance`, signed in as `corp\employee10`, and the onboarding test file appeared on the Finance share. Three of eight required tickets are verified.
+
+- 2026-12-16 — [Employee offboarding](../troubleshooting/employee-offboarding.md) verified. Employee 10 was moved to Disabled Accounts and removed from `GG-Finance`. The workstation rejected a fresh sign-in because the account was disabled. Four of eight required tickets are verified.
