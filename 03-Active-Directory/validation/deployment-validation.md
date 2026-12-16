@@ -91,3 +91,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-16 — [Remote support authorization](../troubleshooting/remote-support.md) verified using Step 12 evidence. Eight of eight required tickets are verified.
 
 - 2026-12-16 — Step 14 precheck: Wazuh OVA banner reports 4.14.11 and the host-only interface uses 192.168.168.10. From DC01 at 192.168.168.20, TCP 1514 succeeded and TCP 1515 failed. Enrollment listener and firewall checks are pending.
+
+- 2026-12-16 — Manager-side check confirmed wazuh-manager is active and wazuh-remoted listens on TCP 1514. No TCP 1515 listener was present even though the on-disk auth block enables enrollment on 1515. The filtered current log returned no authd or 1515 matches. Enrollment remains pending.
