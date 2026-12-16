@@ -16,7 +16,7 @@
 | 10 | Three GPOs | Applied computer policies | Verified |
 | 11 | SMB and NTFS | Authorized and denied tests | Verified |
 | 12 | RDP | Authorized workstation session | Verified |
-| 13 | Help desk tickets | At least eight validated write-ups | In progress |
+| 13 | Help desk tickets | At least eight validated write-ups | Verified |
 | 14 | Wazuh | Active DC01 and correlated authentication evidence | Pending |
 | 15 | GitHub evidence | Linked topology, configurations, screenshots and tickets | Pending |
 
@@ -87,3 +87,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-16 — [Domain controller discovery recovery](../troubleshooting/domain-login-failure.md) verified. Forced discovery went from error 1355 to finding DC01 at 192.168.168.20. The post-fix workstation session returned `corp\employee01`. Six of eight required tickets are verified.
 
 - 2026-12-16 — [Group Policy scope recovery](../troubleshooting/group-policy-scope.md) verified. Only Default Domain Policy applied in Computers. All three workstation GPOs appeared again after the computer was returned to Workstations and policy refreshed. Seven of eight required tickets are verified.
+
+- 2026-12-16 — [Remote support authorization](../troubleshooting/remote-support.md) verified using Step 12 evidence. Eight of eight required tickets are verified.
