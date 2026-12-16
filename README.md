@@ -17,7 +17,7 @@ CompTIA Security+ certified IT support candidate with 3+ years of customer-facin
 | [Homelab Infrastructure](00-Homelab-Infrastructure/README.md) | VMware provisioning and lab topology | Operational |
 | [Windows IT Support](01-Windows-IT-Support/README.md) | Windows VM and local-account practice | In Progress |
 | [Networking and Diagnostics](02-Networking-and-Diagnostics/README.md) | VMware DHCP, DNS, routing and TCP recovery | Operational |
-| [Active Directory](03-Active-Directory/README.md) | Windows Server, AD DS, DNS and Group Policy | Planned |
+| [Active Directory](03-Active-Directory/README.md) | Windows Server, AD DS, DNS and Group Policy | In Progress |
 | [PowerShell Automation](04-PowerShell-Automation/README.md) | Read-only Windows inventory and diagnostics | Planned |
 | [Help Desk Ticketing](05-Help-Desk-Ticketing/README.md) | Simulated ticket triage and closure | In Progress |
 | [Linux Administration](06-Linux-Administration/README.md) | systemd, journal and resource diagnostics | In Progress |
