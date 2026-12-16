@@ -17,7 +17,7 @@
 | 11 | SMB and NTFS | Authorized and denied tests | Verified |
 | 12 | RDP | Authorized workstation session | Verified |
 | 13 | Help desk tickets | At least eight validated write-ups | Verified |
-| 14 | Wazuh | Active DC01 and correlated authentication evidence | Pending |
+| 14 | Wazuh | Active DC01 and correlated authentication evidence | In progress |
 | 15 | GitHub evidence | Linked topology, configurations, screenshots and tickets | Pending |
 
 ## Progress log
@@ -89,3 +89,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-16 — [Group Policy scope recovery](../troubleshooting/group-policy-scope.md) verified. Only Default Domain Policy applied in Computers. All three workstation GPOs appeared again after the computer was returned to Workstations and policy refreshed. Seven of eight required tickets are verified.
 
 - 2026-12-16 — [Remote support authorization](../troubleshooting/remote-support.md) verified using Step 12 evidence. Eight of eight required tickets are verified.
+
+- 2026-12-16 — Step 14 precheck: Wazuh OVA banner reports 4.14.11 and the host-only interface uses 192.168.168.10. From DC01 at 192.168.168.20, TCP 1514 succeeded and TCP 1515 failed. Enrollment listener and firewall checks are pending.
