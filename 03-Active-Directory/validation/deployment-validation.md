@@ -75,3 +75,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-16 — Step 13 lockout test in progress. DC01 reported `badPwdCount = 18` and `LockedOut = False` for `employee03`. The displayed threshold was 0. Lockout and recovery have yet to be verified.
 
 - 2026-12-16 — [Account lockout and recovery](../troubleshooting/account-lockout.md) verified. DC01 reported `LockedOut = True` after three failed attempts. A subsequent workstation sign-in returned `corp\employee03`. Two of eight required tickets are verified.
+
+- 2026-12-16 — [Finance employee onboarding](../troubleshooting/employee-onboarding.md) verified. Employee 10 appeared in `GG-Finance`, signed in as `corp\employee10`, and the onboarding test file appeared on the Finance share. Three of eight required tickets are verified.
