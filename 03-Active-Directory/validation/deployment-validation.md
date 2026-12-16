@@ -108,3 +108,9 @@ The workstation session ran under the domain employee account.
 ![The workstation secure-channel check returned True.](../screenshots/secure-channel.jpg)
 
 The workstation secure-channel check returned True.
+
+## Step 14 enrollment evidence
+
+On December 16, 2026, Wazuh showed DC01 (agent 002) as Active on version 4.14.11. This also confirms dashboard access after indexer recovery. Matching a local Windows authentication event with its Wazuh record remains pending.
+
+![DC01 listed as Active in Wazuh](../screenshots/dc01-wazuh-active.png)
