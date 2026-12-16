@@ -85,3 +85,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-16 — [Finance share access troubleshooting](../troubleshooting/access-denied.md) verified. The workstation showed denial, successful access for Employee 04, and denial again on the final retest. Five of eight required tickets are verified.
 
 - 2026-12-16 — [Domain controller discovery recovery](../troubleshooting/domain-login-failure.md) verified. Forced discovery went from error 1355 to finding DC01 at 192.168.168.20. The post-fix workstation session returned `corp\employee01`. Six of eight required tickets are verified.
+
+- 2026-12-16 — [Group Policy scope recovery](../troubleshooting/group-policy-scope.md) verified. Only Default Domain Policy applied in Computers. All three workstation GPOs appeared again after the computer was returned to Workstations and policy refreshed. Seven of eight required tickets are verified.
