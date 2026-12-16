@@ -71,3 +71,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-16 — Verified Step 12 after the earlier authorization denial. The RDP connection bar showed 192.168.168.131, `hostname` returned `DESKTOP-2HB1KMT`, and `whoami` returned `corp\rdp-support` inside the remote session.
 
 - 2026-12-16 — Step 13 started. [Password reset](../troubleshooting/password-reset.md) verified by the workstation password-change confirmation and `whoami` output for `corp\employee02`.
+
+- 2026-12-16 — Step 13 lockout test in progress. DC01 reported `badPwdCount = 18` and `LockedOut = False` for `employee03`. The displayed threshold was 0. Lockout and recovery have yet to be verified.
