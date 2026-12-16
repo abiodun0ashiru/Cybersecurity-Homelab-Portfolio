@@ -16,7 +16,7 @@
 | 10 | Three GPOs | Applied computer policies | Verified |
 | 11 | SMB and NTFS | Authorized and denied tests | Verified |
 | 12 | RDP | Authorized workstation session | Verified |
-| 13 | Help desk tickets | At least eight validated write-ups | Pending |
+| 13 | Help desk tickets | At least eight validated write-ups | In progress |
 | 14 | Wazuh | Active DC01 and correlated authentication evidence | Pending |
 | 15 | GitHub evidence | Linked topology, configurations, screenshots and tickets | Pending |
 
@@ -69,3 +69,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-16 — Step 12: RDP reached the lab workstation and returned a remote logon authorization denial. Local Remote Desktop Users membership and effective logon rights are pending verification.
 
 - 2026-12-16 — Verified Step 12 after the earlier authorization denial. The RDP connection bar showed 192.168.168.131, `hostname` returned `DESKTOP-2HB1KMT`, and `whoami` returned `corp\rdp-support` inside the remote session.
+
+- 2026-12-16 — Step 13 started. [Password reset](../troubleshooting/password-reset.md) verified by the workstation password-change confirmation and `whoami` output for `corp\employee02`.
