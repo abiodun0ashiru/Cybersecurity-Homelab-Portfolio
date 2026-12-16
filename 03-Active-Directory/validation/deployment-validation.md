@@ -79,3 +79,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-16 — [Finance employee onboarding](../troubleshooting/employee-onboarding.md) verified. Employee 10 appeared in `GG-Finance`, signed in as `corp\employee10`, and the onboarding test file appeared on the Finance share. Three of eight required tickets are verified.
 
 - 2026-12-16 — [Employee offboarding](../troubleshooting/employee-offboarding.md) verified. Employee 10 was moved to Disabled Accounts and removed from `GG-Finance`. The workstation rejected a fresh sign-in because the account was disabled. Four of eight required tickets are verified.
+
+- 2026-12-16 — Finance access troubleshooting in progress. WIN11-AD-LAB initially showed a permission denial for the Finance share. The successful retest showed `whoami` returning `corp\employee04` and `employee04-access-retest` listed as a text document on the share. Removal of temporary Finance access and the final denial are pending verification.
