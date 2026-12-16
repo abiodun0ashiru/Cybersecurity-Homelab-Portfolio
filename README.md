@@ -6,6 +6,10 @@ CompTIA Security+ certified IT support candidate with 3+ years of customer-facin
 
 ## Featured evidence
 
+- [Finance share permissions](03-Active-Directory/troubleshooting/access-denied.md) shows denied access, temporary group-based access, and verified revocation.
+- [Domain discovery recovery](03-Active-Directory/troubleshooting/domain-login-failure.md) shows how correcting workstation DNS restored discovery of DC01.
+- [Remote Desktop authorization](03-Active-Directory/troubleshooting/remote-support.md) shows an authorization denial followed by a verified support session.
+
 - [Windows VM network recovery](02-Networking-and-Diagnostics/windows-vm-connectivity-troubleshooting/README.md) explains how I restored DHCP, DNS, routing and external TCP connectivity.
 - [Wazuh SIEM](07-Wazuh-SIEM/README.md) documents Windows enrollment, dashboard TLS remediation and manager recovery. Fresh Windows telemetry and reboot validation are pending.
 - [Windows IT support](01-Windows-IT-Support/README.md) includes the workstation notes and a roadmap for support exercises.
@@ -19,7 +23,7 @@ CompTIA Security+ certified IT support candidate with 3+ years of customer-facin
 | [Networking and Diagnostics](02-Networking-and-Diagnostics/README.md) | VMware DHCP, DNS, routing and TCP recovery | Operational |
 | [Active Directory](03-Active-Directory/README.md) | Windows Server, AD DS, DNS and Group Policy | In Progress |
 | [PowerShell Automation](04-PowerShell-Automation/README.md) | Read-only Windows inventory and diagnostics | Planned |
-| [Help Desk Ticketing](05-Help-Desk-Ticketing/README.md) | Simulated ticket triage and closure | In Progress |
+| [Help Desk Ticketing](05-Help-Desk-Ticketing/README.md) | Eight verified Active Directory support cases and a Wazuh case study | In Progress |
 | [Linux Administration](06-Linux-Administration/README.md) | systemd, journal and resource diagnostics | In Progress |
 | [Wazuh SIEM](07-Wazuh-SIEM/README.md) | Windows enrollment, TLS and service recovery | Operational |
 | [Threat Detection and Incident Response](08-Threat-Detection-and-Incident-Response/README.md) | Windows logon auditing and operational incident documentation | In Progress |
@@ -27,7 +31,7 @@ CompTIA Security+ certified IT support candidate with 3+ years of customer-facin
 
 ## Environment and troubleshooting
 
-[Architecture and inventory](00-Homelab-Infrastructure/README.md) cover VMware Workstation, Windows 11, Kali Linux and the Wazuh appliance. Demonstrated work includes PowerShell network probes, Linux shell and systemd diagnostics, DHCP and DNS recovery, Windows service checks, endpoint enrollment and technical documentation. Active Directory, reusable automation and ticketing workflows are development priorities.
+[Architecture and inventory](00-Homelab-Infrastructure/README.md) cover VMware Workstation, Windows 11, Kali Linux and the Wazuh appliance. Demonstrated work includes PowerShell network probes, Linux shell and systemd diagnostics, DHCP and DNS recovery, Windows service checks, endpoint enrollment and technical documentation. The Active Directory lab includes eight verified support scenarios.
 
 I identify the symptom and impact, collect evidence, isolate the cause, choose and apply a correction, verify recovery, document the result, and record preventive follow-up.
 

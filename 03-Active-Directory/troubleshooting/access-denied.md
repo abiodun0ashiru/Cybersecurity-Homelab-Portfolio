@@ -7,6 +7,12 @@
 3. The final retest showed the share denying access again with the `C:\Users\employee04` command prompt visible.
 
 
+## Simulated ticket details
+
+**Impact and priority.** One employee could not open the Finance share for a temporary assignment. Normal priority for this lab scenario.
+
+**Closure message.** Your approved temporary Finance access was granted and tested. After the assignment, I removed the access and verified that the folder was restricted again.
+
 ## Screenshot evidence
 
 ![Initial Finance share permission denial.](../screenshots/finance-denied.jpg)

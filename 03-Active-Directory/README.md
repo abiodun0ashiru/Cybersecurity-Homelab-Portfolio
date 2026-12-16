@@ -1,8 +1,8 @@
 # Active Directory & Windows Server Administration
 
-**Lab status:** In Progress. Steps 01–12 are verified. Help desk scenarios, Wazuh integration, and final evidence publication are pending.
+**Lab status:** In Progress. Steps 01–13 are verified, including eight help desk scenarios. Wazuh integration and final evidence publication are pending.
 
-[Progress checklist and evidence](validation/deployment-validation.md)
+[Progress checklist and evidence](validation/deployment-validation.md) · [Verified help desk cases](../05-Help-Desk-Ticketing/README.md#verified-active-directory-cases)
 
 ## 01–02 | Build DC01 and configure networking
 
