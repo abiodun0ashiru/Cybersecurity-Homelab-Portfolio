@@ -81,3 +81,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-16 — [Employee offboarding](../troubleshooting/employee-offboarding.md) verified. Employee 10 was moved to Disabled Accounts and removed from `GG-Finance`. The workstation rejected a fresh sign-in because the account was disabled. Four of eight required tickets are verified.
 
 - 2026-12-16 — Finance access troubleshooting in progress. WIN11-AD-LAB initially showed a permission denial for the Finance share. The successful retest showed `whoami` returning `corp\employee04` and `employee04-access-retest` listed as a text document on the share. Removal of temporary Finance access and the final denial are pending verification.
+
+- 2026-12-16 — [Finance share access troubleshooting](../troubleshooting/access-denied.md) verified. The workstation showed denial, successful access for Employee 04, and denial again on the final retest. Five of eight required tickets are verified.
