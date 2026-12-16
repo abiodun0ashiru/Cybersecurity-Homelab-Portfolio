@@ -14,7 +14,7 @@
 | 08 | Security groups | Groups and nested Finance membership | Verified |
 | 09 | Windows 11 join | Domain identity and secure channel | Verified |
 | 10 | Three GPOs | Applied computer policies | Verified |
-| 11 | SMB and NTFS | Authorized and denied tests | Pending |
+| 11 | SMB and NTFS | Authorized and denied tests | Verified |
 | 12 | RDP | Authorized workstation session | Pending |
 | 13 | Help desk tickets | At least eight validated write-ups | Pending |
 | 14 | Wazuh | Active DC01 and correlated authentication evidence | Pending |
@@ -63,3 +63,5 @@ For each milestone record the date, changes made, actual result, issue or fix, a
 - 2026-12-15 — Step 10: Three enabled GPO links appear on the Workstations OU. The workstation computer policy report confirms OU placement and lists only Default Domain Policy under applied GPOs. Custom GPO settings, filtering, and client application remain under investigation.
 
 - 2026-12-15 — Verified Step 10 GPO application. The WIN11-AD-LAB computer policy report lists Workstations - Inactivity Lock, Workstations - Hide Last Sign-in, and Workstations - Logon Auditing as applied from DC01, alongside Default Domain Policy. This verifies policy application; individual settings and behavior were not shown in the summary report.
+
+- 2026-12-16 — Verified Step 11. DC01 shares `C:\LabShares\Finance` as Finance. `CORP\DL-Finance-Modify` has Change and Read on the share and Modify on the NTFS folder. Administrators have Full Control at both layers and SYSTEM has NTFS Full Control. On WIN11-AD-LAB, `whoami` confirmed each test identity. Employee 01 saved and opened the test file, and Employee 04 received a permission denial on the Finance share.
