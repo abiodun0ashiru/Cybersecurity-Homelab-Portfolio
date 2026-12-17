@@ -1,8 +1,21 @@
 # Active Directory & Windows Server Administration
 
-**Lab status:** In Progress. Steps 01–13 are verified, including eight help desk scenarios. Wazuh integration and final evidence publication are pending.
+**Status** Complete. Steps 01–15 are verified in a simulated VMware lab.
 
-[Progress checklist and evidence](validation/deployment-validation.md) · [Verified help desk cases](../05-Help-Desk-Ticketing/README.md#verified-active-directory-cases)
+## Verified outcomes
+
+| Case | Result |
+|---|---|
+| [Domain join and secure channel](validation/deployment-validation.md#screenshot-evidence) | Verified a domain employee sign-in and a healthy workstation trust relationship. |
+| [Finance share access](troubleshooting/access-denied.md) | Verified denial, temporary group-based access, and revocation. |
+| [DNS recovery](troubleshooting/domain-login-failure.md) | Corrected workstation DNS and restored domain controller discovery. |
+| [Group Policy scope](troubleshooting/group-policy-scope.md) | Restored three policies by returning the workstation to the correct OU. |
+| [Remote support](troubleshooting/remote-support.md) | Reproduced an authorization denial and verified a successful RDP retest. |
+| [Wazuh event correlation](validation/deployment-validation.md#windows-authentication-event) | Matched a Windows Kerberos failure to a Wazuh alert. |
+
+[Topology](architecture/network-topology.md) · [As-built configuration](configurations/as-built.md) · [Validation tracker](validation/deployment-validation.md) · [Eight help desk tickets](../05-Help-Desk-Ticketing/README.md#verified-active-directory-cases)
+
+## Lab build guide
 
 ## 01–02 | Build DC01 and configure networking
 

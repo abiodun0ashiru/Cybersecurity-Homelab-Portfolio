@@ -18,7 +18,7 @@
 | 12 | RDP | Authorized workstation session | Verified |
 | 13 | Help desk tickets | At least eight validated write-ups | Verified |
 | 14 | Wazuh | Active DC01 and correlated authentication evidence | Verified |
-| 15 | GitHub evidence | Linked topology, configurations, screenshots and tickets | Pending |
+| 15 | GitHub evidence | Linked topology, configurations, screenshots and tickets | Verified |
 
 ## Progress log
 
@@ -124,3 +124,7 @@ DC01 recorded Security event 4771 for `employee01` at 7:08:22 PM on December 16,
 ![Wazuh event 4771 details with IP addresses and SID redacted](../screenshots/wazuh-4771-1.png)
 
 ![Windows event timestamp and Wazuh rule classification](../screenshots/wazuh-4771-2.png)
+
+## Step 15 portfolio publication
+
+December 17, 2026. Published the [network topology](../architecture/network-topology.md), [as-built configuration](../configurations/as-built.md), and [verified outcomes](../README.md#verified-outcomes). The [ticket index](../../05-Help-Desk-Ticketing/README.md#verified-active-directory-cases) links all eight cases. Steps 01–15 are complete.
