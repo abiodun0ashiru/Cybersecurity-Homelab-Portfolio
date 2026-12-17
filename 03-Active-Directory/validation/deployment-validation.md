@@ -114,3 +114,9 @@ The workstation secure-channel check returned True.
 On December 16, 2026, Wazuh showed DC01 (agent 002) as Active on version 4.14.11. This also confirms dashboard access after indexer recovery. Matching a local Windows authentication event with its Wazuh record remains pending.
 
 ![DC01 listed as Active in Wazuh](../screenshots/dc01-wazuh-active.png)
+
+### Windows authentication event
+
+DC01 recorded Security event 4771 for `employee01` at 7:08:22 PM on December 16, 2026, with failure code `0x18`. The Wazuh overview showed one DC01 result near the same time. Field-level correlation is pending.
+
+![DC01 Security event 4771 with SID and client address redacted](../screenshots/dc01-kerberos-4771.png)
