@@ -17,7 +17,7 @@
 | 11 | SMB and NTFS | Authorized and denied tests | Verified |
 | 12 | RDP | Authorized workstation session | Verified |
 | 13 | Help desk tickets | At least eight validated write-ups | Verified |
-| 14 | Wazuh | Active DC01 and correlated authentication evidence | In progress |
+| 14 | Wazuh | Active DC01 and correlated authentication evidence | Verified |
 | 15 | GitHub evidence | Linked topology, configurations, screenshots and tickets | Pending |
 
 ## Progress log
@@ -117,6 +117,10 @@ On December 16, 2026, Wazuh showed DC01 (agent 002) as Active on version 4.14.11
 
 ### Windows authentication event
 
-DC01 recorded Security event 4771 for `employee01` at 7:08:22 PM on December 16, 2026, with failure code `0x18`. The Wazuh overview showed one DC01 result near the same time. Field-level correlation is pending.
+DC01 recorded Security event 4771 for `employee01` at 7:08:22 PM on December 16, 2026, with failure code `0x18`. The expanded Wazuh record matched the Windows event ID, account, failure code, client address and source port. Its Windows system timestamp, `2026-12-17T00:08:22.3994890Z`, matches December 16 at 7:08:22 PM Eastern. Wazuh classified it as Windows audit failure event, rule `60104`, level `5`.
 
 ![DC01 Security event 4771 with SID and client address redacted](../screenshots/dc01-kerberos-4771.png)
+
+![Wazuh event 4771 details with IP addresses and SID redacted](../screenshots/wazuh-4771-1.png)
+
+![Windows event timestamp and Wazuh rule classification](../screenshots/wazuh-4771-2.png)
