@@ -1,6 +1,6 @@
 # GLPI deployment — execution checklist
 
-**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; patching, static addressing, end-to-end connectivity and GLPI application installation remain pending.
+**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static addressing, end-to-end connectivity and GLPI application installation remain pending.
 
 ## Selected environment
 
@@ -72,12 +72,30 @@ Created a new Ubuntu-compatible VM, allocated CPU, memory and disk, attached the
 ### Operational readiness
 
 - Installation and baseline console checks: **verified**.
-- Updates: the login message reports 60 available updates; patching is not yet verified.
+- Updates: the initial login message reported 60 available updates; the subsequent package baseline is verified in Step 1.7 below.
 - Networking: both NICs have DHCP addresses; planned host-only static address must be checked for availability.
 - SSH: the local listener is confirmed; do not expose SSH to untrusted networks. Verify authorized remote access from the lab network after static configuration.
 - GLPI: not installed or tested yet.
 
-**Next — Step 1.7:** Apply system updates, record package and reboot checks, then proceed to static addressing (1.8) and connectivity tests (1.9).
+## Step 1.7 — Verify system patch baseline
+
+**Completed 2026-12-18.** The initial installation reported 60 available updates. A later verification session established the package baseline before installing the ITSM application.
+
+| Command | Observed result |
+| --- | --- |
+| `sudo apt update` | Ubuntu base, updates, backports and security repositories refreshed without visible errors; all packages reported up to date |
+| `apt list --upgradable` | No packages listed |
+| `uname -r` | Running kernel `7.0.0-48-generic` |
+| `uptime -s` | `2026-12-18 13:23:21` (guest-reported boot time; timezone not established) |
+| Check `/var/run/reboot-required` | `No reboot required` |
+
+![GLPI01 repository, package, kernel and reboot verification](../screenshots/08-glpi01-patch-verification.png)
+
+*Post-installation patch baseline confirmed by the command output. The screenshot demonstrates current package currency against configured repositories, not the exact upgrade transaction or a complete vulnerability assessment.*
+
+**Why it matters:** Establishing a current Linux package baseline, checking the running kernel and confirming the reboot requirement are practical patch-management and operational readiness checks for an IT support technician. The NAT path enabled repository access before the production-like host-only service configuration.
+
+**Next — Step 1.8:** Verify the proposed host-only static address is available; configure it without replacing the NAT default route. Then validate reachability in Step 1.9.
 
 ## Ordered deployment and proof gates
 

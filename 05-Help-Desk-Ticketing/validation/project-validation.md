@@ -1,10 +1,10 @@
 # Project 2 validation ledger
 
-**As of 2026-12-18:** Initial ITSM portfolio documentation established; VM provisioning and Ubuntu installation completed; initial resource, network and SSH diagnostics recorded. Nothing in this file implies that GLPI has been installed or tickets processed.
+**As of 2026-12-18:** Initial ITSM portfolio documentation established; VM provisioning and Ubuntu installation completed; initial resource, network and SSH diagnostics and patch baseline recorded. Nothing in this file implies that GLPI has been installed or tickets processed.
 
 | Step | Deliverable | State | Acceptance evidence |
 | --- | --- | --- | --- |
-| 01 | Dedicated Linux server | In progress — 1.1–1.6 verified | [VM settings](../screenshots/01-glpi01-vm-configuration.png); [OS/hostname](../screenshots/02-glpi01-os-verification.png); patching, static addressing and connectivity pending |
+| 01 | Dedicated Linux server | In progress — 1.1–1.7 verified | [VM settings](../screenshots/01-glpi01-vm-configuration.png); [OS/hostname](../screenshots/02-glpi01-os-verification.png); [Patch baseline](../screenshots/08-glpi01-patch-verification.png); static addressing and connectivity pending |
 | 02 | Apache / PHP / MariaDB | Pending | Healthy service statuses and versions |
 | 03 | GLPI installed and reachable | Pending | Login/dashboard from Windows workstation |
 | 04 | GLPI security hardening | Pending | TLS validation, least privilege, firewall rules |
@@ -31,7 +31,7 @@
 | 1.4 Create virtual machine | Complete | [VMware settings](../screenshots/01-glpi01-vm-configuration.png) |
 | 1.5 Configure adapters | Complete | NAT and Custom VMnet1 shown; host-only VMnet match confirmed by lab owner |
 | 1.6 Install Ubuntu Server | **Complete** | [OS and hostname](../screenshots/02-glpi01-os-verification.png) · [Resources](../screenshots/03-glpi01-resource-verification.png) · [Initial networking](../screenshots/04-glpi01-network-verification.png) · [SSH service and sudo](../screenshots/05-glpi01-ssh-verification.png) · [SSH socket/listener](../screenshots/06-glpi01-ssh-socket-validation.png) · [Follow-up systemd listener](../screenshots/07-glpi01-ssh-systemd-listener.png) |
-| 1.7 Apply updates | Pending | Package and reboot checks |
+| 1.7 Apply updates | **Complete** | [Patch verification](../screenshots/08-glpi01-patch-verification.png); all packages up to date, no upgrades listed, kernel and boot time recorded, no reboot required |
 | 1.8 Assign static address | Pending | Confirm address free and validate guest configuration |
 | 1.9 Test connectivity | Pending | End-to-end network probes |
 
