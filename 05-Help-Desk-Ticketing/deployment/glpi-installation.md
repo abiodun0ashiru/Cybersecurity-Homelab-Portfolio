@@ -1,6 +1,6 @@
 # GLPI deployment — execution checklist
 
-**Status: In progress.** VMware provisioning verified on 2026-12-18. Ubuntu OS installation, network connectivity, GLPI installation and service health are not yet verified.
+**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; patching, static addressing, end-to-end connectivity and GLPI application installation remain pending.
 
 ## Selected environment
 
@@ -27,13 +27,59 @@ Created a new Ubuntu-compatible VM, allocated CPU, memory and disk, attached the
 
 *Original VMware settings captured by the lab owner; personal host file path masked. The evidence directly shows the hardware allocations, ISO-backed CD/DVD and adapter choices. ISO version, VMnet equivalence and display settings were separately confirmed by the lab owner.*
 
-**Next — Step 1.6:** Boot from ISO and install Ubuntu Server. Then verify the installed version, hostname, service updates, unused static address and workstation connectivity before marking Step 1 fully complete.
+## Step 1.6 — Install and verify Ubuntu Server
+
+**Completed 2026-12-18.** Booted the VM from the selected Ubuntu Server installation media, completed the guided installation and rebooted into the installed system. The lab owner verified local login and supplied the following command outputs. This establishes a dedicated Linux host for the future GLPI help desk platform.
+
+### Post-installation checks
+
+| Check | Command | Observed result |
+| --- | --- | --- |
+| OS and hardware platform | `cat /etc/os-release`; `hostnamectl` | Ubuntu 26.04.1 LTS (Resolute Raccoon), hostname `glpi01`, VMware x86-64 |
+| Local account / privilege | `whoami`; `sudo whoami` | `labadmin`; authorized elevation returned `root` |
+| Memory and swap | `free -h` | 3.3 GiB guest-visible RAM; 2.7 GiB available; 3.8 GiB swap |
+| Disk and filesystems | `lsblk`; `df -h /` | 40 GB virtual disk; approximately 19 GiB root LV; 11 GiB available (41% used) |
+| Initial interface status | `ip -br addr`; `ip route` | `ens33` UP, NAT DHCP 192.168.77.135/24; `ens34` UP, host-only DHCP 192.168.168.133/24; default route via 192.168.77.2 on ens33 |
+| SSH diagnostics | `systemctl is-active ssh`; `systemctl is-enabled ssh` | Service active; service unit disabled |
+| SSH socket | `systemctl is-active ssh.socket`; `systemctl is-enabled ssh.socket`; `sudo ss -lntp \| grep ':22'` | Socket active and enabled; TCP 22 listening on IPv4 and IPv6 |
+
+### Evidence and technical interpretation
+
+![Ubuntu release, hostname and local user verification](../screenshots/02-glpi01-os-verification.png)
+
+*Confirms post-installation login, Ubuntu release and server identity. Unique machine and boot identifiers masked.*
+
+![GLPI01 memory, block devices and root filesystem verification](../screenshots/03-glpi01-resource-verification.png)
+
+*Checks usable RAM, swap, virtual disk and root filesystem. The root LV is smaller than the virtual disk; monitor free space and review LVM capacity before substantial database growth.*
+
+![GLPI01 interfaces and routing verification](../screenshots/04-glpi01-network-verification.png)
+
+*Both adapters are up and have different private subnets. Only the NAT adapter has a default route. IPv6 interface identifiers masked. These are initial DHCP addresses, not final static addressing or proof of end-to-end reachability.*
+
+![SSH service state and sudo verification](../screenshots/05-glpi01-ssh-verification.png)
+
+*The SSH service is running but its unit reports disabled; sudo access is confirmed. This prompted verification of the separate socket unit rather than blindly changing service configuration.*
+
+![SSH socket activation and listening port verification](../screenshots/06-glpi01-ssh-socket-validation.png)
+
+*The SSH socket is active and enabled and port 22 is listening on IPv4/IPv6. The service-unit enabled state alone therefore does not establish a fault. Remote authentication, firewall scope and post-reboot behavior still require testing.*
+
+### Operational readiness
+
+- Installation and baseline console checks: **verified**.
+- Updates: the login message reports 60 available updates; patching is not yet verified.
+- Networking: both NICs have DHCP addresses; planned host-only static address must be checked for availability.
+- SSH: the local listener is confirmed; do not expose SSH to untrusted networks. Verify authorized remote access from the lab network after static configuration.
+- GLPI: not installed or tested yet.
+
+**Next — Step 1.7:** Apply system updates, record package and reboot checks, then proceed to static addressing (1.8) and connectivity tests (1.9).
 
 ## Ordered deployment and proof gates
 
 | Stage | Procedure | Required validation | Screenshot |
 | --- | --- | --- | --- |
-| 1 | Provision Ubuntu Server, patch, record `hostnamectl`, `ip -br addr`, `ip route` | GLPI01 reachable from WIN11-AD-LAB across host-only VMnet | `01-glpi01-network.png` |
+| 1 | Provision Ubuntu Server, patch, record `hostnamectl`, `ip -br addr`, `ip route` | GLPI01 reachable from WIN11-AD-LAB across host-only VMnet | `04-glpi01-network-verification.png` (initial); static/connectivity evidence pending |
 | 2 | Install Apache, PHP extensions required by the chosen GLPI release, MariaDB | `systemctl is-active apache2 mariadb`; PHP compatibility checks | `02-apache-mariadb-health.png` |
 | 3 | Create least-privileged application database account | Database account connects locally; no credentials recorded | Redacted terminal only if useful |
 | 4 | Download *official packaged release* of GLPI; verify compatible versions and published checksum when available | Installer compatibility checks pass | Installation results |

@@ -7,8 +7,13 @@
 | Screenshot | Date | Verified outcome |
 | --- | --- | --- |
 | [01-glpi01-vm-configuration.png](01-glpi01-vm-configuration.png) | 2026-12-18 | 4 GB memory, 2 vCPUs, 40 GB disk, ISO-backed CD/DVD, NAT and Custom VMnet1. Personal Windows file path redacted. |
+| [02-glpi01-os-verification.png](02-glpi01-os-verification.png) | 2026-12-18 | Ubuntu 26.04.1 LTS, hostname and local login; machine identifiers masked. |
+| [03-glpi01-resource-verification.png](03-glpi01-resource-verification.png) | 2026-12-18 | Memory, swap, 40 GB virtual disk and root filesystem capacity. |
+| [04-glpi01-network-verification.png](04-glpi01-network-verification.png) | 2026-12-18 | Both interfaces up with initial DHCP addresses and NAT default route; unique IPv6 identifiers masked. |
+| [05-glpi01-ssh-verification.png](05-glpi01-ssh-verification.png) | 2026-12-18 | SSH service active, service unit disabled and sudo works. |
+| [06-glpi01-ssh-socket-validation.png](06-glpi01-ssh-socket-validation.png) | 2026-12-18 | SSH socket active and enabled; port 22 listening on IPv4 and IPv6. |
 
-This screenshot documents VM provisioning, not an installed OS or a functioning GLPI instance.
+These authentic captures support VM provisioning and OS installation, not a functioning GLPI instance. Patching, static configuration, remote access and end-to-end tests remain pending.
 
 ## Existing screenshots — verified Project 1 evidence reused by reference
 
@@ -29,7 +34,7 @@ This screenshot documents VM provisioning, not an installed OS or a functioning 
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| `01-glpi01-network.png` | VMware VM adapters and sanitized `ip -br addr` | Not captured |
+| `07-glpi01-static-network.png` | Verified static address, route and workstation reachability | Not captured |
 | `02-apache-mariadb-health.png` | Enabled, running services | Not captured |
 | `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |
