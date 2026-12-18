@@ -65,6 +65,10 @@ Created a new Ubuntu-compatible VM, allocated CPU, memory and disk, attached the
 
 *The SSH socket is active and enabled and port 22 is listening on IPv4/IPv6. The service-unit enabled state alone therefore does not establish a fault. Remote authentication, firewall scope and post-reboot behavior still require testing.*
 
+![Follow-up SSH socket listener owned by systemd](../screenshots/07-glpi01-ssh-systemd-listener.png)
+
+*Follow-up capture at 08:28 on 2026-12-18: the socket is still active and enabled, and both TCP 22 listeners are owned by systemd without a separate sshd process listed. This is additional evidence of socket activation. The capture alone does not establish that a reboot occurred or that remote authentication or package updates succeeded.*
+
 ### Operational readiness
 
 - Installation and baseline console checks: **verified**.

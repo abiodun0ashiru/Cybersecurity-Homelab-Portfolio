@@ -30,7 +30,7 @@
 | 1.3 Download Ubuntu Server | Complete | Lab owner confirms Ubuntu Server 26.04.1 LTS ISO |
 | 1.4 Create virtual machine | Complete | [VMware settings](../screenshots/01-glpi01-vm-configuration.png) |
 | 1.5 Configure adapters | Complete | NAT and Custom VMnet1 shown; host-only VMnet match confirmed by lab owner |
-| 1.6 Install Ubuntu Server | **Complete** | [OS and hostname](../screenshots/02-glpi01-os-verification.png) · [Resources](../screenshots/03-glpi01-resource-verification.png) · [Initial networking](../screenshots/04-glpi01-network-verification.png) · [SSH service and sudo](../screenshots/05-glpi01-ssh-verification.png) · [SSH socket/listener](../screenshots/06-glpi01-ssh-socket-validation.png) |
+| 1.6 Install Ubuntu Server | **Complete** | [OS and hostname](../screenshots/02-glpi01-os-verification.png) · [Resources](../screenshots/03-glpi01-resource-verification.png) · [Initial networking](../screenshots/04-glpi01-network-verification.png) · [SSH service and sudo](../screenshots/05-glpi01-ssh-verification.png) · [SSH socket/listener](../screenshots/06-glpi01-ssh-socket-validation.png) · [Follow-up systemd listener](../screenshots/07-glpi01-ssh-systemd-listener.png) |
 | 1.7 Apply updates | Pending | Package and reboot checks |
 | 1.8 Assign static address | Pending | Confirm address free and validate guest configuration |
 | 1.9 Test connectivity | Pending | End-to-end network probes |

@@ -12,6 +12,7 @@
 | [04-glpi01-network-verification.png](04-glpi01-network-verification.png) | 2026-12-18 | Both interfaces up with initial DHCP addresses and NAT default route; unique IPv6 identifiers masked. |
 | [05-glpi01-ssh-verification.png](05-glpi01-ssh-verification.png) | 2026-12-18 | SSH service active, service unit disabled and sudo works. |
 | [06-glpi01-ssh-socket-validation.png](06-glpi01-ssh-socket-validation.png) | 2026-12-18 | SSH socket active and enabled; port 22 listening on IPv4 and IPv6. |
+| [07-glpi01-ssh-systemd-listener.png](07-glpi01-ssh-systemd-listener.png) | 2026-12-18 | Follow-up: active/enabled socket and IPv4/IPv6 port 22 listeners owned by systemd only. |
 
 These authentic captures support VM provisioning and OS installation, not a functioning GLPI instance. Patching, static configuration, remote access and end-to-end tests remain pending.
 
@@ -34,7 +35,7 @@ These authentic captures support VM provisioning and OS installation, not a func
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| `07-glpi01-static-network.png` | Verified static address, route and workstation reachability | Not captured |
+| `08-glpi01-static-network.png` | Verified static address, route and workstation reachability | Not captured |
 | `02-apache-mariadb-health.png` | Enabled, running services | Not captured |
 | `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |

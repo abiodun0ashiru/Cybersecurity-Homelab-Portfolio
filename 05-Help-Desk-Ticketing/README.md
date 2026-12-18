@@ -14,7 +14,7 @@
 | Ticketing platform | GLPI **planned**; no verified installation or GLPI screenshots yet |
 | Existing support work | Eight previously verified AD/support exercises linked below, plus the Wazuh monitoring availability case (pending final verification) |
 | New ITSM deliverables | Ticket lifecycle, SLAs, escalation policy, inventory, knowledge base, reports and 18-ticket target |
-| Progress | VM provisioning and server installation documented with six sanitized screenshots; do not count retrospective cases as GLPI-resolved tickets |
+| Progress | VM provisioning and server installation documented with seven sanitized screenshots; do not count retrospective cases as GLPI-resolved tickets |
 
 ## Latest milestone — GLPI01 provisioning and Ubuntu installation (2026-12-18)
 
