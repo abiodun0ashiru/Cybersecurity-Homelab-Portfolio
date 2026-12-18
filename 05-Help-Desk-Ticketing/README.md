@@ -1,39 +1,67 @@
-# Help Desk Ticketing
+# Project 2 — Help Desk Ticketing & IT Service Management (ITSM)
 
-**Status** In Progress
+**Status:** In progress — project documentation established; GLPI deployment and live ticket processing are **not yet verified**.  
+**Environment:** VMware Workstation · Windows Server 2025 / Active Directory · Windows 11 · Linux · Wazuh.  
+**Target roles:** Help Desk Technician · Service Desk Analyst · IT Support Specialist · Technical Support Engineer · Cybersecurity Support Engineer.
 
-Simulated ticket triage and closure in a VMware homelab.
+> **What this project demonstrates:** Translating technical troubleshooting into an auditable service desk workflow: intake → impact/urgency → assignment → investigation → resolution → end-user verification → closure → knowledge management. This is a **simulated enterprise lab**, not production employment.
 
-## Verified Active Directory cases
+## At a glance
 
-| Ticket | Case | Verified outcome |
-|---|---|---|
-| HD-001 | [Password reset](../03-Active-Directory/troubleshooting/password-reset.md) | Employee signed in after changing the temporary password. |
-| HD-002 | [Account lockout](../03-Active-Directory/troubleshooting/account-lockout.md) | Confirmed lockout and restored sign-in. |
-| HD-003 | [Finance share access](../03-Active-Directory/troubleshooting/access-denied.md) | Verified denial, temporary access, and revocation. |
-| HD-004 | [Domain controller discovery](../03-Active-Directory/troubleshooting/domain-login-failure.md) | Restored discovery by correcting workstation DNS. |
-| HD-008 | [Group Policy scope](../03-Active-Directory/troubleshooting/group-policy-scope.md) | Restored three GPOs by returning the workstation to its OU. |
-| AD-ONBOARD | [Employee onboarding](../03-Active-Directory/troubleshooting/employee-onboarding.md) | Verified domain sign-in and Finance share access. |
-| AD-OFFBOARD | [Employee offboarding](../03-Active-Directory/troubleshooting/employee-offboarding.md) | Removed Finance membership and verified sign-in denial. |
-| AD-RDP | [Remote support authorization](../03-Active-Directory/troubleshooting/remote-support.md) | Reproduced authorization denial and verified a successful retest. |
+| Dimension | Evidence / state |
+| --- | --- |
+| Existing infrastructure | Active Directory, workstation troubleshooting and Wazuh artifacts already documented elsewhere in this repository |
+| Ticketing platform | GLPI **planned**; no verified installation or GLPI screenshots yet |
+| Existing support work | Eight previously verified AD/support exercises linked below, plus the Wazuh monitoring availability case (pending final verification) |
+| New ITSM deliverables | Ticket lifecycle, SLAs, escalation policy, inventory, knowledge base, reports and 18-ticket target |
+| Progress | Documentation and evidence-mapping baseline published; do not count retrospective cases as GLPI-resolved tickets |
 
-## Additional scenarios
+## Verified work to migrate into GLPI
 
-| Ticket | Scenario |
-|---|---|
-| HD-001 | Password reset |
-| HD-002 | Locked employee account |
-| HD-003 | Shared folder access denied |
-| HD-004 | Incorrect DNS configuration |
-| HD-005 | Windows Update issue |
-| HD-006 | Windows service stopped |
-| HD-007 | Low disk space |
-| HD-008 | Group Policy not applying |
-| HD-009 | Wazuh agent disconnected |
-| HD-010 | Suspicious authentication alert |
+These are *existing homelab exercises*, not GLPI ticket records. Some legacy case identifiers conflict with the 18-scenario project roadmap; preserve the original source evidence and assign the new `HD-...` ID only once a corresponding GLPI ticket is created.
 
-[HD-009 lab case](case-studies/HD-009-wazuh-agent-disconnected.md). A simulated ticketing platform is planned.
+| Evidence | Demonstrated outcome | Screenshot / source |
+| --- | --- | --- |
+| [Password reset](../03-Active-Directory/troubleshooting/password-reset.md) | Restored domain sign-in after password change | Source write-up |
+| [Account lockout](../03-Active-Directory/troubleshooting/account-lockout.md) | Verified locked state and successful reauthentication | Source write-up |
+| [Finance share permissions](../03-Active-Directory/troubleshooting/access-denied.md) | Access denied → approved group grant → access revoked | [Before](../03-Active-Directory/screenshots/finance-denied.jpg) · [Granted](../03-Active-Directory/screenshots/finance-allowed.jpg) · [Revoked](../03-Active-Directory/screenshots/finance-revoked.jpg) |
+| [DNS/domain discovery](../03-Active-Directory/troubleshooting/domain-login-failure.md) | Recovered DC discovery after DNS correction | [DNS recovery](../03-Active-Directory/screenshots/dns-recovered.jpg) |
+| [Group Policy scope](../03-Active-Directory/troubleshooting/group-policy-scope.md) | Restored three workstation GPOs after correcting OU placement | [Before](../03-Active-Directory/screenshots/gpo-out-of-scope.jpg) · [After](../03-Active-Directory/screenshots/gpo-restored.jpg) |
+| [Onboarding](../03-Active-Directory/troubleshooting/employee-onboarding.md) | New user authenticated and tested Finance share access | Source write-up |
+| [Offboarding](../03-Active-Directory/troubleshooting/employee-offboarding.md) | Disabled user, removed access, denied fresh sign-in | Source write-up |
+| [Remote support](../03-Active-Directory/troubleshooting/remote-support.md) | Authorization failure and successful controlled retest | [Denied](../03-Active-Directory/screenshots/rdp-denied.jpg) · [Restored](../03-Active-Directory/screenshots/rdp-restored.jpg) |
+| [Wazuh monitoring availability](case-studies/HD-009-wazuh-agent-disconnected.md) | Manager diagnostics and service recovery; fresh event/reboot checks still pending | Source case study |
 
-## Next exercises
+See [evidence index](screenshots/README.md) for the actual stored images and their exact provenance; screenshots above are reused via links, not duplicated or presented as GLPI proof.
 
-Set up GLPI or a local tracker. Record impact, urgency, priority, diagnostics, cause, resolution, validation, closure and evidence for each lab ticket. Publish a knowledge-base article for a repeatable fix.
+## Workflow and service-management design
+
+1. **Intake:** capture who reported the issue, user-facing symptoms, affected asset and business impact.
+2. **Classification:** label an incident vs. service request and choose a service category.
+3. **Prioritization:** assess **impact and urgency**, apply [fictional company SLA](policies/service-level-agreements.md).
+4. **Assignment:** dispatch to Level 1; [escalate](policies/escalation-procedures.md) on scope, risk or skills.
+5. **Investigation:** record tests, observations, timestamps, competing hypotheses and measured root cause.
+6. **Resolution and validation:** record changed settings, re-test as the affected user and verify least privilege.
+7. **Communication and closure:** explain the outcome to the fictional employee, log acceptance and close only when validated.
+8. **Knowledge management:** publish reusable instructions with authorization and prevention notes.
+
+## Build and evidence navigation
+
+- [Deployment plan and verification gates](deployment/glpi-installation.md) — installation actions are *planned*, not represented as completed.
+- [Configuration plan](deployment/glpi-configuration.md) — employee/technician accounts, department groups, ITIL categories and inventory.
+- [Security hardening checklist](deployment/security-hardening.md) — least privilege, HTTPS and service account protection.
+- [ITSM ticket register](tickets/README.md) — all **18** planned cases, legacy evidence links and GLPI-verification state.
+- [Sample retrospective case: Finance access](tickets/HD-004-finance-share-access.md) — end-to-end ticket narrative grounded in actual Project 1 proof.
+- [Sample retrospective case: DNS recovery](tickets/HD-015-domain-discovery.md) — diagnostic commands and results documented in prior project.
+- [Knowledge-base templates and planned articles](knowledge-base/README.md).
+- [Asset register](asset-management/asset-inventory.csv) — **candidate assets; verify facts before marking inventoried**.
+- [Service-desk performance report](reports/service-desk-performance.md) — no invented throughput, completion or SLA rates.
+- [Validation checklist](validation/project-validation.md) — clear distinction between verified legacy evidence and not-yet-executed ITSM steps.
+
+## Completion goals — *not yet achieved*
+
+1 GLPI instance · 4+ departments · 2+ technician accounts · 10 employee accounts · 18 GLPI tickets · 15+ **verified** technical resolutions · 10 knowledge articles · 4 SLA levels · 5+ inventoried assets · 2+ security escalation exercises · 1 measured report.
+
+**Next execution gate:** Deploy GLPI01, confirm WIN11-AD-LAB can access its web UI, capture sanitized server/network/dashboard screenshots, and update the [validation log](validation/project-validation.md). Then import verified lab cases into GLPI as **retrospective simulations** with accurate timestamps and no fictitious SLA compliance.
+
+Related projects: [Active Directory](../03-Active-Directory/README.md) · [Wazuh SIEM](../07-Wazuh-SIEM/README.md) · [Threat Detection](../08-Threat-Detection-and-Incident-Response/README.md).

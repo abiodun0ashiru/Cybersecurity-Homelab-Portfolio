@@ -1,0 +1,44 @@
+# Screenshot evidence — Project 2
+
+**Evidence policy:** Publish only authentic captures of completed exercises. No mock GLPI screenshots, fabricated ticket statuses, or screenshots containing passwords, API keys, private keys, real customer data, or identifying account data. Review crop/redaction before every commit.
+
+## Existing screenshots — verified Project 1 evidence reused by reference
+
+| Image | What it supports | Limits |
+| --- | --- | --- |
+| [Finance access initially denied](../../03-Active-Directory/screenshots/finance-denied.jpg) | Symptom / access control | Does **not** prove GLPI intake |
+| [Finance access granted](../../03-Active-Directory/screenshots/finance-allowed.jpg) | Authorized remediation | Test case, not production |
+| [Finance access revoked](../../03-Active-Directory/screenshots/finance-revoked.jpg) | Least-privilege verification | Test case, not production |
+| [DNS recovery](../../03-Active-Directory/screenshots/dns-recovered.jpg) | Before/after domain discovery | Does not show GLPI ticket |
+| [GPO out of scope](../../03-Active-Directory/screenshots/gpo-out-of-scope.jpg) | Root-cause investigation | Project 1 |
+| [GPO restored](../../03-Active-Directory/screenshots/gpo-restored.jpg) | Fix confirmation | Project 1 |
+| [RDP denied](../../03-Active-Directory/screenshots/rdp-denied.jpg) | Initial authorization state | Project 1 |
+| [RDP restored](../../03-Active-Directory/screenshots/rdp-restored.jpg) | Retest | Project 1 |
+| [Windows authentication event](../../03-Active-Directory/screenshots/dc01-kerberos-4771.png) | Security event evidence | Correlation details in Project 1 |
+| [Wazuh correlated event](../../03-Active-Directory/screenshots/wazuh-4771-1.png) | Monitoring / triage | Not proof of automatic ticket integration |
+
+## Screenshots to capture when GLPI is actually deployed
+
+| Planned filename | Minimum evidence | State |
+| --- | --- | --- |
+| `01-glpi01-network.png` | VMware VM adapters and sanitized `ip -br addr` | Not captured |
+| `02-apache-mariadb-health.png` | Enabled, running services | Not captured |
+| `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
+| `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |
+| `05-technician-roles.png` | Role separation, no secret values | Not captured |
+| `06-ticket-submission.png` | End-user creates fictional issue | Not captured |
+| `07-ticket-assignment-sla.png` | Priority, technician, deadlines | Not captured |
+| `08-ticket-investigation.png` | Diagnostic updates and associated asset | Not captured |
+| `09-ticket-verification-and-closure.png` | Verified fix, user communication and closure | Not captured |
+| `10-knowledge-base.png` | Published troubleshooting guidance | Not captured |
+| `11-asset-inventory.png` | Verified registered lab assets | Not captured |
+| `12-wazuh-glpi-escalation.png` | Wazuh evidence manually linked to GLPI ticket | Not captured |
+| `13-performance-report.png` | Actual counted results | Not captured |
+
+## Publishing conventions
+
+- One evidence image should answer **what failed, what changed, or what proved recovery**.
+- Prefer linked screenshots inside a case narrative; avoid repetitive desktop captures.
+- Use descriptive alt text and a one-sentence caption beneath each image.
+- Link screenshots to their specific ticket and the [validation register](../validation/project-validation.md).
+- Retain the authentic date and state of each exercise; mark later documentation as retrospective.
