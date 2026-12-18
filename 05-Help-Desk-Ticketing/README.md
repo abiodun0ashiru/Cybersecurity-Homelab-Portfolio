@@ -14,11 +14,11 @@
 | Ticketing platform | GLPI **planned**; no verified installation or GLPI screenshots yet |
 | Existing support work | Eight previously verified AD/support exercises linked below, plus the Wazuh monitoring availability case (pending final verification) |
 | New ITSM deliverables | Ticket lifecycle, SLAs, escalation policy, inventory, knowledge base, reports and 18-ticket target |
-| Progress | VM provisioning, server installation and patch validation documented with eight curated screenshots; do not count retrospective cases as GLPI-resolved tickets |
+| Progress | VM provisioning, server installation and patch validation documented with nine curated screenshots; do not count retrospective cases as GLPI-resolved tickets |
 
 ## Latest milestone — GLPI01 provisioning, Ubuntu installation and patch verification (2026-12-18)
 
-Configured a dedicated VMware virtual machine with 2 vCPUs, 4 GB RAM, 40 GB SCSI storage, NAT for updates, and a second adapter on the existing host-only VMnet1. Ubuntu Server **26.04.1 LTS** is installed and the `glpi01` hostname, local administrative access, disk/memory, network interfaces and SSH listener have been verified. Package refresh on December 18 confirmed all packages up to date, no listed upgrades and no reboot-required flag. Static IP configuration and end-to-end connectivity tests remain pending.
+Configured a dedicated VMware virtual machine with 2 vCPUs, 4 GB RAM, 40 GB SCSI storage, NAT for updates, and a second adapter on the existing host-only VMnet1. Ubuntu Server **26.04.1 LTS** is installed and the `glpi01` hostname, local administrative access, disk/memory, network interfaces and SSH listener have been verified. Package refresh on December 18 confirmed all packages up to date, no listed upgrades and no reboot-required flag. Static IP prechecks are documented; the address has not yet been assigned and end-to-end connectivity tests remain pending.
 
 ![GLPI01 VMware hardware settings](screenshots/01-glpi01-vm-configuration.png)
 

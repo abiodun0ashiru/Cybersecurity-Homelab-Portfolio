@@ -32,7 +32,7 @@
 | 1.5 Configure adapters | Complete | NAT and Custom VMnet1 shown; host-only VMnet match confirmed by lab owner |
 | 1.6 Install Ubuntu Server | **Complete** | [OS and hostname](../screenshots/02-glpi01-os-verification.png) · [Resources](../screenshots/03-glpi01-resource-verification.png) · [Initial networking](../screenshots/04-glpi01-network-verification.png) · [SSH service and sudo](../screenshots/05-glpi01-ssh-verification.png) · [SSH socket/listener](../screenshots/06-glpi01-ssh-socket-validation.png) · [Follow-up systemd listener](../screenshots/07-glpi01-ssh-systemd-listener.png) |
 | 1.7 Apply updates | **Complete** | [Patch verification](../screenshots/08-glpi01-patch-verification.png); all packages up to date, no upgrades listed, kernel and boot time recorded, no reboot required |
-| 1.8 Assign static address | Pending | Confirm address free and validate guest configuration |
+| 1.8 Assign static address | **In progress** | [Pre-change checks](../screenshots/09-glpi01-static-ip-precheck.png); no responding neighbor and no documented conflict; current DHCP pool, static configuration and persistence checks pending |
 | 1.9 Test connectivity | Pending | End-to-end network probes |
 
 [Provisioning details](../deployment/glpi-installation.md).

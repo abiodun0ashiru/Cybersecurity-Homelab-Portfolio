@@ -14,6 +14,7 @@
 | [06-glpi01-ssh-socket-validation.png](06-glpi01-ssh-socket-validation.png) | 2026-12-18 | SSH socket active and enabled; port 22 listening on IPv4 and IPv6. |
 | [07-glpi01-ssh-systemd-listener.png](07-glpi01-ssh-systemd-listener.png) | 2026-12-18 | Follow-up: active/enabled socket and IPv4/IPv6 port 22 listeners owned by systemd only. |
 | [08-glpi01-patch-verification.png](08-glpi01-patch-verification.png) | 2026-12-18 | Repository refresh, no upgradable packages, running kernel, guest boot time and no reboot-required flag. |
+| [09-glpi01-static-ip-precheck.png](09-glpi01-static-ip-precheck.png) | 2026-12-18 | Pre-change ping/neighbor check for proposed .30, current DHCP interfaces, route and Netplan state; MAC and IPv6 identifiers masked. |
 
 These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration, remote access and end-to-end tests remain pending.
 
@@ -36,7 +37,7 @@ These authentic captures support VM provisioning, OS installation and a verified
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| `09-glpi01-static-network.png` | Verified static address, route and workstation reachability | Not captured |
+| `10-glpi01-static-network.png` | Verified static address, route and workstation reachability | Not captured |
 | `02-apache-mariadb-health.png` | Enabled, running services | Not captured |
 | `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |

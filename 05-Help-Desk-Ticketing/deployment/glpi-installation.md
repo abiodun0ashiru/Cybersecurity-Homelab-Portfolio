@@ -95,7 +95,26 @@ Created a new Ubuntu-compatible VM, allocated CPU, memory and disk, attached the
 
 **Why it matters:** Establishing a current Linux package baseline, checking the running kernel and confirming the reboot requirement are practical patch-management and operational readiness checks for an IT support technician. The NAT path enabled repository access before the production-like host-only service configuration.
 
-**Next — Step 1.8:** Verify the proposed host-only static address is available; configure it without replacing the NAT default route. Then validate reachability in Step 1.9.
+## Step 1.8 — Configure static host-only IPv4
+
+**In progress — pre-change checks recorded 2026-12-18.** The proposed address is `192.168.168.30/24` on `ens34`; preserve DHCP and the IPv4 default route on NAT interface `ens33`.
+
+| Precheck | Observation |
+| --- | --- |
+| Portfolio address review | No other documented assignment of 192.168.168.30 in the 61 text/config files reviewed; Wazuh uses .10 and DC01 uses .20 |
+| Historical DHCP range | .128–.154 in [previous network notes](../../01-Windows-IT-Support/archive/windows-lab-original-notes.md); current pool still needs confirmation |
+| `ping -c 4 192.168.168.30` | Destination Host Unreachable from existing host-only address .133; 100% loss |
+| `ip neigh show 192.168.168.30` | `dev ens34 FAILED`; no neighbor resolved during test |
+| `ip -br addr`; `ip route` | ens33 .77.135/24, ens34 .168.133/24; IPv4 default route via 192.168.77.2 on ens33 |
+| `sudo netplan get` | Existing `00-installer-config.yaml`; DHCPv4 enabled on both interfaces; IPv6 settings present and unchanged |
+
+![Pre-change IP conflict probe and Netplan baseline](../screenshots/09-glpi01-static-ip-precheck.png)
+
+*Failed neighbor resolution supports the absence of a responding device during the test, not guaranteed availability. MAC and link-local IPv6 identifiers masked. Confirm the current VMware DHCP range and other lab assignments before applying the static address.*
+
+Planned change: back up current Netplan files, add a later configuration for ens34 with `dhcp4: false` and address `192.168.168.30/24`, validate and test with `netplan generate` and `netplan try`, then verify IPv4 addressing and default route after reboot. IPv6 configuration is outside this IPv4 change.
+
+**Next:** Complete configuration and persistence checks in Step 1.8 before marking it complete; then validate reachability in Step 1.9.
 
 ## Ordered deployment and proof gates
 
