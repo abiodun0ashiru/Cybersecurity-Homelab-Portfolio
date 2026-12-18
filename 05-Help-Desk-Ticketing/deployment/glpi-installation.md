@@ -1,10 +1,33 @@
 # GLPI deployment — execution checklist
 
-**Status: Planned / unverified.** No GLPI install, login, running services, or screenshots have been confirmed in this repository.
+**Status: In progress.** VMware provisioning verified on 2026-12-18. Ubuntu OS installation, network connectivity, GLPI installation and service health are not yet verified.
 
-## Proposed environment
+## Selected environment
 
-Dedicated Ubuntu Server 24.04 LTS VM `GLPI01` (2 vCPU, 4 GB RAM, 40 GB disk); NAT for controlled package updates and host-only VMnet shared with DC01 and WIN11-AD-LAB. Proposed address `192.168.168.30/24` **only if verified free**. The Project 1 topology documents DC01 at `192.168.168.20`, but reconcile all actual adapter and DNS settings before configuring GLPI.
+Dedicated Ubuntu Server 26.04.1 LTS VM `GLPI01` (2 vCPU, 4 GB RAM, 40 GB disk); NAT for controlled package updates and host-only VMnet shared with DC01 and WIN11-AD-LAB. Proposed address `192.168.168.30/24` **only if verified free**. The Project 1 topology documents DC01 at `192.168.168.20`, but reconcile all actual adapter and DNS settings before configuring GLPI.
+
+## Step 1.1–1.5 — VM provisioning
+
+**Completed 2026-12-18.** Existing AD and Wazuh infrastructure will be reused. A separate GLPI01 VM avoids co-hosting the ticketing platform on the monitoring server or Kali workstation.
+
+| Setting | Verified configuration |
+| --- | --- |
+| Hypervisor / VM | VMware Workstation / GLPI01 |
+| Selected OS media | Ubuntu Server 26.04.1 LTS, ISO attached (version and boot connection confirmed by lab owner) |
+| Memory | 4096 MB (4 GB) |
+| Processors | 2 vCPUs |
+| Storage | 40 GB SCSI virtual disk |
+| Adapter 1 | NAT for controlled internet access and package updates |
+| Adapter 2 | Custom VMnet1, confirmed by lab owner to match the existing host-only lab network |
+| Other hardware | USB controller present; no sound card or printer listed; 3D acceleration disabled per lab owner confirmation |
+
+Created a new Ubuntu-compatible VM, allocated CPU, memory and disk, attached the ISO, and configured two virtual NICs. Kept the host-only network separate from the NAT update path; no guest IP, routing or live reachability is claimed yet.
+
+![Verified VMware hardware configuration](../screenshots/01-glpi01-vm-configuration.png)
+
+*Original VMware settings captured by the lab owner; personal host file path masked. The evidence directly shows the hardware allocations, ISO-backed CD/DVD and adapter choices. ISO version, VMnet equivalence and display settings were separately confirmed by the lab owner.*
+
+**Next — Step 1.6:** Boot from ISO and install Ubuntu Server. Then verify the installed version, hostname, service updates, unused static address and workstation connectivity before marking Step 1 fully complete.
 
 ## Ordered deployment and proof gates
 

@@ -2,6 +2,14 @@
 
 **Evidence policy:** Publish only authentic captures of completed exercises. No mock GLPI screenshots, fabricated ticket statuses, or screenshots containing passwords, API keys, private keys, real customer data, or identifying account data. Review crop/redaction before every commit.
 
+## Project 2 — captured evidence
+
+| Screenshot | Date | Verified outcome |
+| --- | --- | --- |
+| [01-glpi01-vm-configuration.png](01-glpi01-vm-configuration.png) | 2026-12-18 | 4 GB memory, 2 vCPUs, 40 GB disk, ISO-backed CD/DVD, NAT and Custom VMnet1. Personal Windows file path redacted. |
+
+This screenshot documents VM provisioning, not an installed OS or a functioning GLPI instance.
+
 ## Existing screenshots — verified Project 1 evidence reused by reference
 
 | Image | What it supports | Limits |

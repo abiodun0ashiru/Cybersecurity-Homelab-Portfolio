@@ -1,10 +1,10 @@
 # Project 2 validation ledger
 
-**As of 2026-12-18:** Initial ITSM portfolio documentation established. Nothing in this file implies that GLPI has been installed or tickets processed.
+**As of 2026-12-18:** Initial ITSM portfolio documentation established; VM provisioning completed. Nothing in this file implies that GLPI has been installed or tickets processed.
 
 | Step | Deliverable | State | Acceptance evidence |
 | --- | --- | --- | --- |
-| 01 | Dedicated Linux server | Pending | VM settings, OS/hostname and network probes |
+| 01 | Dedicated Linux server | In progress — 1.1–1.5 verified | [VM settings](../screenshots/01-glpi01-vm-configuration.png); OS/hostname and network probes pending |
 | 02 | Apache / PHP / MariaDB | Pending | Healthy service statuses and versions |
 | 03 | GLPI installed and reachable | Pending | Login/dashboard from Windows workstation |
 | 04 | GLPI security hardening | Pending | TLS validation, least privilege, firewall rules |
@@ -20,6 +20,22 @@
 | 14 | Wazuh security case escalations | Pending | 2 manually linked incidents with source logs |
 | 15 | Service desk reporting | Pending | Real ticket counts and valid measurement |
 | 16 | Portfolio documentation | **Started** | README, policies, register and linked historical screenshots |
+
+## Step 1 checkpoints
+
+| Substep | State | Evidence |
+| --- | --- | --- |
+| 1.1 Existing infrastructure | Complete | Existing AD/Wazuh projects |
+| 1.2 Network architecture | Complete | NAT + shared host-only VMnet design |
+| 1.3 Download Ubuntu Server | Complete | Lab owner confirms Ubuntu Server 26.04.1 LTS ISO |
+| 1.4 Create virtual machine | Complete | [VMware settings](../screenshots/01-glpi01-vm-configuration.png) |
+| 1.5 Configure adapters | Complete | NAT and Custom VMnet1 shown; host-only VMnet match confirmed by lab owner |
+| 1.6 Install Ubuntu Server | Pending | Installed OS/hostname verification |
+| 1.7 Apply updates | Pending | Package and reboot checks |
+| 1.8 Assign static address | Pending | Confirm address free and validate guest configuration |
+| 1.9 Test connectivity | Pending | End-to-end network probes |
+
+[Provisioning details](../deployment/glpi-installation.md).
 
 ## Verified foundation from Project 1
 

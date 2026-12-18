@@ -1,6 +1,6 @@
 # Project 2 — Help Desk Ticketing & IT Service Management (ITSM)
 
-**Status:** In progress — project documentation established; GLPI deployment and live ticket processing are **not yet verified**.  
+**Status:** In progress — GLPI01 VM provisioned and hardware/network configuration verified (Steps 1.1–1.5); GLPI application deployment and live ticket processing are **not yet verified**.  
 **Environment:** VMware Workstation · Windows Server 2025 / Active Directory · Windows 11 · Linux · Wazuh.  
 **Target roles:** Help Desk Technician · Service Desk Analyst · IT Support Specialist · Technical Support Engineer · Cybersecurity Support Engineer.
 
@@ -14,7 +14,17 @@
 | Ticketing platform | GLPI **planned**; no verified installation or GLPI screenshots yet |
 | Existing support work | Eight previously verified AD/support exercises linked below, plus the Wazuh monitoring availability case (pending final verification) |
 | New ITSM deliverables | Ticket lifecycle, SLAs, escalation policy, inventory, knowledge base, reports and 18-ticket target |
-| Progress | Documentation and evidence-mapping baseline published; do not count retrospective cases as GLPI-resolved tickets |
+| Progress | VM provisioning documented with sanitized screenshot; do not count retrospective cases as GLPI-resolved tickets |
+
+## Latest milestone — GLPI01 provisioning (2026-12-18)
+
+Configured a dedicated VMware virtual machine with 2 vCPUs, 4 GB RAM, 40 GB SCSI storage, NAT for updates, and a second adapter on the existing host-only VMnet1. Ubuntu Server **26.04.1 LTS** is the selected installation media. The VM configuration is verified; the guest OS installation and connectivity tests are still pending.
+
+![GLPI01 VMware hardware settings](screenshots/01-glpi01-vm-configuration.png)
+
+*VM provisioning evidence: resource allocation and separate NAT/internal network adapters. Local host file path redacted.*
+
+[Deployment notes and validation](deployment/glpi-installation.md#step-11–15--vm-provisioning).
 
 ## Verified work to migrate into GLPI
 
@@ -47,7 +57,7 @@ See [evidence index](screenshots/README.md) for the actual stored images and the
 
 ## Build and evidence navigation
 
-- [Deployment plan and verification gates](deployment/glpi-installation.md) — installation actions are *planned*, not represented as completed.
+- [Deployment plan and verification gates](deployment/glpi-installation.md) — VM provisioning verified; OS and application installation pending.
 - [Configuration plan](deployment/glpi-configuration.md) — employee/technician accounts, department groups, ITIL categories and inventory.
 - [Security hardening checklist](deployment/security-hardening.md) — least privilege, HTTPS and service account protection.
 - [ITSM ticket register](tickets/README.md) — all **18** planned cases, legacy evidence links and GLPI-verification state.
@@ -62,6 +72,6 @@ See [evidence index](screenshots/README.md) for the actual stored images and the
 
 1 GLPI instance · 4+ departments · 2+ technician accounts · 10 employee accounts · 18 GLPI tickets · 15+ **verified** technical resolutions · 10 knowledge articles · 4 SLA levels · 5+ inventoried assets · 2+ security escalation exercises · 1 measured report.
 
-**Next execution gate:** Deploy GLPI01, confirm WIN11-AD-LAB can access its web UI, capture sanitized server/network/dashboard screenshots, and update the [validation log](validation/project-validation.md). Then import verified lab cases into GLPI as **retrospective simulations** with accurate timestamps and no fictitious SLA compliance.
+**Next execution gate:** Install Ubuntu Server 26.04.1 LTS on GLPI01, validate static addressing and connectivity, deploy GLPI and confirm WIN11-AD-LAB can access its web UI, capture sanitized server/network/dashboard screenshots, and update the [validation log](validation/project-validation.md). Then import verified lab cases into GLPI as **retrospective simulations** with accurate timestamps and no fictitious SLA compliance.
 
 Related projects: [Active Directory](../03-Active-Directory/README.md) · [Wazuh SIEM](../07-Wazuh-SIEM/README.md) · [Threat Detection](../08-Threat-Detection-and-Incident-Response/README.md).
