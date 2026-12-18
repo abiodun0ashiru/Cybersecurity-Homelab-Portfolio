@@ -1,10 +1,10 @@
 # GLPI deployment — execution checklist
 
-**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static addressing, end-to-end connectivity and GLPI application installation remain pending.
+**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; end-to-end connectivity and GLPI application installation remain pending.
 
 ## Selected environment
 
-Dedicated Ubuntu Server 26.04.1 LTS VM `GLPI01` (2 vCPU, 4 GB RAM, 40 GB disk); NAT for controlled package updates and host-only VMnet shared with DC01 and WIN11-AD-LAB. Proposed address `192.168.168.30/24` **only if verified free**. The Project 1 topology documents DC01 at `192.168.168.20`, but reconcile all actual adapter and DNS settings before configuring GLPI.
+Dedicated Ubuntu Server 26.04.1 LTS VM `GLPI01` (2 vCPU, 4 GB RAM, 40 GB disk); NAT for controlled package updates and host-only VMnet shared with DC01 and WIN11-AD-LAB. Verified configured host-only address `192.168.168.30/24`. The Project 1 topology documents DC01 at `192.168.168.20`, but reconcile all actual adapter and DNS settings before configuring GLPI.
 
 ## Step 1.1–1.5 — VM provisioning
 
@@ -97,7 +97,7 @@ Created a new Ubuntu-compatible VM, allocated CPU, memory and disk, attached the
 
 ## Step 1.8 — Configure static host-only IPv4
 
-**In progress — pre-change checks recorded 2026-12-18.** The proposed address is `192.168.168.30/24` on `ens34`; preserve DHCP and the IPv4 default route on NAT interface `ens33`.
+**Static configuration verified 2026-12-18.** Pre-change checks: The proposed address is `192.168.168.30/24` on `ens34`; preserve DHCP and the IPv4 default route on NAT interface `ens33`.
 
 | Precheck | Observation |
 | --- | --- |
@@ -114,13 +114,29 @@ Created a new Ubuntu-compatible VM, allocated CPU, memory and disk, attached the
 
 Planned change: back up current Netplan files, add a later configuration for ens34 with `dhcp4: false` and address `192.168.168.30/24`, validate and test with `netplan generate` and `netplan try`, then verify IPv4 addressing and default route after reboot. IPv6 configuration is outside this IPv4 change.
 
-**Next:** Complete configuration and persistence checks in Step 1.8 before marking it complete; then validate reachability in Step 1.9.
+### Post-change validation
+
+| Check | Observed result |
+| --- | --- |
+| `hostname` | glpi01 |
+| `ip -br addr` — ens33 | UP; 192.168.77.135/24 (NAT DHCP) |
+| `ip -br addr` — ens34 | UP; 192.168.168.30/24 (static target); previous .133 no longer shown |
+| `ip route` — default | via 192.168.77.2 dev ens33, proto dhcp |
+| `ip route` — host-only | 192.168.168.0/24 dev ens34, src 192.168.168.30; no second IPv4 default route |
+
+![GLPI01 static IPv4 and preserved NAT default route](../screenshots/10-glpi01-static-network.png)
+
+*The lab owner supplied the requested follow-up screenshot after the reboot instructions. The screenshot confirms addressing and routing; it does not independently record boot time or the current VMware DHCP pool. The prior pool documentation and failed neighbor lookup support the selected address. IPv6 interface identifiers masked.*
+
+**Outcome:** Static addressing verified; mark Step 1.8 complete for the observed configuration. Capture boot time and current DHCP pool as supplementary evidence if needed. End-to-end connectivity and SSH authentication remain unverified.
+
+**Next — Step 1.9:** Test host-only connectivity to DC01 and the Windows workstation, outbound name resolution and HTTPS through NAT, and authorized SSH access from WIN11-AD-LAB.
 
 ## Ordered deployment and proof gates
 
 | Stage | Procedure | Required validation | Screenshot |
 | --- | --- | --- | --- |
-| 1 | Provision Ubuntu Server, patch, record `hostnamectl`, `ip -br addr`, `ip route` | GLPI01 reachable from WIN11-AD-LAB across host-only VMnet | `04-glpi01-network-verification.png` (initial); static/connectivity evidence pending |
+| 1 | Provision Ubuntu Server, patch, record `hostnamectl`, `ip -br addr`, `ip route` | GLPI01 reachable from WIN11-AD-LAB across host-only VMnet | `04-glpi01-network-verification.png` (initial); [static IPv4](../screenshots/10-glpi01-static-network.png); connectivity pending |
 | 2 | Install Apache, PHP extensions required by the chosen GLPI release, MariaDB | `systemctl is-active apache2 mariadb`; PHP compatibility checks | `02-apache-mariadb-health.png` |
 | 3 | Create least-privileged application database account | Database account connects locally; no credentials recorded | Redacted terminal only if useful |
 | 4 | Download *official packaged release* of GLPI; verify compatible versions and published checksum when available | Installer compatibility checks pass | Installation results |

@@ -4,4 +4,4 @@ WIN11-AD-LAB,Workstation,Domain-joined employee endpoint,Windows 11,Verify live 
 Wazuh Server,Server,Security monitoring,Wazuh appliance,Verify live value,Existing lab documentation only,../07-Wazuh-SIEM/README.md
 Kali Linux,Workstation,Network diagnostics,Kali Linux,Verify live value,Existing lab documentation only,../00-Homelab-Infrastructure/README.md
 Existing Windows VM,Workstation,Additional endpoint,Windows,Verify live value,Existing lab documentation only,../01-Windows-IT-Support/README.md
-GLPI01,Server,Planned ITSM hosting,Ubuntu Server 26.04.1 LTS,192.168.168.133 host-only DHCP / 192.168.168.30 proposed,OS installed and baseline verified (2 vCPU / 4 GB / 40 GB); GLPI inventory pending,../deployment/glpi-installation.md
+GLPI01,Server,Planned ITSM hosting,Ubuntu Server 26.04.1 LTS,192.168.168.30 static host-only,OS installed / patched baseline and static addressing verified (2 vCPU / 4 GB / 40 GB); GLPI inventory pending,../deployment/glpi-installation.md

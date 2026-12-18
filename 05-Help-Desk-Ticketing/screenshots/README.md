@@ -15,8 +15,9 @@
 | [07-glpi01-ssh-systemd-listener.png](07-glpi01-ssh-systemd-listener.png) | 2026-12-18 | Follow-up: active/enabled socket and IPv4/IPv6 port 22 listeners owned by systemd only. |
 | [08-glpi01-patch-verification.png](08-glpi01-patch-verification.png) | 2026-12-18 | Repository refresh, no upgradable packages, running kernel, guest boot time and no reboot-required flag. |
 | [09-glpi01-static-ip-precheck.png](09-glpi01-static-ip-precheck.png) | 2026-12-18 | Pre-change ping/neighbor check for proposed .30, current DHCP interfaces, route and Netplan state; MAC and IPv6 identifiers masked. |
+| [10-glpi01-static-network.png](10-glpi01-static-network.png) | 2026-12-18 | Hostname, ens34 static 192.168.168.30/24, ens33 DHCP and preserved NAT default route; IPv6 identifiers masked. |
 
-These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration, remote access and end-to-end tests remain pending.
+These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration is now verified; remote access and end-to-end tests remain pending.
 
 ## Existing screenshots — verified Project 1 evidence reused by reference
 
@@ -37,7 +38,7 @@ These authentic captures support VM provisioning, OS installation and a verified
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| `10-glpi01-static-network.png` | Verified static address, route and workstation reachability | Not captured |
+| `11-glpi01-connectivity.png` | Workstation reachability and end-to-end tests | Not captured |
 | `02-apache-mariadb-health.png` | Enabled, running services | Not captured |
 | `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |

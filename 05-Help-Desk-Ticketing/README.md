@@ -1,6 +1,6 @@
 # Project 2 — Help Desk Ticketing & IT Service Management (ITSM)
 
-**Status:** In progress — GLPI01 VM provisioned and Ubuntu Server installed; OS, resources, initial network configuration, SSH and package currency verified (Steps 1.1–1.7); GLPI application deployment and live ticket processing are **not yet verified**.  
+**Status:** In progress — GLPI01 VM provisioned and Ubuntu Server installed; OS, resources, initial network configuration, SSH and package currency and static host-only IPv4 verified (Steps 1.1–1.8); GLPI application deployment and live ticket processing are **not yet verified**.  
 **Environment:** VMware Workstation · Windows Server 2025 / Active Directory · Windows 11 · Linux · Wazuh.  
 **Target roles:** Help Desk Technician · Service Desk Analyst · IT Support Specialist · Technical Support Engineer · Cybersecurity Support Engineer.
 
@@ -14,11 +14,11 @@
 | Ticketing platform | GLPI **planned**; no verified installation or GLPI screenshots yet |
 | Existing support work | Eight previously verified AD/support exercises linked below, plus the Wazuh monitoring availability case (pending final verification) |
 | New ITSM deliverables | Ticket lifecycle, SLAs, escalation policy, inventory, knowledge base, reports and 18-ticket target |
-| Progress | VM provisioning, server installation and patch validation documented with nine curated screenshots; do not count retrospective cases as GLPI-resolved tickets |
+| Progress | VM provisioning, server installation, patch validation and static addressing documented with ten curated screenshots; do not count retrospective cases as GLPI-resolved tickets |
 
 ## Latest milestone — GLPI01 provisioning, Ubuntu installation and patch verification (2026-12-18)
 
-Configured a dedicated VMware virtual machine with 2 vCPUs, 4 GB RAM, 40 GB SCSI storage, NAT for updates, and a second adapter on the existing host-only VMnet1. Ubuntu Server **26.04.1 LTS** is installed and the `glpi01` hostname, local administrative access, disk/memory, network interfaces and SSH listener have been verified. Package refresh on December 18 confirmed all packages up to date, no listed upgrades and no reboot-required flag. Static IP prechecks are documented; the address has not yet been assigned and end-to-end connectivity tests remain pending.
+Configured a dedicated VMware virtual machine with 2 vCPUs, 4 GB RAM, 40 GB SCSI storage, NAT for updates, and a second adapter on the existing host-only VMnet1. Ubuntu Server **26.04.1 LTS** is installed and the `glpi01` hostname, local administrative access, disk/memory, network interfaces and SSH listener have been verified. Package refresh on December 18 confirmed all packages up to date, no listed upgrades and no reboot-required flag. GLPI01 now uses static host-only IPv4 `192.168.168.30/24` on ens34 while NAT DHCP and the default IPv4 route remain on ens33. End-to-end connectivity tests remain pending.
 
 ![GLPI01 VMware hardware settings](screenshots/01-glpi01-vm-configuration.png)
 
@@ -61,7 +61,7 @@ See [evidence index](screenshots/README.md) for the actual stored images and the
 
 ## Build and evidence navigation
 
-- [Deployment plan and verification gates](deployment/glpi-installation.md) — VM provisioning, OS installation and patch baseline verified; static IP, connectivity and application deployment pending.
+- [Deployment plan and verification gates](deployment/glpi-installation.md) — VM provisioning, OS installation, patch baseline and static IP verified; connectivity and application deployment pending.
 - [Configuration plan](deployment/glpi-configuration.md) — employee/technician accounts, department groups, ITIL categories and inventory.
 - [Security hardening checklist](deployment/security-hardening.md) — least privilege, HTTPS and service account protection.
 - [ITSM ticket register](tickets/README.md) — all **18** planned cases, legacy evidence links and GLPI-verification state.
@@ -76,6 +76,6 @@ See [evidence index](screenshots/README.md) for the actual stored images and the
 
 1 GLPI instance · 4+ departments · 2+ technician accounts · 10 employee accounts · 18 GLPI tickets · 15+ **verified** technical resolutions · 10 knowledge articles · 4 SLA levels · 5+ inventoried assets · 2+ security escalation exercises · 1 measured report.
 
-**Next execution gate:** Configure and validate static addressing (Step 1.8) and connectivity, deploy GLPI and confirm WIN11-AD-LAB can access its web UI, capture sanitized server/network/dashboard screenshots, and update the [validation log](validation/project-validation.md). Then import verified lab cases into GLPI as **retrospective simulations** with accurate timestamps and no fictitious SLA compliance.
+**Next execution gate:** Validate end-to-end connectivity (Step 1.9), deploy GLPI and confirm WIN11-AD-LAB can access its web UI, capture sanitized server/network/dashboard screenshots, and update the [validation log](validation/project-validation.md). Then import verified lab cases into GLPI as **retrospective simulations** with accurate timestamps and no fictitious SLA compliance.
 
 Related projects: [Active Directory](../03-Active-Directory/README.md) · [Wazuh SIEM](../07-Wazuh-SIEM/README.md) · [Threat Detection](../08-Threat-Detection-and-Incident-Response/README.md).
