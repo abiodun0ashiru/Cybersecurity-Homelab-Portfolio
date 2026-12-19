@@ -1,6 +1,6 @@
 # GLPI deployment — execution checklist
 
-**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI 12 baseline package compatibility assessed; Apache installed and local HTTP verified; PHP local execution verified; PHP 8.5.4 and required extension checks verified; MariaDB installed and local SQL access verified; database baseline hardening verified on 2026-12-19; post-reboot application stack health verified on 2026-12-19; workstation HTTP access, application database provisioning and GLPI installation remain pending.
+**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI 12 baseline package compatibility assessed; Apache installed and local HTTP verified; PHP local execution verified; PHP 8.5.4 and required extension checks verified; MariaDB installed and local SQL access verified; database baseline hardening verified on 2026-12-19; post-reboot application stack health verified on 2026-12-19; workstation HTTP and database isolation verified on 2026-12-19; application database provisioning and GLPI installation remain pending.
 
 ## Selected environment
 
@@ -330,7 +330,26 @@ Reference: [MariaDB secure installation](https://mariadb.com/docs/server/clients
 
 *Both services restarted successfully and MariaDB retained its loopback-only binding. PHP CLI version was reconfirmed; prior PHP execution evidence is documented in Step 2.3. This is a stack health check, not proof of GLPI application operation.*
 
-**Next — Step 2.7:** From WIN11-AD-LAB, confirm TCP port 80 and browse to `http://192.168.168.30/` to verify the Apache default page. Check that TCP 3306 is not reachable from the workstation. Keep this preliminary HTTP test within the lab network; trusted HTTPS and firewall controls remain future gates.
+## Step 2.7 — Workstation web connectivity and database isolation
+
+**Complete — 2026-12-19.** Tested from WIN11-AD-LAB, source IPv4 192.168.168.131, to GLPI01 at 192.168.168.30.
+
+| Test | Observed outcome |
+| --- | --- |
+| `ping 192.168.168.30` | 4/4 replies; 0% loss |
+| `Test-NetConnection 192.168.168.30 -Port 80` | TcpTestSucceeded: True |
+| `Test-NetConnection 192.168.168.30 -Port 3306` | TcpTestSucceeded: False (expected); PingSucceeded: True |
+| Edge browser: `http://192.168.168.30/` | Apache2 Ubuntu default page rendered |
+
+![Windows TCP and ICMP reachability tests](../screenshots/29-win11-glpi01-web-connectivity.webp)
+
+*Positive web-service test and negative database-port test demonstrate the intended separation from the workstation. The negative test is consistent with the independently verified database loopback binding; it does not independently prove firewall policy.*
+
+![Apache default page rendered in Edge on the lab workstation](../screenshots/30-win11-apache-browser-access.png)
+
+*HTTP page rendered remotely; the browser's Not secure indication is expected for this preliminary lab-only HTTP test. GLPI is not yet installed and trusted HTTPS is still pending.*
+
+**Stage 2 complete. Next — Step 3:** Create a dedicated `glpi` database and local-only application account, grant privileges only on that schema, verify login with the application account, and confirm it has no global administrative privileges. Do not capture credentials or authentication hashes.
 
 Reference: [Apache ServerName directive](https://httpd.apache.org/docs/current/mod/core.html#servername).
 
@@ -339,7 +358,7 @@ Reference: [Apache ServerName directive](https://httpd.apache.org/docs/current/m
 | Stage | Procedure | Required validation | Screenshot |
 | --- | --- | --- | --- |
 | 1 | Provision Ubuntu Server, patch, record `hostnamectl`, `ip -br addr`, `ip route` | GLPI01 reachable from WIN11-AD-LAB across host-only VMnet | `04-glpi01-network-verification.png` (initial); [static IPv4](../screenshots/10-glpi01-static-network.png); [Windows SSH](../screenshots/15-win11-glpi01-remote-ssh.png) verified; [peer recovery](../screenshots/16-glpi01-peer-connectivity-recovery.png) verified; [package refresh retest](../screenshots/17-glpi01-apt-refresh-retest.png) passed visually |
-| 2 | Install Apache, PHP extensions required by the chosen GLPI release, MariaDB | `systemctl is-active apache2 mariadb`; PHP compatibility checks | [Post-reboot health](../screenshots/28-glpi01-application-stack-health.png) verified; workstation HTTP pending |
+| 2 | Install Apache, PHP extensions required by the chosen GLPI release, MariaDB | `systemctl is-active apache2 mariadb`; PHP compatibility checks | [Post-reboot health](../screenshots/28-glpi01-application-stack-health.png) verified; [Windows TCP tests](../screenshots/29-win11-glpi01-web-connectivity.webp) and [Apache browser access](../screenshots/30-win11-apache-browser-access.png) verified |
 | 3 | Create least-privileged application database account | Database account connects locally; no credentials recorded | Redacted terminal only if useful |
 | 4 | Download *official packaged release* of GLPI; verify compatible versions and published checksum when available | Installer compatibility checks pass | Installation results |
 | 5 | Configure Apache DocumentRoot as `/var/www/glpi/public`; grant web-write access only where required | Apache `configtest` passes and Windows browser reaches GLPI | `03-glpi-login-and-dashboard.png` |

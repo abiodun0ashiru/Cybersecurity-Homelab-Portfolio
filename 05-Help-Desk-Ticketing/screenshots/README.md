@@ -34,6 +34,8 @@
 | [26-glpi01-mariadb-sql-retest.png](26-glpi01-mariadb-sql-retest.png) | 2026-12-19 | Corrected SELECT VERSION() and SHOW DATABASES both succeeded; no test database listed. |
 | [27-glpi01-mariadb-hardening-verification.png](27-glpi01-mariadb-hardening-verification.png) | 2026-12-19 | MariaDB account inventory, absence of anonymous/remote root accounts and test schema, and loopback binding verified. |
 | [28-glpi01-application-stack-health.png](28-glpi01-application-stack-health.png) | 2026-12-19 | Post-reboot stack validation: enabled and active services, PHP 8.5.4, clean Apache syntax, HTTP 200, responsive MariaDB and loopback binding. |
+| [29-win11-glpi01-web-connectivity.webp](29-win11-glpi01-web-connectivity.webp) | 2026-12-19 | Windows ping and TCP 80 succeed; TCP 3306 fails as intended. |
+| [30-win11-apache-browser-access.png](30-win11-apache-browser-access.png) | 2026-12-19 | Apache default page loads from GLPI01 in Microsoft Edge over the lab network. |
 
 These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
@@ -56,7 +58,7 @@ These authentic captures support VM provisioning, OS installation and a verified
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| Workstation HTTP and database isolation | Windows TCP 80 success, Apache page, TCP 3306 inaccessible | Pending |
+| GLPI scoped database account | Local login and schema-only privileges; no secrets or hashes | Pending |
 | `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |
 | `05-technician-roles.png` | Role separation, no secret values | Not captured |
