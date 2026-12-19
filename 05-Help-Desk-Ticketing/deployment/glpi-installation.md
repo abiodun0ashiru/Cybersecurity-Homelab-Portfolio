@@ -1,6 +1,6 @@
 # GLPI deployment — execution checklist
 
-**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI 12 baseline package compatibility assessed; installation and runtime tests remain pending.
+**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI 12 baseline package compatibility assessed; Apache installed and local HTTP verified; PHP/MariaDB and GLPI installation remain pending.
 
 ## Selected environment
 
@@ -209,7 +209,27 @@ Recommended target is **GLPI 12.0.3**, the current security release listed on th
 
 References: [GLPI 12 official system requirements](https://www.glpi-project.org/en/glpi-12-release/) · [GLPI official releases](https://github.com/glpi-project/glpi/releases) · [Official container build workflow](https://github.com/glpi-project/docker-images/blob/main/.github/workflows/glpi.yml).
 
-**Next — Step 2.2:** Install Apache from Ubuntu repositories, verify service state, boot enablement, configuration syntax, and local HTTP response. PHP/MariaDB and external workstation HTTP checks follow.
+## Step 2.2 — Apache installation and validation
+
+**Complete — December 19, 2026.** Apache installed from Ubuntu packages and verified at the console.
+
+| Check | Observed result |
+| --- | --- |
+| `systemctl is-active apache2` | active |
+| `systemctl is-enabled apache2` | enabled |
+| `sudo apache2ctl configtest` | Syntax OK, nonfatal AH00558 ServerName warning |
+| `sudo ss -lntp \| grep ':80'` | Apache listening on wildcard TCP/80 |
+| `curl -I http://127.0.0.1` | HTTP/1.1 200 OK; Apache/2.4.66 (Ubuntu) response header |
+
+![Apache service state, syntax, listener and local HTTP response](../screenshots/19-glpi01-apache-verification.png)
+
+*Apache service health and local HTTP response verified. The global ServerName was not explicitly set; Apache used 127.0.1.1 and emitted a warning but the syntax check passed. No remote HTTP access or GLPI application is claimed.*
+
+Planned cleanup: specify global ServerName using the confirmed host-only address (192.168.168.30:80) in a dedicated Apache configuration fragment, validate syntax and reload. Restrict the final GLPI web service to the intended lab network before use; no external NAT port forwarding is needed.
+
+**Next — Step 2.3:** Install PHP, Apache PHP integration and required extensions based on the [GLPI 12.0.3 dependency manifest](https://github.com/glpi-project/glpi/blob/12.0.3/composer.json); check PHP version, modules and a minimal local PHP execution test, then remove the test file. MariaDB installation and web access checks follow.
+
+Reference: [Apache ServerName directive](https://httpd.apache.org/docs/current/mod/core.html#servername).
 
 ## Ordered deployment and proof gates
 
