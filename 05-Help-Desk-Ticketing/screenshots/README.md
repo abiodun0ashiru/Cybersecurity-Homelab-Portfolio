@@ -31,6 +31,7 @@
 | [23-glpi01-php-dependency-verification.png](23-glpi01-php-dependency-verification.png) | 2026-12-19 | PHP 8.5.4, bcmath, DOM, XML extensions and Apache PHP/rewrite modules verified. |
 | [24-glpi01-mariadb-service-and-sql.png](24-glpi01-mariadb-service-and-sql.png) | 2026-12-19 | MariaDB 11.8.6 installed, active/enabled; local SQL session and system schemas; mistyped query documented. |
 | [25-glpi01-mariadb-loopback-listener.png](25-glpi01-mariadb-loopback-listener.png) | 2026-12-19 | MariaDB listening on 127.0.0.1:3306 only. |
+| [26-glpi01-mariadb-sql-retest.png](26-glpi01-mariadb-sql-retest.png) | 2026-12-19 | Corrected SELECT VERSION() and SHOW DATABASES both succeeded; no test database listed. |
 
 These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 

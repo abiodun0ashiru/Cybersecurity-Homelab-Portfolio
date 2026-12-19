@@ -275,7 +275,7 @@ Planned cleanup: specify global ServerName using the confirmed host-only address
 | `systemctl is-active mariadb` | active |
 | `systemctl is-enabled mariadb` | enabled |
 | `sudo mariadb` | Connected; server banner 11.8.6-MariaDB-5ubuntu0.1 |
-| `SELECT VERSON();` | Error 1305 due to misspelled function; correct syntax is `SELECT VERSION();` (retest in Step 2.5) |
+| `SELECT VERSON();` | Error 1305 due to misspelled function; correct syntax is `SELECT VERSION();` (corrected retest below) |
 | `SHOW DATABASES;` | Four system schemas: information_schema, mysql, performance_schema, sys |
 | `sudo ss -lntp \| grep ':3306'` | mariadbd listening on 127.0.0.1:3306 only |
 
@@ -286,6 +286,12 @@ Planned cleanup: specify global ServerName using the confirmed host-only address
 ![MariaDB loopback-only listener](../screenshots/25-glpi01-mariadb-loopback-listener.png)
 
 *Database bound to IPv4 loopback, consistent with co-hosting PHP and MariaDB on GLPI01. No DB port forwarding or external firewall allow rule is needed.*
+
+### SQL query retest
+
+![Corrected SQL version query and system schemas](../screenshots/26-glpi01-mariadb-sql-retest.png)
+
+*Retest on 2026-12-19: the corrected `SELECT VERSION();` returned MariaDB 11.8.6-MariaDB-5ubuntu0.1 from Ubuntu. `SHOW DATABASES;` returned the same four system schemas without errors; no test database present. This confirms SQL operation, not completion of account hardening.*
 
 **Next — Step 2.5:** Run MariaDB's hardening utility, preserve local root socket authentication, remove anonymous and remote root accounts and test database access, then verify account list, server version and bind address. Create a dedicated application database and scoped account in the later database provisioning stage; never publish credentials. Reference: [MariaDB secure installation](https://mariadb.com/docs/server/clients-and-utilities/deployment-tools/mariadb-secure-installation).
 
