@@ -58,7 +58,8 @@ These authentic captures support VM provisioning, OS installation and a verified
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| GLPI scoped database account | Local login and schema-only privileges; no secrets or hashes | Pending |
+| 31-glpi-database-account-verification.png | Administrative account inventory, schema character set/collation and scoped grants (no hashes) | Pending capture |
+| 32-glpi-database-least-privilege-test.png | Local application login, empty schema, expected system-table denial | Reviewed 2026-12-19; upload pending (file-transfer workspace unavailable) |
 | `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |
 | `05-technician-roles.png` | Role separation, no secret values | Not captured |

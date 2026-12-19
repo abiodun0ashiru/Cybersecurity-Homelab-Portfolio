@@ -6,7 +6,7 @@
 | --- | --- |
 | Least privilege | Named GLPI admin; technician and requester permissions separately tested |
 | Default accounts | Change/disable demo/default accounts before use; verify no default credential works |
-| Database | [Baseline verified](../screenshots/27-glpi01-mariadb-hardening-verification.png): only localhost accounts; no anonymous account or test schema; bind address 127.0.0.1. [Loopback binding persisted after reboot](../screenshots/28-glpi01-application-stack-health.png). [Windows TCP 3306 negative test](../screenshots/29-win11-glpi01-web-connectivity.webp) passed (inaccessible). Dedicated local GLPI account scoped to `glpi` database pending. |
+| Database | [Baseline verified](../screenshots/27-glpi01-mariadb-hardening-verification.png): only localhost accounts; no anonymous account or test schema; bind address 127.0.0.1. [Loopback binding persisted after reboot](../screenshots/28-glpi01-application-stack-health.png). [Windows TCP 3306 negative test](../screenshots/29-win11-glpi01-web-connectivity.webp) passed (inaccessible). Local GLPI account login to `glpi` and denied SELECT on mysql.user verified on 2026-12-19; full account inventory and grant scope pending. Image upload pending. |
 | Web application | Official supported GLPI release; Apache DocumentRoot `.../glpi/public`; restricted writable paths |
 | TLS | Use lab-issued or otherwise trusted certificate with correct SAN; validate from Windows. Never bypass warnings as the finished state |
 | Network | Planned: UFW inbound deny; allow only necessary web/admin ports from authorized lab clients. Workstation HTTP and database isolation verified; firewall rules not yet validated. |
