@@ -32,8 +32,8 @@
 | [24-glpi01-mariadb-service-and-sql.png](24-glpi01-mariadb-service-and-sql.png) | 2026-12-19 | MariaDB 11.8.6 installed, active/enabled; local SQL session and system schemas; mistyped query documented. |
 | [25-glpi01-mariadb-loopback-listener.png](25-glpi01-mariadb-loopback-listener.png) | 2026-12-19 | MariaDB listening on 127.0.0.1:3306 only. |
 | [26-glpi01-mariadb-sql-retest.png](26-glpi01-mariadb-sql-retest.png) | 2026-12-19 | Corrected SELECT VERSION() and SHOW DATABASES both succeeded; no test database listed. |
-
 | [27-glpi01-mariadb-hardening-verification.png](27-glpi01-mariadb-hardening-verification.png) | 2026-12-19 | MariaDB account inventory, absence of anonymous/remote root accounts and test schema, and loopback binding verified. |
+| [28-glpi01-application-stack-health.png](28-glpi01-application-stack-health.png) | 2026-12-19 | Post-reboot stack validation: enabled and active services, PHP 8.5.4, clean Apache syntax, HTTP 200, responsive MariaDB and loopback binding. |
 
 These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
@@ -56,7 +56,7 @@ These authentic captures support VM provisioning, OS installation and a verified
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| `02-apache-mariadb-health.png` | Enabled, running services | Not captured |
+| Workstation HTTP and database isolation | Windows TCP 80 success, Apache page, TCP 3306 inaccessible | Pending |
 | `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |
 | `05-technician-roles.png` | Role separation, no secret values | Not captured |
