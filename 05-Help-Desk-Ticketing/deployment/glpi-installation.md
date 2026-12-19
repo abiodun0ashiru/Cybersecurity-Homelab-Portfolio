@@ -1,6 +1,6 @@
 # GLPI deployment — execution checklist
 
-**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh timeout retest and GLPI application installation remain pending.
+**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI application compatibility and installation remain pending.
 
 ## Selected environment
 
@@ -132,7 +132,7 @@ Planned change: back up current Netplan files, add a later configuration for ens
 
 ## Step 1.9 — End-to-end connectivity tests
 
-**Network checks complete — December 19, 2026.** Package refresh retest pending before Stage 2. Tested both internal lab and outbound paths before application installation.
+**Network checks complete — December 19, 2026.** Package refresh subsequently completed without visible errors (see Step 2.1). Tested both internal lab and outbound paths before application installation.
 
 | Check | Actual result | State |
 | --- | --- | --- |
@@ -181,15 +181,23 @@ The lab owner confirmed DC01 and Wazuh were powered off during the initial test.
 
 *Power-state verification and retesting resolved the internal reachability issue. Public host-key fingerprint masked. ICMP is not a verification of AD DNS, LDAP or Wazuh application health. The APT timeout is not conclusively diagnosed; rerun and record exit status before installing packages.*
 
-**Outcome:** Step 1.9 network connectivity accepted. Stage 1 server baseline and cross-platform connectivity verified; package update timeout remains an application-installation preflight item.
+**Outcome:** Step 1.9 network connectivity accepted. Stage 1 server baseline and cross-platform connectivity verified; package update timeout did not recur during the follow-up in Step 2.1.
 
-**Next — Step 2 preflight:** Repeat `sudo apt update`, immediately capture `echo $?`, and check available Apache/PHP/MariaDB package versions with `apt-cache policy apache2 php mariadb-server`. Resolve any persistent timeout and confirm supported PHP/database versions for the selected GLPI release before installation.
+## Step 2.1 — Application stack preflight
+
+**In progress — 2026-12-19.** Repeated `sudo apt update` after the earlier timeout. Ubuntu base, security, updates and backports repositories returned Hit; APT reported all packages up to date and returned to the shell without visible warnings or errors.
+
+![Successful package refresh retest](../screenshots/17-glpi01-apt-refresh-retest.png)
+
+*The prior timeout did not recur. Exit status was not separately captured and no package installation is claimed.*
+
+**Next:** Check available Apache/PHP/MariaDB package versions with `apt-cache policy apache2 php mariadb-server`; verify supported PHP and database versions for the intended GLPI release before installation.
 
 ## Ordered deployment and proof gates
 
 | Stage | Procedure | Required validation | Screenshot |
 | --- | --- | --- | --- |
-| 1 | Provision Ubuntu Server, patch, record `hostnamectl`, `ip -br addr`, `ip route` | GLPI01 reachable from WIN11-AD-LAB across host-only VMnet | `04-glpi01-network-verification.png` (initial); [static IPv4](../screenshots/10-glpi01-static-network.png); [Windows SSH](../screenshots/15-win11-glpi01-remote-ssh.png) verified; [peer recovery](../screenshots/16-glpi01-peer-connectivity-recovery.png) verified; package refresh retest pending |
+| 1 | Provision Ubuntu Server, patch, record `hostnamectl`, `ip -br addr`, `ip route` | GLPI01 reachable from WIN11-AD-LAB across host-only VMnet | `04-glpi01-network-verification.png` (initial); [static IPv4](../screenshots/10-glpi01-static-network.png); [Windows SSH](../screenshots/15-win11-glpi01-remote-ssh.png) verified; [peer recovery](../screenshots/16-glpi01-peer-connectivity-recovery.png) verified; [package refresh retest](../screenshots/17-glpi01-apt-refresh-retest.png) passed visually |
 | 2 | Install Apache, PHP extensions required by the chosen GLPI release, MariaDB | `systemctl is-active apache2 mariadb`; PHP compatibility checks | `02-apache-mariadb-health.png` |
 | 3 | Create least-privileged application database account | Database account connects locally; no credentials recorded | Redacted terminal only if useful |
 | 4 | Download *official packaged release* of GLPI; verify compatible versions and published checksum when available | Installer compatibility checks pass | Installation results |

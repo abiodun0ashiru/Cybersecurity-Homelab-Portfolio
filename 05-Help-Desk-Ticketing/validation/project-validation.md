@@ -4,8 +4,8 @@
 
 | Step | Deliverable | State | Acceptance evidence |
 | --- | --- | --- | --- |
-| 01 | Dedicated Linux server | **Complete — 1.1–1.9 network baseline verified** | [VM settings](../screenshots/01-glpi01-vm-configuration.png); [OS/hostname](../screenshots/02-glpi01-os-verification.png); [Patch baseline](../screenshots/08-glpi01-patch-verification.png); [Static address](../screenshots/10-glpi01-static-network.png); workstation SSH and [DC01/Wazuh recovery](../screenshots/16-glpi01-peer-connectivity-recovery.png) verified; APT timeout retest pending before Stage 2 |
-| 02 | Apache / PHP / MariaDB | Pending | Healthy service statuses and versions |
+| 01 | Dedicated Linux server | **Complete — 1.1–1.9 network baseline verified** | [VM settings](../screenshots/01-glpi01-vm-configuration.png); [OS/hostname](../screenshots/02-glpi01-os-verification.png); [Patch baseline](../screenshots/08-glpi01-patch-verification.png); [Static address](../screenshots/10-glpi01-static-network.png); workstation SSH and [DC01/Wazuh recovery](../screenshots/16-glpi01-peer-connectivity-recovery.png) verified; [APT refresh retest](../screenshots/17-glpi01-apt-refresh-retest.png) passed visually |
+| 02 | Apache / PHP / MariaDB | In progress — 2.1 preflight | [APT refresh retest](../screenshots/17-glpi01-apt-refresh-retest.png); candidate versions and service installation pending |
 | 03 | GLPI installed and reachable | Pending | Login/dashboard from Windows workstation |
 | 04 | GLPI security hardening | Pending | TLS validation, least privilege, firewall rules |
 | 05 | Fictional departments | Pending | GLPI group inventory |
@@ -33,7 +33,7 @@
 | 1.6 Install Ubuntu Server | **Complete** | [OS and hostname](../screenshots/02-glpi01-os-verification.png) · [Resources](../screenshots/03-glpi01-resource-verification.png) · [Initial networking](../screenshots/04-glpi01-network-verification.png) · [SSH service and sudo](../screenshots/05-glpi01-ssh-verification.png) · [SSH socket/listener](../screenshots/06-glpi01-ssh-socket-validation.png) · [Follow-up systemd listener](../screenshots/07-glpi01-ssh-systemd-listener.png) |
 | 1.7 Apply updates | **Complete** | [Patch verification](../screenshots/08-glpi01-patch-verification.png); all packages up to date, no upgrades listed, kernel and boot time recorded, no reboot required |
 | 1.8 Assign static address | **Complete — configuration verified** | [Pre-change checks](../screenshots/09-glpi01-static-ip-precheck.png) · [Static IPv4 and routes](../screenshots/10-glpi01-static-network.png); subsequent boot timestamp and retained static address documented in 1.9; current DHCP pool not independently captured |
-| 1.9 Test connectivity | **Complete — network checks verified** | [Internal probes failed](../screenshots/11-glpi01-internal-reachability.png) · [Outbound IP/DNS](../screenshots/12-glpi01-internet-dns.png) · [HTTPS 403](../screenshots/13-glpi01-https-response.png) · [Windows TCP/22](../screenshots/14-win11-glpi01-tcp-connectivity.png) · [SSH session](../screenshots/15-win11-glpi01-remote-ssh.png); [Peer recovery](../screenshots/16-glpi01-peer-connectivity-recovery.png); APT timeout retest pending prior to Stage 2 |
+| 1.9 Test connectivity | **Complete — network checks verified** | [Internal probes failed](../screenshots/11-glpi01-internal-reachability.png) · [Outbound IP/DNS](../screenshots/12-glpi01-internet-dns.png) · [HTTPS 403](../screenshots/13-glpi01-https-response.png) · [Windows TCP/22](../screenshots/14-win11-glpi01-tcp-connectivity.png) · [SSH session](../screenshots/15-win11-glpi01-remote-ssh.png); [Peer recovery](../screenshots/16-glpi01-peer-connectivity-recovery.png); [APT refresh retest](../screenshots/17-glpi01-apt-refresh-retest.png) shows no recurrence of timeout |
 
 [Provisioning details](../deployment/glpi-installation.md).
 
