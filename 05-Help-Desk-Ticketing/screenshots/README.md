@@ -29,6 +29,8 @@
 | [21-glpi01-php-runtime-test.png](21-glpi01-php-runtime-test.png) | 2026-12-19 | PHP runtime OK via Apache; temporary test file removal command returned without visible errors. |
 | [22-glpi01-apache-syntax-retest.png](22-glpi01-apache-syntax-retest.png) | 2026-12-19 | Apache configtest Syntax OK with no previous ServerName warning. |
 | [23-glpi01-php-dependency-verification.png](23-glpi01-php-dependency-verification.png) | 2026-12-19 | PHP 8.5.4, bcmath, DOM, XML extensions and Apache PHP/rewrite modules verified. |
+| [24-glpi01-mariadb-service-and-sql.png](24-glpi01-mariadb-service-and-sql.png) | 2026-12-19 | MariaDB 11.8.6 installed, active/enabled; local SQL session and system schemas; mistyped query documented. |
+| [25-glpi01-mariadb-loopback-listener.png](25-glpi01-mariadb-loopback-listener.png) | 2026-12-19 | MariaDB listening on 127.0.0.1:3306 only. |
 
 These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
@@ -51,7 +53,7 @@ These authentic captures support VM provisioning, OS installation and a verified
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| MariaDB installation | Server version, active/enabled service, local SQL connection and listener scope | Pending |
+| MariaDB hardening | Secure installation retest, account and test-schema checks, loopback binding | Pending |
 | `02-apache-mariadb-health.png` | Enabled, running services | Not captured |
 | `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |

@@ -1,6 +1,6 @@
 # GLPI deployment — execution checklist
 
-**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI 12 baseline package compatibility assessed; Apache installed and local HTTP verified; PHP local execution verified; PHP 8.5.4 and required extension checks verified; MariaDB and GLPI installation remain pending.
+**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI 12 baseline package compatibility assessed; Apache installed and local HTTP verified; PHP local execution verified; PHP 8.5.4 and required extension checks verified; MariaDB installed and local SQL access verified; database hardening and GLPI installation remain pending.
 
 ## Selected environment
 
@@ -265,7 +265,29 @@ Planned cleanup: specify global ServerName using the confirmed host-only address
 
 *The follow-up confirms the previously unverified dependencies and Apache integration. Combined with the earlier PHP runtime test and extension capture, this establishes the PHP baseline for GLPI 12. The exact package installation/remediation transaction was not captured. GLPI's own runtime requirements check and database connectivity remain future acceptance gates.*
 
-**Next — Step 2.4:** Install MariaDB from Ubuntu repositories; verify server version, service active/enabled, local administrative connection and loopback-only database listener. Secure database settings and create the least-privilege application database account in subsequent steps.
+## Step 2.4 — MariaDB installation and validation
+
+**Complete — 2026-12-19.** MariaDB installed and local administration verified.
+
+| Check | Observed result |
+| --- | --- |
+| `mariadb --version` | MariaDB 11.8.6 |
+| `systemctl is-active mariadb` | active |
+| `systemctl is-enabled mariadb` | enabled |
+| `sudo mariadb` | Connected; server banner 11.8.6-MariaDB-5ubuntu0.1 |
+| `SELECT VERSON();` | Error 1305 due to misspelled function; correct syntax is `SELECT VERSION();` (retest in Step 2.5) |
+| `SHOW DATABASES;` | Four system schemas: information_schema, mysql, performance_schema, sys |
+| `sudo ss -lntp \| grep ':3306'` | mariadbd listening on 127.0.0.1:3306 only |
+
+![MariaDB version, service state and local SQL session](../screenshots/24-glpi01-mariadb-service-and-sql.png)
+
+*Server version independently visible in the connection banner; a mistyped function returned an SQL error, while the database listing succeeded. No GLPI schema or application database account exists in the captured state.*
+
+![MariaDB loopback-only listener](../screenshots/25-glpi01-mariadb-loopback-listener.png)
+
+*Database bound to IPv4 loopback, consistent with co-hosting PHP and MariaDB on GLPI01. No DB port forwarding or external firewall allow rule is needed.*
+
+**Next — Step 2.5:** Run MariaDB's hardening utility, preserve local root socket authentication, remove anonymous and remote root accounts and test database access, then verify account list, server version and bind address. Create a dedicated application database and scoped account in the later database provisioning stage; never publish credentials. Reference: [MariaDB secure installation](https://mariadb.com/docs/server/clients-and-utilities/deployment-tools/mariadb-secure-installation).
 
 Reference: [Apache ServerName directive](https://httpd.apache.org/docs/current/mod/core.html#servername).
 
