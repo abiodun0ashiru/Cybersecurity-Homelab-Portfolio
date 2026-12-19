@@ -1,6 +1,6 @@
 # GLPI deployment — execution checklist
 
-**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability and GLPI application installation remain pending.
+**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh timeout retest and GLPI application installation remain pending.
 
 ## Selected environment
 
@@ -132,19 +132,19 @@ Planned change: back up current Netplan files, add a later configuration for ens
 
 ## Step 1.9 — End-to-end connectivity tests
 
-**In progress — December 19, 2026.** Tested both internal lab and outbound paths before application installation.
+**Network checks complete — December 19, 2026.** Package refresh retest pending before Stage 2. Tested both internal lab and outbound paths before application installation.
 
 | Check | Actual result | State |
 | --- | --- | --- |
 | `uptime -s` | 2026-12-19 20:30:40 (guest time); subsequent SSH session still shows .30 | Static address persistence supported |
-| GLPI01 → DC01 (.20) | Destination Host Unreachable from .30, 100% loss | Investigate |
-| GLPI01 → Wazuh (.10) | Destination Host Unreachable from .30, 100% loss | Investigate |
+| GLPI01 → DC01 (.20) | Initially Destination Host Unreachable from .30, 100% loss; after power-on 4/4 replies, 0% loss | Recovered |
+| GLPI01 → Wazuh (.10) | Initially Destination Host Unreachable from .30, 100% loss; after power-on 4/4 replies, 0% loss | Recovered |
 | GLPI01 → 1.1.1.1 | 4/4 replies, 0% loss, 28.802 ms average | Pass |
 | `getent ahostsv4 archive.ubuntu.com` | Multiple IPv4 addresses returned | Pass |
 | `curl -I --connect-timeout 10 https://archive.ubuntu.com/ubuntu/` | HTTP/1.1 403 Forbidden | HTTPS response observed; requested resource denied |
 | WIN11-AD-LAB → GLPI01 | 4/4 replies, 0% loss, ~1 ms average | Pass |
 | `Test-NetConnection 192.168.168.30 -Port 22` | True; source 192.168.168.131 (Ethernet0) | Pass |
-| `ssh labadmin@192.168.168.30` | Password-authenticated session; hostname glpi01, whoami labadmin, static IPv4 .30 visible | Pass; independent host-key comparison not captured |
+| `ssh labadmin@192.168.168.30` | Password-authenticated session; hostname glpi01, whoami labadmin, static IPv4 .30 visible | Pass; console public-key fingerprint subsequently retrieved and matches original client prompt |
 
 ![Internal reachability diagnostics and boot timestamp](../screenshots/11-glpi01-internal-reachability.png)
 
@@ -164,20 +164,32 @@ Planned change: back up current Netplan files, add a later configuration for ens
 
 ![Authenticated Windows-to-Ubuntu SSH session](../screenshots/15-win11-glpi01-remote-ssh.png)
 
-*The remote session confirms server identity by hostname and lab account, and shows the static IP after a subsequent boot. SSH fingerprint and IPv6 interface identifiers masked; no password visible. Compare the host key directly with the console before trusting it if not already done.*
+*The remote session confirms server identity by hostname and lab account, and shows the static IP after a subsequent boot. SSH fingerprint and IPv6 interface identifiers masked; no password visible. The subsequent console public-key fingerprint matches the original client prompt; the evidence confirms a retrospective comparison, not that it occurred before first acceptance.*
 
-### Remaining diagnostics
+### Recovery and follow-up (2026-12-19)
 
-- Confirm DC01 and Wazuh are powered on, connected to the same host-only VMnet1, and still use their documented IPv4 addresses.
-- From GLPI01, repeat pings and inspect `ip neigh show dev ens34`. If neighbor resolution succeeds but ping fails, test expected service ports before changing any firewall settings.
-- Confirm actual package repository access using `sudo apt update`.
-- Do not change the verified GLPI01 address or disable host firewalls simply to make ICMP pass. Finish Step 1.9 once peer connectivity is verified; GLPI application deployment remains pending.
+The lab owner confirmed DC01 and Wazuh were powered off during the initial test. After starting both VMs, GLPI01 successfully reached both without changing network configuration or disabling firewalls.
+
+| Retest | Observed result |
+| --- | --- |
+| DC01 (.20) | 4/4 replies; 0% loss; average 92.147 ms |
+| Wazuh (.10) | 4/4 replies; 0% loss; average 201.807 ms |
+| SSH public host-key check | ED25519 console fingerprint matches prior client prompt |
+| `sudo apt update` | Four configured Ubuntu repositories returned Hit; `Error: Timeout was reached` also printed; all packages reported up to date |
+
+![Peer reachability restored after starting DC01 and Wazuh, with package refresh timeout](../screenshots/16-glpi01-peer-connectivity-recovery.png)
+
+*Power-state verification and retesting resolved the internal reachability issue. Public host-key fingerprint masked. ICMP is not a verification of AD DNS, LDAP or Wazuh application health. The APT timeout is not conclusively diagnosed; rerun and record exit status before installing packages.*
+
+**Outcome:** Step 1.9 network connectivity accepted. Stage 1 server baseline and cross-platform connectivity verified; package update timeout remains an application-installation preflight item.
+
+**Next — Step 2 preflight:** Repeat `sudo apt update`, immediately capture `echo $?`, and check available Apache/PHP/MariaDB package versions with `apt-cache policy apache2 php mariadb-server`. Resolve any persistent timeout and confirm supported PHP/database versions for the selected GLPI release before installation.
 
 ## Ordered deployment and proof gates
 
 | Stage | Procedure | Required validation | Screenshot |
 | --- | --- | --- | --- |
-| 1 | Provision Ubuntu Server, patch, record `hostnamectl`, `ip -br addr`, `ip route` | GLPI01 reachable from WIN11-AD-LAB across host-only VMnet | `04-glpi01-network-verification.png` (initial); [static IPv4](../screenshots/10-glpi01-static-network.png); [Windows SSH](../screenshots/15-win11-glpi01-remote-ssh.png) verified; peer reachability pending |
+| 1 | Provision Ubuntu Server, patch, record `hostnamectl`, `ip -br addr`, `ip route` | GLPI01 reachable from WIN11-AD-LAB across host-only VMnet | `04-glpi01-network-verification.png` (initial); [static IPv4](../screenshots/10-glpi01-static-network.png); [Windows SSH](../screenshots/15-win11-glpi01-remote-ssh.png) verified; [peer recovery](../screenshots/16-glpi01-peer-connectivity-recovery.png) verified; package refresh retest pending |
 | 2 | Install Apache, PHP extensions required by the chosen GLPI release, MariaDB | `systemctl is-active apache2 mariadb`; PHP compatibility checks | `02-apache-mariadb-health.png` |
 | 3 | Create least-privileged application database account | Database account connects locally; no credentials recorded | Redacted terminal only if useful |
 | 4 | Download *official packaged release* of GLPI; verify compatible versions and published checksum when available | Installer compatibility checks pass | Installation results |
