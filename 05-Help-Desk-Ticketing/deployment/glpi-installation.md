@@ -1,6 +1,6 @@
 # GLPI deployment — execution checklist
 
-**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI 12 baseline package compatibility assessed; Apache installed and local HTTP verified; PHP local execution verified; PHP extension checks, MariaDB and GLPI installation remain pending.
+**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI 12 baseline package compatibility assessed; Apache installed and local HTTP verified; PHP local execution verified; PHP 8.5.4 and required extension checks verified; MariaDB and GLPI installation remain pending.
 
 ## Selected environment
 
@@ -229,7 +229,7 @@ Planned cleanup: specify global ServerName using the confirmed host-only address
 
 ## Step 2.3 — PHP installation and execution
 
-**In progress — 2026-12-19.** PHP executes successfully via Apache. The lab owner supplied the module list, local execution proof, cleanup command and a clean Apache syntax retest.
+**Complete — 2026-12-19.** PHP executes successfully via Apache. The lab owner supplied the module list, local execution proof, cleanup command and a clean Apache syntax retest.
 
 | Check | Observed result |
 | --- | --- |
@@ -253,7 +253,19 @@ Planned cleanup: specify global ServerName using the confirmed host-only address
 
 *Syntax OK with no recurrence of the earlier ServerName warning. The actual config fragment was not separately captured.*
 
-**Next:** Confirm PHP version, required XML/bcmath modules, and Apache PHP/rewrite integration. If XML/bcmath are missing, install the appropriate PHP packages from Ubuntu, restart Apache and repeat filtered checks. Validate GLPI's [12.0.3 dependency manifest](https://github.com/glpi-project/glpi/blob/12.0.3/composer.json); do not mark this step complete until the remaining checks pass. MariaDB follows.
+### Final PHP dependency retest
+
+| Check | Observed result |
+| --- | --- |
+| `php -v` | PHP 8.5.4 CLI (Ubuntu), Zend OPcache 8.5.4 |
+| Filtered PHP module list | bcmath, dom, SimpleXML, xml, xmlreader, xmlwriter present |
+| `sudo apache2ctl -M` (filtered) | php_module (shared), rewrite_module (shared) |
+
+![PHP runtime version, XML and bcmath extensions, and Apache modules](../screenshots/23-glpi01-php-dependency-verification.png)
+
+*The follow-up confirms the previously unverified dependencies and Apache integration. Combined with the earlier PHP runtime test and extension capture, this establishes the PHP baseline for GLPI 12. The exact package installation/remediation transaction was not captured. GLPI's own runtime requirements check and database connectivity remain future acceptance gates.*
+
+**Next — Step 2.4:** Install MariaDB from Ubuntu repositories; verify server version, service active/enabled, local administrative connection and loopback-only database listener. Secure database settings and create the least-privilege application database account in subsequent steps.
 
 Reference: [Apache ServerName directive](https://httpd.apache.org/docs/current/mod/core.html#servername).
 
