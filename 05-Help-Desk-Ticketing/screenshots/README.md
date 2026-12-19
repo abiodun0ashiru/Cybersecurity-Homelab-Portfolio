@@ -23,6 +23,7 @@
 | [15-win11-glpi01-remote-ssh.png](15-win11-glpi01-remote-ssh.png) | 2026-12-19 | Successful remote SSH authentication, hostname, username and static address; fingerprint and IPv6 identifiers masked. |
 | [16-glpi01-peer-connectivity-recovery.png](16-glpi01-peer-connectivity-recovery.png) | 2026-12-19 | DC01/Wazuh reachability restored after power-on; SSH public fingerprint comparison; APT timeout remains; fingerprint masked. |
 | [17-glpi01-apt-refresh-retest.png](17-glpi01-apt-refresh-retest.png) | 2026-12-19 | Retest: all four repositories returned Hit; all packages up to date; no visible timeout or error. |
+| [18-glpi01-package-candidates.png](18-glpi01-package-candidates.png) | 2026-12-19 | Apache 2.4.66, PHP 8.5 metapackage and MariaDB 11.8.6 candidates; all three not yet installed. |
 
 These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
@@ -45,7 +46,7 @@ These authentic captures support VM provisioning, OS installation and a verified
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| Application package versions | Apache, PHP and MariaDB candidate versions | Pending |
+| Apache installation | Running/enabled Apache, syntax test and local HTTP response | Pending |
 | `02-apache-mariadb-health.png` | Enabled, running services | Not captured |
 | `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |

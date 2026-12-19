@@ -1,6 +1,6 @@
 # GLPI deployment — execution checklist
 
-**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI application compatibility and installation remain pending.
+**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI 12 baseline package compatibility assessed; installation and runtime tests remain pending.
 
 ## Selected environment
 
@@ -185,13 +185,31 @@ The lab owner confirmed DC01 and Wazuh were powered off during the initial test.
 
 ## Step 2.1 — Application stack preflight
 
-**In progress — 2026-12-19.** Repeated `sudo apt update` after the earlier timeout. Ubuntu base, security, updates and backports repositories returned Hit; APT reported all packages up to date and returned to the shell without visible warnings or errors.
+**Preflight complete — 2026-12-19.** Repeated `sudo apt update` after the earlier timeout. Ubuntu base, security, updates and backports repositories returned Hit; APT reported all packages up to date and returned to the shell without visible warnings or errors.
 
 ![Successful package refresh retest](../screenshots/17-glpi01-apt-refresh-retest.png)
 
 *The prior timeout did not recur. Exit status was not separately captured and no package installation is claimed.*
 
-**Next:** Check available Apache/PHP/MariaDB package versions with `apt-cache policy apache2 php mariadb-server`; verify supported PHP and database versions for the intended GLPI release before installation.
+### Package candidates and target release
+
+`apt-cache policy apache2 php mariadb-server` confirmed the three packages are not yet installed and are available from the configured Ubuntu repositories.
+
+| Package | Candidate | GLPI 12 published baseline | Assessment |
+| --- | --- | --- | --- |
+| apache2 | 2.4.66-2ubuntu2.10 | Apache 2 | Meets baseline |
+| php | 2:8.5+99ubuntu1 (PHP 8.5 metapackage) | PHP 8.3+ | Meets minimum; actual runtime/extensions to verify |
+| mariadb-server | 1:11.8.6-5ubuntu0.1 | MariaDB 10.11+ | Meets minimum |
+
+![APT candidate versions for Apache PHP and MariaDB](../screenshots/18-glpi01-package-candidates.png)
+
+*Candidate availability and version comparison recorded before installing packages.*
+
+Recommended target is **GLPI 12.0.3**, the current security release listed on the project release page as of 2026-12-19. This new lab has no existing GLPI data or plugins to migrate. The publisher uses PHP 8.5 in its container build workflow. Final runtime compatibility must be verified using the selected packaged release's requirements check, installed PHP extensions and database connection. No deployment claimed yet.
+
+References: [GLPI 12 official system requirements](https://www.glpi-project.org/en/glpi-12-release/) · [GLPI official releases](https://github.com/glpi-project/glpi/releases) · [Official container build workflow](https://github.com/glpi-project/docker-images/blob/main/.github/workflows/glpi.yml).
+
+**Next — Step 2.2:** Install Apache from Ubuntu repositories, verify service state, boot enablement, configuration syntax, and local HTTP response. PHP/MariaDB and external workstation HTTP checks follow.
 
 ## Ordered deployment and proof gates
 

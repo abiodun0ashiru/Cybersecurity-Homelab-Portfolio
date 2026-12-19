@@ -5,7 +5,7 @@
 | Step | Deliverable | State | Acceptance evidence |
 | --- | --- | --- | --- |
 | 01 | Dedicated Linux server | **Complete — 1.1–1.9 network baseline verified** | [VM settings](../screenshots/01-glpi01-vm-configuration.png); [OS/hostname](../screenshots/02-glpi01-os-verification.png); [Patch baseline](../screenshots/08-glpi01-patch-verification.png); [Static address](../screenshots/10-glpi01-static-network.png); workstation SSH and [DC01/Wazuh recovery](../screenshots/16-glpi01-peer-connectivity-recovery.png) verified; [APT refresh retest](../screenshots/17-glpi01-apt-refresh-retest.png) passed visually |
-| 02 | Apache / PHP / MariaDB | In progress — 2.1 preflight | [APT refresh retest](../screenshots/17-glpi01-apt-refresh-retest.png); candidate versions and service installation pending |
+| 02 | Apache / PHP / MariaDB | In progress — 2.1 complete | [APT refresh retest](../screenshots/17-glpi01-apt-refresh-retest.png) · [Package candidates](../screenshots/18-glpi01-package-candidates.png); GLPI 12 baseline requirements met; installed services, extensions and runtime checks pending |
 | 03 | GLPI installed and reachable | Pending | Login/dashboard from Windows workstation |
 | 04 | GLPI security hardening | Pending | TLS validation, least privilege, firewall rules |
 | 05 | Fictional departments | Pending | GLPI group inventory |
