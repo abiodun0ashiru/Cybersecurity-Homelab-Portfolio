@@ -33,6 +33,8 @@
 | [25-glpi01-mariadb-loopback-listener.png](25-glpi01-mariadb-loopback-listener.png) | 2026-12-19 | MariaDB listening on 127.0.0.1:3306 only. |
 | [26-glpi01-mariadb-sql-retest.png](26-glpi01-mariadb-sql-retest.png) | 2026-12-19 | Corrected SELECT VERSION() and SHOW DATABASES both succeeded; no test database listed. |
 
+| [27-glpi01-mariadb-hardening-verification.png](27-glpi01-mariadb-hardening-verification.png) | 2026-12-19 | MariaDB account inventory, absence of anonymous/remote root accounts and test schema, and loopback binding verified. |
+
 These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
 ## Existing screenshots — verified Project 1 evidence reused by reference
@@ -54,7 +56,6 @@ These authentic captures support VM provisioning, OS installation and a verified
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| MariaDB hardening | Secure installation retest, account and test-schema checks, loopback binding | Pending |
 | `02-apache-mariadb-health.png` | Enabled, running services | Not captured |
 | `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |

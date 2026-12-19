@@ -1,6 +1,6 @@
 # GLPI deployment — execution checklist
 
-**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI 12 baseline package compatibility assessed; Apache installed and local HTTP verified; PHP local execution verified; PHP 8.5.4 and required extension checks verified; MariaDB installed and local SQL access verified; database hardening and GLPI installation remain pending.
+**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI 12 baseline package compatibility assessed; Apache installed and local HTTP verified; PHP local execution verified; PHP 8.5.4 and required extension checks verified; MariaDB installed and local SQL access verified; database baseline hardening verified on 2026-12-19; application database provisioning and GLPI installation remain pending.
 
 ## Selected environment
 
@@ -293,7 +293,26 @@ Planned cleanup: specify global ServerName using the confirmed host-only address
 
 *Retest on 2026-12-19: the corrected `SELECT VERSION();` returned MariaDB 11.8.6-MariaDB-5ubuntu0.1 from Ubuntu. `SHOW DATABASES;` returned the same four system schemas without errors; no test database present. This confirms SQL operation, not completion of account hardening.*
 
-**Next — Step 2.5:** Run MariaDB's hardening utility, preserve local root socket authentication, remove anonymous and remote root accounts and test database access, then verify account list, server version and bind address. Create a dedicated application database and scoped account in the later database provisioning stage; never publish credentials. Reference: [MariaDB secure installation](https://mariadb.com/docs/server/clients-and-utilities/deployment-tools/mariadb-secure-installation).
+## Step 2.5 — MariaDB baseline hardening verification
+
+**Complete — 2026-12-19 (observed baseline).** Confirmed local administrative access and reviewed database accounts, schemas and network binding.
+
+| Verification | Observed result |
+| --- | --- |
+| `SELECT VERSION();` | 11.8.6-MariaDB-5ubuntu0.1 from Ubuntu |
+| `SELECT User, Host FROM mysql.user ORDER BY User, Host;` | Only mariadb.sys, mysql and root; each restricted to localhost |
+| Anonymous or remote root accounts | None present |
+| `SHOW DATABASES;` | Four system schemas; no test or GLPI database |
+| `SHOW VARIABLES LIKE 'bind_address';` | 127.0.0.1 |
+| Local administrative access | `sudo mariadb` connected successfully |
+
+![MariaDB local account inventory, system schemas and loopback binding](../screenshots/27-glpi01-mariadb-hardening-verification.png)
+
+*The verified state reduces unnecessary database network exposure and eliminates anonymous accounts. The hardening utility interaction and exact root authentication plugin were not captured; this evidence verifies the resulting baseline, not every hardening action. GLPI's dedicated database and scoped application account remain pending.*
+
+Reference: [MariaDB secure installation](https://mariadb.com/docs/server/clients-and-utilities/deployment-tools/mariadb-secure-installation).
+
+**Next — Step 2.6:** Reboot GLPI01 and verify Apache and MariaDB are active and enabled, PHP version, Apache configuration, localhost HTTP response, SQL connectivity and loopback-only MariaDB listener. Step 2.7 will verify HTTP access from WIN11-AD-LAB before application database provisioning.
 
 Reference: [Apache ServerName directive](https://httpd.apache.org/docs/current/mod/core.html#servername).
 

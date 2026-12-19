@@ -1,12 +1,12 @@
 # GLPI / Linux security baseline
 
-**State:** Proposed controls — implementation and effectiveness not yet verified.
+**State:** Partial implementation — MariaDB baseline verified; application-level controls remain pending unless stated.
 
 | Control | Implementation / verification |
 | --- | --- |
 | Least privilege | Named GLPI admin; technician and requester permissions separately tested |
 | Default accounts | Change/disable demo/default accounts before use; verify no default credential works |
-| Database | Local-only application DB user scoped to `glpi` database; no network-exposed DB |
+| Database | [Baseline verified](../screenshots/27-glpi01-mariadb-hardening-verification.png): only localhost accounts; no anonymous account or test schema; bind address 127.0.0.1. Dedicated local GLPI account scoped to `glpi` database pending. |
 | Web application | Official supported GLPI release; Apache DocumentRoot `.../glpi/public`; restricted writable paths |
 | TLS | Use lab-issued or otherwise trusted certificate with correct SAN; validate from Windows. Never bypass warnings as the finished state |
 | Network | UFW inbound deny; allow only host-only lab clients to necessary web/admin ports |
