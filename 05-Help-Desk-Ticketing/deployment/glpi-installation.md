@@ -1,6 +1,6 @@
 # GLPI deployment — execution checklist
 
-**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; end-to-end connectivity and GLPI application installation remain pending.
+**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability and GLPI application installation remain pending.
 
 ## Selected environment
 
@@ -128,15 +128,56 @@ Planned change: back up current Netplan files, add a later configuration for ens
 
 *The lab owner supplied the requested follow-up screenshot after the reboot instructions. The screenshot confirms addressing and routing; it does not independently record boot time or the current VMware DHCP pool. The prior pool documentation and failed neighbor lookup support the selected address. IPv6 interface identifiers masked.*
 
-**Outcome:** Static addressing verified; mark Step 1.8 complete for the observed configuration. Capture boot time and current DHCP pool as supplementary evidence if needed. End-to-end connectivity and SSH authentication remain unverified.
+**Outcome:** Static addressing verified; mark Step 1.8 complete for the observed configuration. Subsequent boot time and continued static addressing are evidenced in Step 1.9; current DHCP pool still not independently captured.
 
-**Next — Step 1.9:** Test host-only connectivity to DC01 and the Windows workstation, outbound name resolution and HTTPS through NAT, and authorized SSH access from WIN11-AD-LAB.
+## Step 1.9 — End-to-end connectivity tests
+
+**In progress — December 19, 2026.** Tested both internal lab and outbound paths before application installation.
+
+| Check | Actual result | State |
+| --- | --- | --- |
+| `uptime -s` | 2026-12-19 20:30:40 (guest time); subsequent SSH session still shows .30 | Static address persistence supported |
+| GLPI01 → DC01 (.20) | Destination Host Unreachable from .30, 100% loss | Investigate |
+| GLPI01 → Wazuh (.10) | Destination Host Unreachable from .30, 100% loss | Investigate |
+| GLPI01 → 1.1.1.1 | 4/4 replies, 0% loss, 28.802 ms average | Pass |
+| `getent ahostsv4 archive.ubuntu.com` | Multiple IPv4 addresses returned | Pass |
+| `curl -I --connect-timeout 10 https://archive.ubuntu.com/ubuntu/` | HTTP/1.1 403 Forbidden | HTTPS response observed; requested resource denied |
+| WIN11-AD-LAB → GLPI01 | 4/4 replies, 0% loss, ~1 ms average | Pass |
+| `Test-NetConnection 192.168.168.30 -Port 22` | True; source 192.168.168.131 (Ethernet0) | Pass |
+| `ssh labadmin@192.168.168.30` | Password-authenticated session; hostname glpi01, whoami labadmin, static IPv4 .30 visible | Pass; independent host-key comparison not captured |
+
+![Internal reachability diagnostics and boot timestamp](../screenshots/11-glpi01-internal-reachability.png)
+
+*Both infrastructure peers were unreachable at the time of the test. The results suggest local neighbor or link availability should be checked first; they do not establish the root cause.*
+
+![Outbound IP and DNS verification](../screenshots/12-glpi01-internet-dns.png)
+
+*All four external ICMP probes returned and DNS resolution produced addresses. NAT outbound connectivity is functional.*
+
+![HTTPS response from Ubuntu archive](../screenshots/13-glpi01-https-response.png)
+
+*An HTTP 403 response over HTTPS distinguishes resource access denial from a timeout or DNS failure. It does not prove successful package retrieval; verify `sudo apt update` or a valid repository endpoint before package installation.*
+
+![Windows workstation ICMP and SSH port probe](../screenshots/14-win11-glpi01-tcp-connectivity.png)
+
+*The workstation successfully reached GLPI01 at the intended host-only IP and established TCP/22. Link-local IPv6 identifier masked.*
+
+![Authenticated Windows-to-Ubuntu SSH session](../screenshots/15-win11-glpi01-remote-ssh.png)
+
+*The remote session confirms server identity by hostname and lab account, and shows the static IP after a subsequent boot. SSH fingerprint and IPv6 interface identifiers masked; no password visible. Compare the host key directly with the console before trusting it if not already done.*
+
+### Remaining diagnostics
+
+- Confirm DC01 and Wazuh are powered on, connected to the same host-only VMnet1, and still use their documented IPv4 addresses.
+- From GLPI01, repeat pings and inspect `ip neigh show dev ens34`. If neighbor resolution succeeds but ping fails, test expected service ports before changing any firewall settings.
+- Confirm actual package repository access using `sudo apt update`.
+- Do not change the verified GLPI01 address or disable host firewalls simply to make ICMP pass. Finish Step 1.9 once peer connectivity is verified; GLPI application deployment remains pending.
 
 ## Ordered deployment and proof gates
 
 | Stage | Procedure | Required validation | Screenshot |
 | --- | --- | --- | --- |
-| 1 | Provision Ubuntu Server, patch, record `hostnamectl`, `ip -br addr`, `ip route` | GLPI01 reachable from WIN11-AD-LAB across host-only VMnet | `04-glpi01-network-verification.png` (initial); [static IPv4](../screenshots/10-glpi01-static-network.png); connectivity pending |
+| 1 | Provision Ubuntu Server, patch, record `hostnamectl`, `ip -br addr`, `ip route` | GLPI01 reachable from WIN11-AD-LAB across host-only VMnet | `04-glpi01-network-verification.png` (initial); [static IPv4](../screenshots/10-glpi01-static-network.png); [Windows SSH](../screenshots/15-win11-glpi01-remote-ssh.png) verified; peer reachability pending |
 | 2 | Install Apache, PHP extensions required by the chosen GLPI release, MariaDB | `systemctl is-active apache2 mariadb`; PHP compatibility checks | `02-apache-mariadb-health.png` |
 | 3 | Create least-privileged application database account | Database account connects locally; no credentials recorded | Redacted terminal only if useful |
 | 4 | Download *official packaged release* of GLPI; verify compatible versions and published checksum when available | Installer compatibility checks pass | Installation results |

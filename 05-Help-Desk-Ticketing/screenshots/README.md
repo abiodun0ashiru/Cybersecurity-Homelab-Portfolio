@@ -16,8 +16,13 @@
 | [08-glpi01-patch-verification.png](08-glpi01-patch-verification.png) | 2026-12-18 | Repository refresh, no upgradable packages, running kernel, guest boot time and no reboot-required flag. |
 | [09-glpi01-static-ip-precheck.png](09-glpi01-static-ip-precheck.png) | 2026-12-18 | Pre-change ping/neighbor check for proposed .30, current DHCP interfaces, route and Netplan state; MAC and IPv6 identifiers masked. |
 | [10-glpi01-static-network.png](10-glpi01-static-network.png) | 2026-12-18 | Hostname, ens34 static 192.168.168.30/24, ens33 DHCP and preserved NAT default route; IPv6 identifiers masked. |
+| [11-glpi01-internal-reachability.png](11-glpi01-internal-reachability.png) | 2026-12-19 | Internal peer probes failed with Destination Host Unreachable; boot timestamp recorded. |
+| [12-glpi01-internet-dns.png](12-glpi01-internet-dns.png) | 2026-12-19 | Outbound external ICMP and DNS resolution passed. |
+| [13-glpi01-https-response.png](13-glpi01-https-response.png) | 2026-12-19 | HTTPS request returned 403; transport response observed, resource denied. |
+| [14-win11-glpi01-tcp-connectivity.png](14-win11-glpi01-tcp-connectivity.png) | 2026-12-19 | Windows ICMP and TCP/22 passed; IPv6 identifier masked. |
+| [15-win11-glpi01-remote-ssh.png](15-win11-glpi01-remote-ssh.png) | 2026-12-19 | Successful remote SSH authentication, hostname, username and static address; fingerprint and IPv6 identifiers masked. |
 
-These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration is now verified; remote access and end-to-end tests remain pending.
+These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity remain pending.
 
 ## Existing screenshots — verified Project 1 evidence reused by reference
 
@@ -38,7 +43,7 @@ These authentic captures support VM provisioning, OS installation and a verified
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| `11-glpi01-connectivity.png` | Workstation reachability and end-to-end tests | Not captured |
+| Peer connectivity retest | DC01/Wazuh reachable, or documented protocol-specific diagnosis | Pending |
 | `02-apache-mariadb-health.png` | Enabled, running services | Not captured |
 | `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |
