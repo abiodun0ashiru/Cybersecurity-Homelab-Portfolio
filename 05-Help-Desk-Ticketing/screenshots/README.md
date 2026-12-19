@@ -25,6 +25,9 @@
 | [17-glpi01-apt-refresh-retest.png](17-glpi01-apt-refresh-retest.png) | 2026-12-19 | Retest: all four repositories returned Hit; all packages up to date; no visible timeout or error. |
 | [18-glpi01-package-candidates.png](18-glpi01-package-candidates.png) | 2026-12-19 | Apache 2.4.66, PHP 8.5 metapackage and MariaDB 11.8.6 candidates; all three not yet installed. |
 | [19-glpi01-apache-verification.png](19-glpi01-apache-verification.png) | 2026-12-19 | Apache active/enabled, syntax OK with ServerName warning, TCP/80 listener and local HTTP 200. |
+| [20-glpi01-php-modules.png](20-glpi01-php-modules.png) | 2026-12-19 | Partial PHP extension listing; relevant installed modules visible, XML extensions not shown and version not captured. |
+| [21-glpi01-php-runtime-test.png](21-glpi01-php-runtime-test.png) | 2026-12-19 | PHP runtime OK via Apache; temporary test file removal command returned without visible errors. |
+| [22-glpi01-apache-syntax-retest.png](22-glpi01-apache-syntax-retest.png) | 2026-12-19 | Apache configtest Syntax OK with no previous ServerName warning. |
 
 These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
@@ -47,7 +50,7 @@ These authentic captures support VM provisioning, OS installation and a verified
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| PHP installation | PHP version, extensions and local execution via Apache | Pending |
+| PHP dependency retest | PHP version, XML/bcmath extensions, Apache PHP/rewrite modules | Pending |
 | `02-apache-mariadb-health.png` | Enabled, running services | Not captured |
 | `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |

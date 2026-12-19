@@ -1,6 +1,6 @@
 # GLPI deployment — execution checklist
 
-**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI 12 baseline package compatibility assessed; Apache installed and local HTTP verified; PHP/MariaDB and GLPI installation remain pending.
+**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI 12 baseline package compatibility assessed; Apache installed and local HTTP verified; PHP local execution verified; PHP extension checks, MariaDB and GLPI installation remain pending.
 
 ## Selected environment
 
@@ -227,7 +227,33 @@ References: [GLPI 12 official system requirements](https://www.glpi-project.org/
 
 Planned cleanup: specify global ServerName using the confirmed host-only address (192.168.168.30:80) in a dedicated Apache configuration fragment, validate syntax and reload. Restrict the final GLPI web service to the intended lab network before use; no external NAT port forwarding is needed.
 
-**Next — Step 2.3:** Install PHP, Apache PHP integration and required extensions based on the [GLPI 12.0.3 dependency manifest](https://github.com/glpi-project/glpi/blob/12.0.3/composer.json); check PHP version, modules and a minimal local PHP execution test, then remove the test file. MariaDB installation and web access checks follow.
+## Step 2.3 — PHP installation and execution
+
+**In progress — 2026-12-19.** PHP executes successfully via Apache. The lab owner supplied the module list, local execution proof, cleanup command and a clean Apache syntax retest.
+
+| Check | Observed result |
+| --- | --- |
+| PHP extensions | curl, gd, intl, ldap, mbstring, mysqli, openssl, session, tokenizer, zip, zlib and OPcache visible, among others |
+| Required XML-related extensions | DOM, SimpleXML, XMLReader and XMLWriter not visible in the alphabetically ordered capture; verify and remediate if missing |
+| PHP version and bcmath | Not visible (top of extension output cropped in source) |
+| `curl http://127.0.0.1/glpi-php-check.php` | PHP runtime OK |
+| Temporary test file cleanup | `sudo rm /var/www/html/glpi-php-check.php` returned to shell without visible error |
+| `sudo apache2ctl configtest` | Syntax OK; previous AH00558 warning no longer appears |
+| Apache PHP/rewrite modules | Runtime executed PHP, but module listing and rewrite status not separately captured |
+
+![PHP module listing](../screenshots/20-glpi01-php-modules.png)
+
+*Existing extensions verified where visible; the source does not show the PHP version or complete module list. XML-related extensions are absent from the relevant section, so this is an open dependency check rather than proof of full compatibility.*
+
+![Local Apache PHP execution and cleanup](../screenshots/21-glpi01-php-runtime-test.png)
+
+*Minimal PHP script returned the expected text; removal command completed without visible errors. No sensitive PHP configuration dump was published.*
+
+![Clean Apache configuration syntax retest](../screenshots/22-glpi01-apache-syntax-retest.png)
+
+*Syntax OK with no recurrence of the earlier ServerName warning. The actual config fragment was not separately captured.*
+
+**Next:** Confirm PHP version, required XML/bcmath modules, and Apache PHP/rewrite integration. If XML/bcmath are missing, install the appropriate PHP packages from Ubuntu, restart Apache and repeat filtered checks. Validate GLPI's [12.0.3 dependency manifest](https://github.com/glpi-project/glpi/blob/12.0.3/composer.json); do not mark this step complete until the remaining checks pass. MariaDB follows.
 
 Reference: [Apache ServerName directive](https://httpd.apache.org/docs/current/mod/core.html#servername).
 
