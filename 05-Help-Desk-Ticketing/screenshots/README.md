@@ -36,6 +36,9 @@
 | [28-glpi01-application-stack-health.png](28-glpi01-application-stack-health.png) | 2026-12-19 | Post-reboot stack validation: enabled and active services, PHP 8.5.4, clean Apache syntax, HTTP 200, responsive MariaDB and loopback binding. |
 | [29-win11-glpi01-web-connectivity.webp](29-win11-glpi01-web-connectivity.webp) | 2026-12-19 | Windows ping and TCP 80 succeed; TCP 3306 fails as intended. |
 | [30-win11-apache-browser-access.png](30-win11-apache-browser-access.png) | 2026-12-19 | Apache default page loads from GLPI01 in Microsoft Edge over the lab network. |
+| [31-glpi-database-account-verification.png](31-glpi-database-account-verification.png) | 2026-12-19 | Four local accounts; glpi schema utf8mb4 / utf8mb4_unicode_ci. |
+| [32-glpi-database-least-privilege-test.png](32-glpi-database-least-privilege-test.png) | 2026-12-19 | Application account authenticated; empty schema; system table SELECT denied as intended. |
+| [33-glpi-database-grant-scope.png](33-glpi-database-grant-scope.png) | 2026-12-19 | 20 schema privileges restricted to glpi, none grantable; global USAGE only. |
 
 These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
@@ -58,8 +61,7 @@ These authentic captures support VM provisioning, OS installation and a verified
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| 31-glpi-database-account-verification.png | Administrative account inventory, schema character set/collation and scoped grants (no hashes) | Pending capture |
-| 32-glpi-database-least-privilege-test.png | Local application login, empty schema, expected system-table denial | Reviewed 2026-12-19; upload pending (file-transfer workspace unavailable) |
+| GLPI package verification | Official release asset, matching SHA-256 digest, extracted application files | Pending |
 | `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |
 | `05-technician-roles.png` | Role separation, no secret values | Not captured |

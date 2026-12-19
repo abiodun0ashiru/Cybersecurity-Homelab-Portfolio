@@ -1,6 +1,6 @@
 # GLPI deployment — execution checklist
 
-**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI 12 baseline package compatibility assessed; Apache installed and local HTTP verified; PHP local execution verified; PHP 8.5.4 and required extension checks verified; MariaDB installed and local SQL access verified; database baseline hardening verified on 2026-12-19; post-reboot application stack health verified on 2026-12-19; workstation HTTP and database isolation verified on 2026-12-19; application database and local account login verified on 2026-12-19; account inventory, schema privilege scope and GLPI installation remain pending.
+**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI 12 baseline package compatibility assessed; Apache installed and local HTTP verified; PHP local execution verified; PHP 8.5.4 and required extension checks verified; MariaDB installed and local SQL access verified; database baseline hardening verified on 2026-12-19; post-reboot application stack health verified on 2026-12-19; workstation HTTP and database isolation verified on 2026-12-19; application database and local account login verified on 2026-12-19; final account inventory, character set/collation and schema/global privilege scope verified; GLPI installation remains pending.
 
 ## Selected environment
 
@@ -351,7 +351,7 @@ Reference: [MariaDB secure installation](https://mariadb.com/docs/server/clients
 
 ## Step 3 — Application database provisioning and authorization
 
-**In progress — 2026-12-19.** User-provided console evidence was reviewed; the image upload is pending because the file-transfer environment was unavailable.
+**Complete — 2026-12-19.** Application database authentication, authorization and administrative privilege inventory verified. All three console captures are included below.
 
 | Test | Observed result |
 | --- | --- |
@@ -360,9 +360,27 @@ Reference: [MariaDB secure installation](https://mariadb.com/docs/server/clients
 | `SHOW TABLES;` | Empty set, consistent with pre-installation state |
 | `SELECT User, Host FROM mysql.user;` | ERROR 1142 (42000): SELECT denied for glpi_app@localhost (expected negative authorization test) |
 
-The application account can access its own database and cannot read the system account table. This verifies a specific privilege restriction, not the complete grant inventory. The final account inventory, schema collation and schema-only grants remain to be checked. No credentials or authentication hashes were visible in the submitted evidence. Planned evidence filename: `32-glpi-database-least-privilege-test.png` (upload pending).
+![Application account positive authentication and negative authorization test](../screenshots/32-glpi-database-least-privilege-test.png)
 
-**Next:** From an administrative session, verify account inventory, database character set and collation, and schema/global privileges using information_schema without displaying authentication hashes. Then continue to Step 4.
+*Local login worked; access to the system user table was denied as expected. No credentials or authentication hashes appear in the capture.*
+
+### Step 3.9 — Final account and privilege validation
+
+| Check | Observed result |
+| --- | --- |
+| Account inventory | glpi_app, mariadb.sys, mysql, root; all localhost |
+| Schema | glpi |
+| Character set / collation | utf8mb4 / utf8mb4_unicode_ci |
+| Schema privileges | 20 entries, all on glpi; all IS_GRANTABLE = NO |
+| Global privileges | USAGE only; IS_GRANTABLE = NO |
+
+![Final local account inventory and schema configuration](../screenshots/31-glpi-database-account-verification.png)
+
+![Schema and global privilege scope](../screenshots/33-glpi-database-grant-scope.png)
+
+*This confirms schema-scoped permissions without global administrative or delegation privileges, consistent with least-privilege application deployment. GLPI itself has not yet been installed.*
+
+**Next — Step 4:** Download the official packaged GLPI 12.0.3 release and verify its SHA-256 digest before extracting. Use the release asset `glpi-12.0.3.tgz` rather than a source snapshot. Install application files outside the default Apache document root; configure the public-only virtual host in Step 5. Official release: [GLPI 12.0.3](https://github.com/glpi-project/glpi/releases/tag/12.0.3). Published SHA-256: `7be43a9b472db86506975ccef278e8f1f8164c556b399e057184dae9fdedce02`.
 
 Reference: [Apache ServerName directive](https://httpd.apache.org/docs/current/mod/core.html#servername).
 
@@ -372,7 +390,7 @@ Reference: [Apache ServerName directive](https://httpd.apache.org/docs/current/m
 | --- | --- | --- | --- |
 | 1 | Provision Ubuntu Server, patch, record `hostnamectl`, `ip -br addr`, `ip route` | GLPI01 reachable from WIN11-AD-LAB across host-only VMnet | `04-glpi01-network-verification.png` (initial); [static IPv4](../screenshots/10-glpi01-static-network.png); [Windows SSH](../screenshots/15-win11-glpi01-remote-ssh.png) verified; [peer recovery](../screenshots/16-glpi01-peer-connectivity-recovery.png) verified; [package refresh retest](../screenshots/17-glpi01-apt-refresh-retest.png) passed visually |
 | 2 | Install Apache, PHP extensions required by the chosen GLPI release, MariaDB | `systemctl is-active apache2 mariadb`; PHP compatibility checks | [Post-reboot health](../screenshots/28-glpi01-application-stack-health.png) verified; [Windows TCP tests](../screenshots/29-win11-glpi01-web-connectivity.webp) and [Apache browser access](../screenshots/30-win11-apache-browser-access.png) verified |
-| 3 | Create least-privileged application database account | Database account connects locally; no credentials recorded | Redacted terminal only if useful |
+| 3 | Create least-privileged application database account | Local login, schema scope and negative authorization verified | [Inventory](../screenshots/31-glpi-database-account-verification.png) · [Login and denial](../screenshots/32-glpi-database-least-privilege-test.png) · [Grant scope](../screenshots/33-glpi-database-grant-scope.png) |
 | 4 | Download *official packaged release* of GLPI; verify compatible versions and published checksum when available | Installer compatibility checks pass | Installation results |
 | 5 | Configure Apache DocumentRoot as `/var/www/glpi/public`; grant web-write access only where required | Apache `configtest` passes and Windows browser reaches GLPI | `03-glpi-login-and-dashboard.png` |
 | 6 | Complete initial setup and change/disable any default credentials | Named admin works, sample/default users secured | No passwords shown |
