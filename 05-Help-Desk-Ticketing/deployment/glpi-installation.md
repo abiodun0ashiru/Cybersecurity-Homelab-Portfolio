@@ -386,7 +386,7 @@ Reference: [Apache ServerName directive](https://httpd.apache.org/docs/current/m
 
 ### Step 4.3 — Release download troubleshooting (2026-12-20)
 
-**In progress.** Attempted download from GLPI01 using `wget https://github.com/glpi-project/glpi/releases/download/12.0.3.tgz`. GitHub DNS resolution and TCP/HTTPS connection succeeded, but the HTTP request returned 404 Not Found. The subsequent `ls -lh glpi-12.0.3.tgz` confirmed the archive was absent.
+**Initial attempt — resolved.** Attempted download from GLPI01 using `wget https://github.com/glpi-project/glpi/releases/download/12.0.3.tgz`. GitHub DNS resolution and TCP/HTTPS connection succeeded, but the HTTP request returned 404 Not Found. The subsequent `ls -lh glpi-12.0.3.tgz` confirmed the archive was absent.
 
 ![GLPI release request returns HTTP 404; archive absent](../screenshots/34-glpi-download-404.webp)
 
@@ -401,7 +401,15 @@ ls -lh glpi-12.0.3.tgz
 echo "7be43a9b472db86506975ccef278e8f1f8164c556b399e057184dae9fdedce02  glpi-12.0.3.tgz" | sha256sum -c -
 ```
 
-Expected: archive exists and checksum reports OK. Retry and integrity verification are pending; do not extract until verified.
+### Step 4.4 — Download recovery and SHA-256 verification
+
+**Complete — 2026-12-20.** Retested from WIN11-AD-LAB through the established SSH session to GLPI01. The archive `/tmp/glpi-12.0.3.tgz` now exists (111M reported by `ls -lh`). The calculated SHA-256 matched the published release digest, and `sha256sum -c -` returned `glpi-12.0.3.tgz: OK`.
+
+![GLPI archive present and checksum verified via remote SSH](../screenshots/35-glpi-download-integrity-verification.webp)
+
+*The successful file and integrity check resolve the initial download problem. The actual corrected wget transaction was not captured, but the expected archive and digest were independently visible. No application extraction or installation has yet been evidenced.*
+
+**Next — Step 4.5:** Extract the verified archive into /var/www, verify its application directory and configure narrowly scoped writable config/files directories. The Apache public-only document root remains Step 5.
 
 ## Ordered deployment and proof gates
 

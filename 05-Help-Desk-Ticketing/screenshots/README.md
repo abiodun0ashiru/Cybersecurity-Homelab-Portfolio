@@ -39,7 +39,8 @@
 | [31-glpi-database-account-verification.png](31-glpi-database-account-verification.png) | 2026-12-19 | Four local accounts; glpi schema utf8mb4 / utf8mb4_unicode_ci. |
 | [32-glpi-database-least-privilege-test.png](32-glpi-database-least-privilege-test.png) | 2026-12-19 | Application account authenticated; empty schema; system table SELECT denied as intended. |
 | [33-glpi-database-grant-scope.png](33-glpi-database-grant-scope.png) | 2026-12-19 | 20 schema privileges restricted to glpi, none grantable; global USAGE only. |
-| [34-glpi-download-404.webp](34-glpi-download-404.webp) | 2026-12-20 | Initial release URL returned HTTP 404; DNS and connection succeeded, archive absent; corrected retry pending. |
+| [34-glpi-download-404.webp](34-glpi-download-404.webp) | 2026-12-20 | Initial release URL returned HTTP 404; DNS and connection succeeded, archive absent; issue subsequently resolved by verified archive and checksum. |
+| [35-glpi-download-integrity-verification.webp](35-glpi-download-integrity-verification.webp) | 2026-12-20 | GLPI 12.0.3 archive present (111M); SHA-256 matches published digest; checksum OK via SSH. |
 
 These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
@@ -62,7 +63,7 @@ These authentic captures support VM provisioning, OS installation and a verified
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| GLPI package verification | Official release asset, matching SHA-256 digest, extracted application files | Pending |
+| GLPI package verification | Extracted application files and scoped ownership | Download and digest verified; extraction pending |
 | `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |
 | `05-technician-roles.png` | Role separation, no secret values | Not captured |
