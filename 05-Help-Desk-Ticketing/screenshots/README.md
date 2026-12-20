@@ -39,6 +39,7 @@
 | [31-glpi-database-account-verification.png](31-glpi-database-account-verification.png) | 2026-12-19 | Four local accounts; glpi schema utf8mb4 / utf8mb4_unicode_ci. |
 | [32-glpi-database-least-privilege-test.png](32-glpi-database-least-privilege-test.png) | 2026-12-19 | Application account authenticated; empty schema; system table SELECT denied as intended. |
 | [33-glpi-database-grant-scope.png](33-glpi-database-grant-scope.png) | 2026-12-19 | 20 schema privileges restricted to glpi, none grantable; global USAGE only. |
+| [34-glpi-download-404.webp](34-glpi-download-404.webp) | 2026-12-20 | Initial release URL returned HTTP 404; DNS and connection succeeded, archive absent; corrected retry pending. |
 
 These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 

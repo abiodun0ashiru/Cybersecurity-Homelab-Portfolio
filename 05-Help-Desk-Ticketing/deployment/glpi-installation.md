@@ -384,6 +384,25 @@ Reference: [MariaDB secure installation](https://mariadb.com/docs/server/clients
 
 Reference: [Apache ServerName directive](https://httpd.apache.org/docs/current/mod/core.html#servername).
 
+### Step 4.3 — Release download troubleshooting (2026-12-20)
+
+**In progress.** Attempted download from GLPI01 using `wget https://github.com/glpi-project/glpi/releases/download/12.0.3.tgz`. GitHub DNS resolution and TCP/HTTPS connection succeeded, but the HTTP request returned 404 Not Found. The subsequent `ls -lh glpi-12.0.3.tgz` confirmed the archive was absent.
+
+![GLPI release request returns HTTP 404; archive absent](../screenshots/34-glpi-download-404.webp)
+
+*The attempted path omitted the release tag directory and asset name. Connectivity was established; the failure is consistent with an incorrect URL, not an inability to reach GitHub.*
+
+Corrected retry:
+
+```bash
+cd /tmp
+wget https://github.com/glpi-project/glpi/releases/download/12.0.3/glpi-12.0.3.tgz
+ls -lh glpi-12.0.3.tgz
+echo "7be43a9b472db86506975ccef278e8f1f8164c556b399e057184dae9fdedce02  glpi-12.0.3.tgz" | sha256sum -c -
+```
+
+Expected: archive exists and checksum reports OK. Retry and integrity verification are pending; do not extract until verified.
+
 ## Ordered deployment and proof gates
 
 | Stage | Procedure | Required validation | Screenshot |
