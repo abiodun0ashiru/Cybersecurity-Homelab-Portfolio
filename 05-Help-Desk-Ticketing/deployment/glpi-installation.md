@@ -409,7 +409,22 @@ echo "7be43a9b472db86506975ccef278e8f1f8164c556b399e057184dae9fdedce02  glpi-12.
 
 *The successful file and integrity check resolve the initial download problem. The actual corrected wget transaction was not captured, but the expected archive and digest were independently visible. No application extraction or installation has yet been evidenced.*
 
-**Next — Step 4.5:** Extract the verified archive into /var/www, verify its application directory and configure narrowly scoped writable config/files directories. The Apache public-only document root remains Step 5.
+### Steps 4.5–4.7 — Application extraction and ownership
+
+**Complete — 2026-12-20.** From WIN11-AD-LAB over SSH, verified the extracted GLPI directory and selected filesystem ownership.
+
+| Check | Observed result |
+| --- | --- |
+| `ls -l /var/www/glpi` | Application files and directories including bin, config, files, install, public, src, vendor present |
+| public directory | root:root, drwxr-xr-x |
+| config and files directories | www-data:www-data, drwxr-xr-x |
+| public/index.php | root:root, -rwxr-xr-x |
+
+![GLPI application files and selected ownership checks](../screenshots/36-glpi-application-files-verification.webp)
+
+*Application code is administratively owned in the visible listing, with config and files assigned to the Apache service account for installation and runtime. The listing verifies selected ownership and modes, not a recursive permissions audit or completed GLPI database installation.*
+
+**Next — Step 5:** Configure an Apache virtual host with `DocumentRoot /var/www/glpi/public`, enable GLPI rewrite rules, validate syntax and confirm the installer loads from the Windows workstation. Reference: [GLPI Apache configuration](https://glpi-install.readthedocs.io/en/latest/prerequisites.html#apache-configuration).
 
 ## Ordered deployment and proof gates
 
