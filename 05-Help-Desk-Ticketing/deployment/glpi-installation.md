@@ -426,7 +426,7 @@ echo "7be43a9b472db86506975ccef278e8f1f8164c556b399e057184dae9fdedce02  glpi-12.
 
 ## Step 5 — Apache virtual host and web access
 
-**Functional access verified — 2026-12-20.** GLPI setup page rendered from WIN11-AD-LAB at 192.168.168.30.
+**Complete — 2026-12-20.** GLPI setup page rendered from WIN11-AD-LAB at 192.168.168.30.
 
 | Check | Observed result |
 | --- | --- |
@@ -438,9 +438,13 @@ echo "7be43a9b472db86506975ccef278e8f1f8164c556b399e057184dae9fdedce02  glpi-12.
 
 ![GLPI initial setup page reached from the Windows workstation](../screenshots/38-win11-glpi-setup-page.webp)
 
-*The terminal evidence was reviewed but not published because its HTTP response headers displayed a session cookie. A new terminal capture without response headers is pending. The global Main DocumentRoot in apache2ctl -S is not the individual virtual host's root; inspect glpi.conf explicitly to verify its public-only DocumentRoot and client allowlist.*
+### Step 5.8 — Cookie-free configuration retest
 
-**Next:** Capture cookie-free validation with Apache configtest, virtual host listing, selected DocumentRoot/Require directives and HTTP status-only output. Then perform installation through an encrypted SSH tunnel or local CLI rather than submitting credentials across unencrypted network HTTP.
+![Apache virtual host configuration and status-only HTTP test](../screenshots/37-glpi-apache-vhost-verification.webp)
+
+The replacement console capture confirms `ServerName 192.168.168.30`, `DocumentRoot /var/www/glpi/public`, `Require all denied`, and `Require ip 192.168.168.0/24 127.0.0.1 ::1`. Syntax is OK, Apache is active, and the status-only HTTP test returns 200. The global Main DocumentRoot is distinct from the GLPI virtual host's actual document root. These are configured restrictions; a negative test from a disallowed network is not yet evidenced. The original header capture was intentionally withheld because it contained a session cookie.
+
+**Next — Step 6:** Perform installation through an encrypted SSH tunnel or local CLI rather than submitting credentials across unencrypted network HTTP. Capture prerequisite results and database initialization without revealing credentials.
 
 Reference: [GLPI Apache configuration](https://glpi-install.readthedocs.io/en/latest/prerequisites.html#apache-configuration).
 
