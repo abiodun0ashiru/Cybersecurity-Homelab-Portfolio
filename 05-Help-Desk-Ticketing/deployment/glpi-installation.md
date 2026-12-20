@@ -424,7 +424,25 @@ echo "7be43a9b472db86506975ccef278e8f1f8164c556b399e057184dae9fdedce02  glpi-12.
 
 *Application code is administratively owned in the visible listing, with config and files assigned to the Apache service account for installation and runtime. The listing verifies selected ownership and modes, not a recursive permissions audit or completed GLPI database installation.*
 
-**Next — Step 5:** Configure an Apache virtual host with `DocumentRoot /var/www/glpi/public`, enable GLPI rewrite rules, validate syntax and confirm the installer loads from the Windows workstation. Reference: [GLPI Apache configuration](https://glpi-install.readthedocs.io/en/latest/prerequisites.html#apache-configuration).
+## Step 5 — Apache virtual host and web access
+
+**Functional access verified — 2026-12-20.** GLPI setup page rendered from WIN11-AD-LAB at 192.168.168.30.
+
+| Check | Observed result |
+| --- | --- |
+| Apache configuration syntax | Syntax OK |
+| Virtual host listing | *:80, ServerName 192.168.168.30, glpi.conf enabled |
+| Service state | active |
+| Local HTTP response | HTTP 200 OK |
+| Windows browser | GLPI setup landing page, database initialization pending |
+
+![GLPI initial setup page reached from the Windows workstation](../screenshots/38-win11-glpi-setup-page.webp)
+
+*The terminal evidence was reviewed but not published because its HTTP response headers displayed a session cookie. A new terminal capture without response headers is pending. The global Main DocumentRoot in apache2ctl -S is not the individual virtual host's root; inspect glpi.conf explicitly to verify its public-only DocumentRoot and client allowlist.*
+
+**Next:** Capture cookie-free validation with Apache configtest, virtual host listing, selected DocumentRoot/Require directives and HTTP status-only output. Then perform installation through an encrypted SSH tunnel or local CLI rather than submitting credentials across unencrypted network HTTP.
+
+Reference: [GLPI Apache configuration](https://glpi-install.readthedocs.io/en/latest/prerequisites.html#apache-configuration).
 
 ## Ordered deployment and proof gates
 
