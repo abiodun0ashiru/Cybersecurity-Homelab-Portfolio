@@ -472,7 +472,19 @@ The replacement console capture confirms `ServerName 192.168.168.30`, `DocumentR
 
 The installer reports schema creation, default data import, initial forms and rules, security key generation, configuration defaults and completed installation. This establishes successful database initialization and progression beyond prerequisites. The database credential-entry screen was not captured; credentials are deliberately excluded.
 
-**Next — Step 6.6 onward:** Complete wizard, decline optional telemetry if desired, log in through the SSH tunnel, immediately rotate initial administrator credentials, create and test a named Super-Admin before disabling default accounts, and verify dashboard access. Do not publish credentials or session tokens. Independently confirm populated tables and secure the installer as indicated by GLPI after login. Trusted HTTPS remains pending.
+### Step 6.6 — First administrative access and default account configuration (2026-12-22)
+
+**Configuration verified.** The Windows workstation displayed the Super-Admin interface scoped to Root Entity (tree structure), using the loopback forwarded URL. User management shows `glpi-admin-lab` active while `glpi`, `tech`, `normal` and `post-only` are inactive. `glpi-system` remains active and unchanged.
+
+![GLPI Super-Admin dashboard](../screenshots/42-glpi-super-admin-dashboard.webp)
+
+The dashboard explicitly identifies its figures as demonstration data; none are counted as actual lab outcomes.
+
+![Default GLPI interactive accounts disabled](../screenshots/43-glpi-default-accounts-disabled.webp)
+
+The user list is the evidence of account configuration. The active session displays Super-Admin and the dedicated account initials; a separate login denial after disabling the defaults, password rotation evidence and independent schema table count are not captured.
+
+**Next:** Disable dashboard demonstration mode; verify a fresh disabled-account login denial and the named administrator's fresh login; independently count populated tables without exposing credentials; check installer status before further hardening. Then proceed to Step 7: verify live AD DNS zone, configure trusted lab HTTPS and test certificate validation.
 
 Reference: [GLPI installation wizard](https://glpi-install.readthedocs.io/en/latest/install/wizard.html).
 
@@ -486,8 +498,8 @@ Reference: [GLPI Apache configuration](https://glpi-install.readthedocs.io/en/la
 | 2 | Install Apache, PHP extensions required by the chosen GLPI release, MariaDB | `systemctl is-active apache2 mariadb`; PHP compatibility checks | [Post-reboot health](../screenshots/28-glpi01-application-stack-health.png) verified; [Windows TCP tests](../screenshots/29-win11-glpi01-web-connectivity.webp) and [Apache browser access](../screenshots/30-win11-apache-browser-access.png) verified |
 | 3 | Create least-privileged application database account | Local login, schema scope and negative authorization verified | [Inventory](../screenshots/31-glpi-database-account-verification.png) · [Login and denial](../screenshots/32-glpi-database-least-privilege-test.png) · [Grant scope](../screenshots/33-glpi-database-grant-scope.png) |
 | 4 | Download *official packaged release* of GLPI; verify compatible versions and published checksum when available | Installer compatibility checks pass | Installation results |
-| 5 | Configure Apache DocumentRoot as `/var/www/glpi/public`; grant web-write access only where required | Apache `configtest` passes and Windows browser reaches GLPI | `03-glpi-login-and-dashboard.png` |
-| 6 | Complete initial setup and change/disable any default credentials | Named admin works, sample/default users secured | No passwords shown |
+| 5 | Configure Apache DocumentRoot as `/var/www/glpi/public`; grant web-write access only where required | Apache `configtest` passes and Windows browser reaches GLPI | [Super-Admin dashboard](../screenshots/42-glpi-super-admin-dashboard.webp) |
+| 6 | Complete initial setup and change/disable any default credentials | Super-Admin UI and disabled account configuration verified; negative login retest pending | [Dashboard](../screenshots/42-glpi-super-admin-dashboard.webp) · [Account state](../screenshots/43-glpi-default-accounts-disabled.webp) |
 | 7 | Add an AD DNS record matching actual lab domain; configure trusted lab HTTPS | Workstation hostname resolution and certificate validation succeed | Browser address / certificate details |
 | 8 | Snapshot / backup application and database with restore plan | Validated service restart and backup procedure | Evidence where meaningful |
 

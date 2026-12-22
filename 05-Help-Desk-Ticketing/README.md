@@ -1,6 +1,6 @@
 # Project 2 — Help Desk Ticketing & IT Service Management (ITSM)
 
-**Status:** In progress — GLPI01 VM provisioned and Ubuntu Server installed; OS, resources, initial network configuration, SSH and package currency and static host-only IPv4 verified (Steps 1.1–1.8); Step 1.9 network connectivity verified (workstation SSH, DC01/Wazuh reachability and outbound IP/DNS); package refresh retest completed without visible errors; application package candidates checked against GLPI 12 baseline requirements (Step 2.1); Apache installed and local HTTP verified (Step 2.2); PHP 8.5.4, required CLI extensions, Apache integration and local execution verified (Step 2.3); MariaDB 11.8.6 service and local SQL access verified (Step 2.4); MariaDB account and loopback baseline verified (Step 2.5); Apache, PHP and MariaDB post-reboot health verified (Step 2.6); Windows-to-Apache access and MariaDB network isolation verified (Step 2.7); GLPI database provisioning, local account authentication, negative authorization testing and schema/global grant scope verified (Step 3 complete); GLPI 12.0.3 archive integrity and extracted files/ownership verified (Step 4 complete); Apache virtual host, public-only root, configured client allowlist and Windows setup access verified (Step 5 complete); GLPI installer database initialization reached 100% (Step 6 in progress); administrative login, account hardening and live ticket processing are **not yet verified**.  
+**Status:** In progress — GLPI01 VM provisioned and Ubuntu Server installed; OS, resources, initial network configuration, SSH and package currency and static host-only IPv4 verified (Steps 1.1–1.8); Step 1.9 network connectivity verified (workstation SSH, DC01/Wazuh reachability and outbound IP/DNS); package refresh retest completed without visible errors; application package candidates checked against GLPI 12 baseline requirements (Step 2.1); Apache installed and local HTTP verified (Step 2.2); PHP 8.5.4, required CLI extensions, Apache integration and local execution verified (Step 2.3); MariaDB 11.8.6 service and local SQL access verified (Step 2.4); MariaDB account and loopback baseline verified (Step 2.5); Apache, PHP and MariaDB post-reboot health verified (Step 2.6); Windows-to-Apache access and MariaDB network isolation verified (Step 2.7); GLPI database provisioning, local account authentication, negative authorization testing and schema/global grant scope verified (Step 3 complete); GLPI 12.0.3 archive integrity and extracted files/ownership verified (Step 4 complete); Apache virtual host, public-only root, configured client allowlist and Windows setup access verified (Step 5 complete); GLPI installer database initialization reached 100% (Step 6 in progress); Super-Admin dashboard access and four default application accounts disabled (Step 6.6 configuration verified); negative login retest, trusted HTTPS and live ticket processing are **not yet verified**.  
 **Environment:** VMware Workstation · Windows Server 2025 / Active Directory · Windows 11 · Linux · Wazuh.  
 **Target roles:** Help Desk Technician · Service Desk Analyst · IT Support Specialist · Technical Support Engineer · Cybersecurity Support Engineer.
 
@@ -11,12 +11,22 @@
 | Dimension | Evidence / state |
 | --- | --- |
 | Existing infrastructure | Active Directory, workstation troubleshooting and Wazuh artifacts already documented elsewhere in this repository |
-| Ticketing platform | GLPI **planned**; no verified installation or GLPI screenshots yet |
+| Ticketing platform | GLPI 12.0.3 installed; Super-Admin UI reachable through the local SSH forward; default interactive accounts disabled |
 | Existing support work | Eight previously verified AD/support exercises linked below, plus the Wazuh monitoring availability case (pending final verification) |
 | New ITSM deliverables | Ticket lifecycle, SLAs, escalation policy, inventory, knowledge base, reports and 18-ticket target |
-| Progress | VM provisioning, server installation, patch validation, static addressing and connectivity diagnostics documented with 41 curated screenshots; do not count retrospective cases as GLPI-resolved tickets |
+| Progress | VM provisioning, server installation, patch validation, static addressing and connectivity diagnostics documented with 43 curated screenshots; do not count retrospective cases as GLPI-resolved tickets |
 
-## Latest milestone — GLPI01 baseline and connectivity diagnostics (2026-12-19)
+## Latest milestone — GLPI administrator access and account hardening (2026-12-22)
+
+![GLPI Super-Admin dashboard showing demonstration data](screenshots/42-glpi-super-admin-dashboard.webp)
+
+*Windows browser at the loopback-forwarded URL displays the Super-Admin dashboard. Demonstration figures are not lab inventory, ticket counts or service performance.*
+
+![GLPI default accounts disabled](screenshots/43-glpi-default-accounts-disabled.webp)
+
+*User management shows four default interactive accounts inactive, the dedicated administrator active and the built-in system account unchanged. Surname redacted. A separate negative login retest remains pending.*
+
+## GLPI01 baseline and connectivity diagnostics (2026-12-19)
 
 Configured a dedicated VMware virtual machine with 2 vCPUs, 4 GB RAM, 40 GB SCSI storage, NAT for updates, and a second adapter on the existing host-only VMnet1. Ubuntu Server **26.04.1 LTS** is installed and the `glpi01` hostname, local administrative access, disk/memory, network interfaces and SSH listener have been verified. Package refresh on December 18 confirmed all packages up to date, no listed upgrades and no reboot-required flag. GLPI01 now uses static host-only IPv4 `192.168.168.30/24` on ens34 while NAT DHCP and the default IPv4 route remain on ens33. On December 19, WIN11-AD-LAB reached GLPI01 via ICMP and TCP/22 and authenticated over SSH; outbound IP and DNS checks passed, and HTTPS received an HTTP 403 response. After powering on DC01 and Wazuh, both returned four ICMP replies with zero loss. The initial package refresh reported a timeout; a subsequent refresh reached all four repositories and completed without visible errors.
 
@@ -61,7 +71,7 @@ See [evidence index](screenshots/README.md) for the actual stored images and the
 
 ## Build and evidence navigation
 
-- [Deployment plan and verification gates](deployment/glpi-installation.md) — VM provisioning, OS installation, patch baseline and static IP verified; workstation SSH, internal peer and outbound connectivity verified; package refresh retest passed visually; package candidates meet GLPI 12 baseline requirements; Apache local HTTP verified; PHP local execution and syntax retest passed; PHP 8.5.4, XML/bcmath and Apache PHP/rewrite confirmed; MariaDB installed, local SQL access and loopback listener confirmed; database baseline hardening verified; combined post-reboot stack health passed; Windows HTTP access and database isolation verified; application account login and system-table denial verified; account inventory, character set/collation and schema/global grant scope verified; GLPI deployment pending.
+- [Deployment plan and verification gates](deployment/glpi-installation.md) — VM provisioning, OS installation, patch baseline and static IP verified; workstation SSH, internal peer and outbound connectivity verified; package refresh retest passed visually; package candidates meet GLPI 12 baseline requirements; Apache local HTTP verified; PHP local execution and syntax retest passed; PHP 8.5.4, XML/bcmath and Apache PHP/rewrite confirmed; MariaDB installed, local SQL access and loopback listener confirmed; database baseline hardening verified; combined post-reboot stack health passed; Windows HTTP access and database isolation verified; application account login and system-table denial verified; account inventory, character set/collation and schema/global grant scope verified; GLPI database initialization, administrator UI and disabled default account configuration verified.
 - [Configuration plan](deployment/glpi-configuration.md) — employee/technician accounts, department groups, ITIL categories and inventory.
 - [Security hardening checklist](deployment/security-hardening.md) — least privilege, HTTPS and service account protection.
 - [ITSM ticket register](tickets/README.md) — all **18** planned cases, legacy evidence links and GLPI-verification state.
@@ -76,6 +86,6 @@ See [evidence index](screenshots/README.md) for the actual stored images and the
 
 1 GLPI instance · 4+ departments · 2+ technician accounts · 10 employee accounts · 18 GLPI tickets · 15+ **verified** technical resolutions · 10 knowledge articles · 4 SLA levels · 5+ inventoried assets · 2+ security escalation exercises · 1 measured report.
 
-**Next execution gate:** Complete GLPI first login and secure default application accounts (Step 6; database initialization verified), then confirm named administrative dashboard access, capture sanitized server/network/dashboard screenshots, and update the [validation log](validation/project-validation.md). Then import verified lab cases into GLPI as **retrospective simulations** with accurate timestamps and no fictitious SLA compliance.
+**Next execution gate:** Verify disabled account login denial, confirm real (non-demo) dashboard baseline, and check populated database tables; then validate the AD DNS zone and configure trusted HTTPS and remaining application hardening. Import verified lab cases later as **retrospective simulations** with accurate timestamps and no fictitious SLA compliance.
 
 Related projects: [Active Directory](../03-Active-Directory/README.md) · [Wazuh SIEM](../07-Wazuh-SIEM/README.md) · [Threat Detection](../08-Threat-Detection-and-Incident-Response/README.md).

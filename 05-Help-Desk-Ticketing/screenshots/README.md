@@ -47,8 +47,10 @@
 | [39-glpi-installer-prerequisites.webp](39-glpi-installer-prerequisites.webp) | 2026-12-22 | Installer Step 0: visible PHP and core extension requirements pass. |
 | [40-glpi-installer-security-and-marketplace-checks.webp](40-glpi-installer-security-and-marketplace-checks.webp) | 2026-12-22 | Encryption, required directories, session security pass; optional Marketplace write warning retained. |
 | [41-glpi-database-initialization.webp](41-glpi-database-initialization.webp) | 2026-12-22 | GLPI database setup reached 100%; schema, initial data/forms/rules, security keys and configuration initialized. |
+| [42-glpi-super-admin-dashboard.webp](42-glpi-super-admin-dashboard.webp) | 2026-12-22 | Super-Admin dashboard accessible on Windows through loopback forward; dashboard explicitly shows demonstration data, not actual lab activity. |
+| [43-glpi-default-accounts-disabled.webp](43-glpi-default-accounts-disabled.webp) | 2026-12-22 | Four default interactive accounts inactive; named admin and system user active; surname redacted. |
 
-These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
+These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
 ## Existing screenshots — verified Project 1 evidence reused by reference
 
@@ -69,8 +71,8 @@ These authentic captures support VM provisioning, OS installation and a verified
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| GLPI first login and account hardening | Named Super-Admin verified; default accounts disabled or secured | Pending |
-| `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
+| GLPI first login and account hardening | Named Super-Admin interface; default account configuration | Captured (42–43); negative login retest pending |
+| GLPI dashboard without demonstration data | Actual lab baseline, portal reachable from Windows 11 | Pending |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |
 | `05-technician-roles.png` | Role separation, no secret values | Not captured |
 | `06-ticket-submission.png` | End-user creates fictional issue | Not captured |
