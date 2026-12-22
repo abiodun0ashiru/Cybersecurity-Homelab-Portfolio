@@ -619,7 +619,17 @@ The authenticated Super-Admin dashboard loads in an InPrivate window using the H
 
 ![GLPI authenticated dashboard after cookie hardening](../screenshots/66-win11-glpi-session-warning-resolved.webp)
 
-**Next — Step 7.4.10:** Verify live TLS protocol negotiation, certificate and virtual host policy; protect the encrypted CA signing key with verified offline storage and recovery before removing the online copy. Broader network firewall and application role hardening remain pending.
+### Step 7.4.10 — Final TLS and service exposure validation
+
+[TLS policy and live negotiation](../screenshots/67-glpi-tls-policy-and-negotiation.webp) confirms configured TLS 1.2/1.3 only, public document root and lab subnet allowlist; both modern protocols negotiate with certificate and hostname verification OK. [Legacy protocol attempts and listeners](../screenshots/68-glpi-legacy-tls-and-listeners.webp) show TLS 1.0/1.1 attempts fail locally with “no protocols available” (not independent proof of server rejection), both services active, Apache listening on 80/443 and MariaDB bound to loopback:3306. [Windows port validation](../screenshots/69-win11-glpi-final-port-validation.webp) confirms TCP/443 succeeds and TCP/3306 fails from the lab workstation.
+
+![TLS configuration and verified negotiation](../screenshots/67-glpi-tls-policy-and-negotiation.webp)
+
+![Legacy protocol attempts and service listeners](../screenshots/68-glpi-legacy-tls-and-listeners.webp)
+
+![Windows HTTPS access and database isolation](../screenshots/69-win11-glpi-final-port-validation.webp)
+
+**Next:** Protect the encrypted CA signing key with verified offline storage and recovery before removing the online copy. Broader network firewall and application role hardening remain pending.
 
 Reference: [GLPI installation wizard](https://glpi-install.readthedocs.io/en/latest/install/wizard.html).
 
