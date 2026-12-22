@@ -629,6 +629,10 @@ The authenticated Super-Admin dashboard loads in an InPrivate window using the H
 
 ![Windows HTTPS access and database isolation](../screenshots/69-win11-glpi-final-port-validation.webp)
 
+### Step 7.4.11 — Offline CA storage provisioning
+
+[VMware storage configuration](../screenshots/70-glpi-rootca-disk-configuration-redacted.webp) (host-profile paths redacted) shows a separate 2 GB SCSI persistent, thin-provisioned single-file VMDK alongside the 40 GB OS disk. [Linux disk identification](../screenshots/71-glpi-rootca-disk-identification.webp) shows /dev/sda as the OS disk and /dev/sdb as an unmounted 2 GB disk with no reported filesystem. LUKS initialization, recovery verification, independent backup and detachment remain pending.
+
 **Next:** Protect the encrypted CA signing key with verified offline storage and recovery before removing the online copy. Broader network firewall and application role hardening remain pending.
 
 Reference: [GLPI installation wizard](https://glpi-install.readthedocs.io/en/latest/install/wizard.html).

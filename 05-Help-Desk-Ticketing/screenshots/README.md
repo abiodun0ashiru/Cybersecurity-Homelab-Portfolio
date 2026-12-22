@@ -77,6 +77,8 @@
 | [67-glpi-tls-policy-and-negotiation.webp](67-glpi-tls-policy-and-negotiation.webp) | 2026-12-22 | TLS policy, public document root, lab allowlist and successful TLS 1.2/1.3 certificate-verified negotiations. |
 | [68-glpi-legacy-tls-and-listeners.webp](68-glpi-legacy-tls-and-listeners.webp) | 2026-12-22 | Legacy TLS client attempts fail locally; services active and MariaDB listener restricted to loopback. |
 | [69-win11-glpi-final-port-validation.webp](69-win11-glpi-final-port-validation.webp) | 2026-12-22 | Windows TCP/443 succeeds; TCP/3306 fails as intended from the lab workstation. |
+| [70-glpi-rootca-disk-configuration-redacted.webp](70-glpi-rootca-disk-configuration-redacted.webp) | 2026-12-22 | Dedicated 2 GB SCSI persistent single-file VMDK; host profile paths redacted. |
+| [71-glpi-rootca-disk-identification.webp](71-glpi-rootca-disk-identification.webp) | 2026-12-22 | Linux identifies separate unmounted 2 GB disk, distinct from system disk; encryption pending. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
