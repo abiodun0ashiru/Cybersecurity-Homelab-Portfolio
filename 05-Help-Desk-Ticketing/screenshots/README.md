@@ -1,6 +1,6 @@
 # Screenshot evidence — Project 2
 
-**Evidence policy:** Publish only authentic captures of completed exercises. No mock GLPI screenshots, fabricated ticket statuses, or screenshots containing passwords, API keys, private keys, real customer data, or identifying account data. Review crop/redaction before every commit.
+**Evidence policy:** Publish only authentic captures of completed exercises. No mock GLPI screenshots, fabricated ticket statuses, or screenshots containing passwords, API keys, private keys, real customer data, or identifying account data. Automatically redact sensitive information before every commit, using permanent opaque masks on a separate copy; strip unnecessary metadata and visually verify the result. Preserve technical proof, and use a sanitized replacement instead of duplicating a checkpoint. See the [portfolio-wide privacy policy](../../README.md#screenshot-privacy-and-publishing-policy).
 
 ## Project 2 — captured evidence
 

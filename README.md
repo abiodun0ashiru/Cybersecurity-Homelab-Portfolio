@@ -40,3 +40,7 @@ I identify the symptom and impact, collect evidence, isolate the cause, choose a
 **Certifications** CompTIA Security+ and Google AI Professional Certificate.
 
 [Development roadmap](ROADMAP.md) · [Screenshot index](screenshots/README.md) · [GitHub profile](https://github.com/abiodun0ashiru)
+
+## Screenshot privacy and publishing policy
+
+Before every screenshot commit, review original evidence, permanently mask sensitive values and identifying host paths on a separate copy, strip unnecessary metadata, and visually verify the redacted copy. Never publish passwords, passphrases, recovery codes, API tokens, session cookies, private keys, client/customer data, or real personal identifiers. Preserve relevant fictional lab names, private lab addresses and public certificate metadata when needed to understand the exercise. Use a sanitized replacement when it provides the same proof; do not add redundant captures merely to increase the count. Keep unredacted originals private. If a secret was already publicly committed, redaction alone is insufficient; treat it as exposed and rotate or revoke it as appropriate.
