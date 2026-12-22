@@ -14,9 +14,13 @@
 | Ticketing platform | GLPI 12.0.3 installed; Super-Admin UI reachable through the local SSH forward; default interactive accounts disabled |
 | Existing support work | Eight previously verified AD/support exercises linked below, plus the Wazuh monitoring availability case (pending final verification) |
 | New ITSM deliverables | Ticket lifecycle, SLAs, escalation policy, inventory, knowledge base, reports and 18-ticket target |
-| Progress | VM provisioning, server installation, patch validation, static addressing and connectivity diagnostics documented with 51 curated screenshots; do not count retrospective cases as GLPI-resolved tickets |
+| Progress | VM provisioning, server installation, patch validation, static addressing and connectivity diagnostics documented with 53 curated screenshots; do not count retrospective cases as GLPI-resolved tickets |
 
-## Latest milestone — AD DNS preflight (2026-12-22)
+## Latest milestone — TLS preflight (2026-12-22)
+
+[WINDC01 AD CS role check](screenshots/52-dc01-adcs-role-check.webp) reports Certification Authority Available (not installed). [GLPI01 TLS preflight](screenshots/53-glpi01-tls-preflight.png) confirms OpenSSL 3.5.5, NTP active and clock synchronized, Apache syntax OK and TCP/80 listener only. Lab-only CA issuance and HTTPS configuration pending.
+
+## AD DNS preflight (2026-12-22)
 
 [WINDC01 DNS verification](screenshots/47-dc01-ad-dns-zone-verification.webp) confirms the live AD DNS root `corp.example.test`, NetBIOS `CORP`, primary forward zone `corp.example.test`, and WINDC01 Ethernet0 `192.168.168.20/24`. [GLPI DNS A record](screenshots/49-dc01-glpi-dns-a-record.webp) verified: `glpi.corp.example.test` → `192.168.168.30`, TTL one hour. [WIN11-AD-LAB DNS verification](screenshots/48-win11-ad-dns-resolution.webp) confirms Ethernet0 uses 192.168.168.20 and successfully resolves the AD zone SOA and DC01 address; TCP/80 retest succeeded from source 192.168.168.131. [GLPI FQDN connectivity](screenshots/50-win11-glpi-fqdn-connectivity.webp) confirms DNS A resolution, four successful ICMP replies with zero loss and TCP/80 success by name. [GLPI login page](screenshots/51-win11-glpi-fqdn-login-page.webp) loads at the FQDN over preliminary HTTP; credentials not entered.
 
@@ -102,6 +106,6 @@ See [evidence index](screenshots/README.md) for the actual stored images and the
 
 1 GLPI instance · 4+ departments · 2+ technician accounts · 10 employee accounts · 18 GLPI tickets · 15+ **verified** technical resolutions · 10 knowledge articles · 4 SLA levels · 5+ inventoried assets · 2+ security escalation exercises · 1 measured report.
 
-**Next execution gate:** Live AD DNS zone, workstation resolver, A record, FQDN resolution, ping, TCP/80 and HTTP login page verified; determine existing lab CA availability and prepare certificate for trusted HTTPS and remaining application hardening. Confirm a fresh named admin login after negative testing if not already done. Import verified lab cases later as **retrospective simulations** with accurate timestamps and no fictitious SLA compliance.
+**Next execution gate:** Live AD DNS zone, workstation resolver, A record, FQDN resolution, ping, TCP/80 and HTTP login page verified; DC01 CA role not installed and OpenSSL/time/Apache preflight verified; prepare a dedicated lab CA and issue a SAN-matching server certificate before configuring trusted HTTPS and remaining application hardening. Confirm a fresh named admin login after negative testing if not already done. Import verified lab cases later as **retrospective simulations** with accurate timestamps and no fictitious SLA compliance.
 
 Related projects: [Active Directory](../03-Active-Directory/README.md) · [Wazuh SIEM](../07-Wazuh-SIEM/README.md) · [Threat Detection](../08-Threat-Detection-and-Incident-Response/README.md).

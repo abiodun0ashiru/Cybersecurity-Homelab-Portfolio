@@ -57,6 +57,8 @@
 | [49-dc01-glpi-dns-a-record.webp](49-dc01-glpi-dns-a-record.webp) | 2026-12-22 | DNS server query confirms glpi A record in corp.example.test points to 192.168.168.30, one-hour TTL; client resolution pending. |
 | [50-win11-glpi-fqdn-connectivity.webp](50-win11-glpi-fqdn-connectivity.webp) | 2026-12-22 | DNS cache flushed, FQDN resolves to 192.168.168.30, four ICMP replies zero loss and TCP/80 succeeds. |
 | [51-win11-glpi-fqdn-login-page.webp](51-win11-glpi-fqdn-login-page.webp) | 2026-12-22 | GLPI login page renders by FQDN over HTTP with Not secure indicator and blank credentials; TLS pending. |
+| [52-dc01-adcs-role-check.webp](52-dc01-adcs-role-check.webp) | 2026-12-22 | Certification Authority role Available (not installed) on WINDC01. |
+| [53-glpi01-tls-preflight.png](53-glpi01-tls-preflight.png) | 2026-12-22 | OpenSSL 3.5.5, clock synchronized, active NTP, Apache syntax OK and TCP/80 only; no TLS listener. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 

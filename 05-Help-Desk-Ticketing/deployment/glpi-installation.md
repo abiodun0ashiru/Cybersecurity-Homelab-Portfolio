@@ -532,7 +532,15 @@ Proposed record at this checkpoint: `glpi.corp.example.test` → `192.168.168.30
 
 The page loads with the browser's Not secure indicator and blank credentials. This confirms HTTP reachability, not TLS security. Authentication must continue through SSH forwarding until certificate trust is established.
 
-**Next — Step 7.4:** Check for an existing lab certificate authority, confirm OpenSSL/time baseline and inspect current Apache vhost and TLS listeners. Issue a certificate with DNS SAN glpi.corp.example.test using existing lab CA if available; otherwise use a dedicated lab CA with protected signing key. Configure and test trusted HTTPS before redirecting HTTP.
+### Step 7.4.1–7.4.3 — TLS preparation baseline (2026-12-22)
+
+**Preflight verified.** WINDC01 reports ADCS-Cert-Authority as Available, not installed; this does not prove no other CA exists elsewhere. GLPI01 reports OpenSSL 3.5.5, synchronized UTC clock, active NTP, Apache virtual host at *:80 with existing ServerName 192.168.168.30, Syntax OK and listener on TCP/80 only.
+
+![WINDC01 Certification Authority role check](../screenshots/52-dc01-adcs-role-check.webp)
+
+![GLPI01 OpenSSL time Apache and port baseline](../screenshots/53-glpi01-tls-preflight.png)
+
+**Next — Step 7.4.4:** Use a dedicated lab-only OpenSSL root CA rather than installing AD CS on the domain controller for this single lab service. Protect the signing key with encryption and root-only access; retain it offline after issuance, trust only its public certificate on lab clients, and issue a distinct server certificate with DNS SAN glpi.corp.example.test. Do not expose or publish private keys. No certificate or port 443 configuration is verified yet.
 
 Reference: [GLPI installation wizard](https://glpi-install.readthedocs.io/en/latest/install/wizard.html).
 
