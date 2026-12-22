@@ -44,6 +44,8 @@
 | [36-glpi-application-files-verification.webp](36-glpi-application-files-verification.webp) | 2026-12-20 | Extracted GLPI application directory; root-owned public entrypoint, www-data-owned config and files. |
 | [37-glpi-apache-vhost-verification.webp](37-glpi-apache-vhost-verification.webp) | 2026-12-20 | Cookie-free Apache syntax, vhost root and allowlist, active service and HTTP 200. |
 | [38-win11-glpi-setup-page.webp](38-win11-glpi-setup-page.webp) | 2026-12-20 | GLPI setup landing page rendered in Windows Edge at the lab server IP; database setup pending. |
+| [39-glpi-installer-prerequisites.webp](39-glpi-installer-prerequisites.webp) | 2026-12-22 | Installer Step 0: visible PHP and core extension requirements pass. |
+| [40-glpi-installer-security-and-marketplace-checks.webp](40-glpi-installer-security-and-marketplace-checks.webp) | 2026-12-22 | Encryption, required directories, session security pass; optional Marketplace write warning retained. |
 
 These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
@@ -66,7 +68,7 @@ These authentic captures support VM provisioning, OS installation and a verified
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| GLPI installer prerequisites | Required environment checks and optional warnings | Pending |
+| GLPI installer prerequisites | Entire required check list passes; Continue available | Visible checks pass; final full-list review pending |
 | GLPI database initialization | Successful schema initialization, no credentials shown | Pending |
 | `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |

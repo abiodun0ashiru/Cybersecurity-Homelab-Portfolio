@@ -444,7 +444,29 @@ echo "7be43a9b472db86506975ccef278e8f1f8164c556b399e057184dae9fdedce02  glpi-12.
 
 The replacement console capture confirms `ServerName 192.168.168.30`, `DocumentRoot /var/www/glpi/public`, `Require all denied`, and `Require ip 192.168.168.0/24 127.0.0.1 ::1`. Syntax is OK, Apache is active, and the status-only HTTP test returns 200. The global Main DocumentRoot is distinct from the GLPI virtual host's actual document root. These are configured restrictions; a negative test from a disallowed network is not yet evidenced. The original header capture was intentionally withheld because it contained a session cookie.
 
-**Next — Step 6:** Perform installation through an encrypted SSH tunnel or local CLI rather than submitting credentials across unencrypted network HTTP. Capture prerequisite results and database initialization without revealing credentials.
+## Step 6 — GLPI initial configuration
+
+### Steps 6.1–6.3 — Installer compatibility check (2026-12-22)
+
+**In progress.** From WIN11-AD-LAB, the installer was reached at `http://127.0.0.1:8080/install/install.php`, consistent with the planned SSH local port-forwarding workflow. All mandatory and security checks visible in the two captures passed; the intermediate portion of the list and final Continue button were not captured.
+
+![GLPI installer PHP and core extension checks](../screenshots/39-glpi-installer-prerequisites.webp)
+
+![GLPI installer encryption, permissions, security and optional Marketplace checks](../screenshots/40-glpi-installer-security-and-marketplace-checks.webp)
+
+| Observed check group | Result |
+| --- | --- |
+| PHP parser, integer size, sessions, memory, core extensions, mysqli, curl, gd, intl, mbstring, zlib | Pass |
+| bcmath, sodium encryption support, OpenSSL, log/data/security key permissions | Pass |
+| Maintained PHP version and session security configuration | Pass |
+| Optional EXIF, LDAP, Marketplace PHP extensions, OPcache and emulated extensions | Pass |
+| Suggested Marketplace directory permissions | Warning: web service cannot create a directory in /var/www/glpi/marketplace |
+
+*Decision: retain restricted Marketplace write access; plugin installation through the UI is not required for the current ticketing exercise. Do not grant blanket web-server write access to application code. Revisit a narrowly scoped plugin directory only if a reviewed plugin is needed.*
+
+**Next — Steps 6.4–6.5:** Confirm no required checks fail in the full list and Continue is available. Through the SSH tunnel, connect to MariaDB at localhost with the dedicated glpi_app account, select the existing glpi database, and initialize tables. Do not capture credentials. Capture successful database initialization.
+
+Reference: [GLPI installation wizard](https://glpi-install.readthedocs.io/en/latest/install/wizard.html).
 
 Reference: [GLPI Apache configuration](https://glpi-install.readthedocs.io/en/latest/prerequisites.html#apache-configuration).
 
