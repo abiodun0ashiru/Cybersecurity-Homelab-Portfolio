@@ -61,6 +61,8 @@
 | [53-glpi01-tls-preflight.png](53-glpi01-tls-preflight.png) | 2026-12-22 | OpenSSL 3.5.5, clock synchronized, active NTP, Apache syntax OK and TCP/80 only; no TLS listener. |
 | [54a-glpi-ca-generation-troubleshooting.png](54a-glpi-ca-generation-troubleshooting.png) | 2026-12-22 | Encrypted RSA key creation, interrupted passphrase prompt and invalid certificate request option; documented recovery. |
 | [54-glpi-root-ca-verification.webp](54-glpi-root-ca-verification.webp) | 2026-12-22 | Corrected root CA issuance, subject/issuer, validity, critical constraints, signing usage, fingerprint and key file mode 600 verified. |
+| [55a-glpi-server-csr-troubleshooting.png](55a-glpi-server-csr-troubleshooting.png) | 2026-12-22 | Root self-signature OK; server key generation corrected; incorrect CSR option caused missing file. |
+| [55-glpi-server-certificate-verification.webp](55-glpi-server-certificate-verification.webp) | 2026-12-22 | Signed server certificate metadata, DNS SAN, server purpose, chain/hostname verification and root-only key permissions. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 

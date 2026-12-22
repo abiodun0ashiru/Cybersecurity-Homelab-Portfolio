@@ -556,7 +556,22 @@ The corrected self-signed root CA request completed using SHA-256 and 1825 days 
 
 ![Successful root CA metadata and file permissions](../screenshots/54-glpi-root-ca-verification.webp)
 
-**Next — Step 7.4.5:** Issue and verify a separate server certificate for glpi.corp.example.test with matching DNS SAN, CA:FALSE and serverAuth. Then configure Apache HTTPS and validate client trust. Root signing key remains on GLPI01 temporarily; offline encrypted backup and relocation after issuance remain pending. No server certificate, port 443 listener or client trust is verified yet.
+### Step 7.4.5 — GLPI server certificate issuance (2026-12-22)
+
+The root CA self-signature check returned OK. Preflight reported that the server key, certificate and CSR did not yet exist. The initial server key generation had an incorrect option (`-pkey`); correcting it to `-pkeyopt` generated a 3072-bit RSA server key. The CSR command initially used `-addtext` rather than `-addext`, so no CSR was created and the subsequent read failed. The corrected request was used successfully during certificate signing.
+
+![Server key and CSR troubleshooting](../screenshots/55a-glpi-server-csr-troubleshooting.png)
+
+The resulting CA-signed certificate was inspected and verified:
+- Subject and DNS SAN: glpi.corp.example.test.
+- Issuer: GLPI Homelab Root CA; validity December 22, 2026–December 22, 2027 (GMT).
+- Critical basic constraints CA:FALSE; critical digital signature and key encipherment usage; TLS web server authentication EKU.
+- OpenSSL local verification against the root CA with server purpose and hostname checks returned OK.
+- Server cert `/etc/ssl/certs/glpi.crt` root:root mode 644; server key `/etc/ssl/private/glpi.key` root:root mode 600.
+
+![Signed server certificate and local chain/hostname verification](../screenshots/55-glpi-server-certificate-verification.webp)
+
+**Next — Step 7.4.6:** Configure an Apache TLS virtual host on TCP/443 using the signed certificate and distinct server key, preserving the existing public-only document root, rewrite rules and lab access restrictions. Validate local TLS and Windows trust before credential entry or redirect. Offline encrypted root signing-key backup and relocation are pending.
 
 Reference: [GLPI installation wizard](https://glpi-install.readthedocs.io/en/latest/install/wizard.html).
 
