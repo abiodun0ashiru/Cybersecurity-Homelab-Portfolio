@@ -609,7 +609,17 @@ Windows curl.exe requesting the HTTP FQDN returned 301 and the same HTTPS destin
 
 ![Secure browser login at redirect checkpoint](../screenshots/64-win11-glpi-redirect-browser.webp)
 
-**Next — Step 7.4.9:** Enable PHP secure-session cookies in the Apache web runtime, validate cookie attributes without exposing cookie values, and confirm the dashboard warning is resolved. Offline encrypted CA signing-key backup and relocation remain pending.
+### Step 7.4.9 — PHP session cookie hardening (2026-12-22)
+
+Apache module inspection confirms php_module (shared) and the PHP 8.5 Apache configuration scan directory. The dedicated /etc/php/8.5/apache2/conf.d/99-glpi-security.ini file contains session.cookie_secure=On, session.cookie_httponly=On and session.cookie_samesite=Lax. Apache syntax check passed and service remained active after restart. A CA-validated HTTPS request returned a Set-Cookie header with Secure, HttpOnly and SameSite=Lax; cookie name and value were redacted in the displayed output.
+
+![PHP Apache runtime, settings and redacted cookie response](../screenshots/65-glpi-php-session-security.webp)
+
+The authenticated Super-Admin dashboard loads in an InPrivate window using the HTTPS FQDN without the previous orange session.cookie_secure warning.
+
+![GLPI authenticated dashboard after cookie hardening](../screenshots/66-win11-glpi-session-warning-resolved.webp)
+
+**Next — Step 7.4.10:** Verify live TLS protocol negotiation, certificate and virtual host policy; protect the encrypted CA signing key with verified offline storage and recovery before removing the online copy. Broader network firewall and application role hardening remain pending.
 
 Reference: [GLPI installation wizard](https://glpi-install.readthedocs.io/en/latest/install/wizard.html).
 

@@ -72,6 +72,8 @@
 | [62-glpi-http-redirect-verification.webp](62-glpi-http-redirect-verification.webp) | 2026-12-22 | Syntax OK, Apache active, HTTP 301 to canonical HTTPS and CA-validated HTTPS 200. |
 | [63-win11-glpi-http-redirect.webp](63-win11-glpi-http-redirect.webp) | 2026-12-22 | Windows curl.exe HTTP 301 to canonical HTTPS. |
 | [64-win11-glpi-redirect-browser.webp](64-win11-glpi-redirect-browser.webp) | 2026-12-22 | Secure GLPI HTTPS login page at redirect checkpoint. |
+| [65-glpi-php-session-security.webp](65-glpi-php-session-security.webp) | 2026-12-22 | Apache PHP module, INI settings, syntax OK, active service and live redacted Secure/HttpOnly/SameSite=Lax cookie attributes. |
+| [66-win11-glpi-session-warning-resolved.webp](66-win11-glpi-session-warning-resolved.webp) | 2026-12-22 | InPrivate authenticated HTTPS Super-Admin dashboard; prior PHP secure-cookie warning absent. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
