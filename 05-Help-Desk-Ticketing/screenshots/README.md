@@ -49,6 +49,9 @@
 | [41-glpi-database-initialization.webp](41-glpi-database-initialization.webp) | 2026-12-22 | GLPI database setup reached 100%; schema, initial data/forms/rules, security keys and configuration initialized. |
 | [42-glpi-super-admin-dashboard.webp](42-glpi-super-admin-dashboard.webp) | 2026-12-22 | Super-Admin dashboard accessible on Windows through loopback forward; dashboard explicitly shows demonstration data, not actual lab activity. |
 | [43-glpi-default-accounts-disabled.webp](43-glpi-default-accounts-disabled.webp) | 2026-12-22 | Four default interactive accounts inactive; named admin and system user active; surname redacted. |
+| [44-glpi-dashboard-non-demo.webp](44-glpi-dashboard-non-demo.webp) | 2026-12-22 | Demo banner absent, visible asset and ticket counters zero, Super-Admin interface. |
+| [45-glpi-disabled-account-login-denied.webp](45-glpi-disabled-account-login-denied.webp) | 2026-12-22 | Isolated login test returned explicit deactivated/removed account rejection; submitted account name not shown. |
+| [46-glpi-database-table-count.webp](46-glpi-database-table-count.webp) | 2026-12-22 | Read-only information_schema query confirmed 447 base tables in glpi. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
@@ -71,8 +74,8 @@ These authentic captures support VM provisioning, OS installation, verified pack
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| GLPI first login and account hardening | Named Super-Admin interface; default account configuration | Captured (42–43); negative login retest pending |
-| GLPI dashboard without demonstration data | Actual lab baseline, portal reachable from Windows 11 | Pending |
+| GLPI first login and account hardening | Named Super-Admin interface; default account configuration | Captured (42–43, 45); deactivated-account rejection observed |
+| GLPI dashboard without demonstration data | Actual lab baseline, portal reachable from Windows 11 | Captured (44) |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |
 | `05-technician-roles.png` | Role separation, no secret values | Not captured |
 | `06-ticket-submission.png` | End-user creates fictional issue | Not captured |

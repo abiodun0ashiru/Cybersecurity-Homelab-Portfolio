@@ -1,6 +1,6 @@
 # GLPI deployment — execution checklist
 
-**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI 12 baseline package compatibility assessed; Apache installed and local HTTP verified; PHP local execution verified; PHP 8.5.4 and required extension checks verified; MariaDB installed and local SQL access verified; database baseline hardening verified on 2026-12-19; post-reboot application stack health verified on 2026-12-19; workstation HTTP and database isolation verified on 2026-12-19; application database and local account login verified on 2026-12-19; final account inventory, character set/collation and schema/global privilege scope verified; GLPI installation remains pending.
+**Status: In progress.** VMware provisioning and Ubuntu Server installation verified on 2026-12-18. Initial network and SSH diagnostics captured; package currency and reboot flag verified on 2026-12-18. Static host-only address and NAT default route verified on 2026-12-18; workstation SSH and outbound IP/DNS/HTTPS response verified on 2026-12-19; DC01 and Wazuh reachability recovered on 2026-12-19; package refresh subsequently completed without visible errors; GLPI 12 baseline package compatibility assessed; Apache installed and local HTTP verified; PHP local execution verified; PHP 8.5.4 and required extension checks verified; MariaDB installed and local SQL access verified; database baseline hardening verified on 2026-12-19; post-reboot application stack health verified on 2026-12-19; workstation HTTP and database isolation verified on 2026-12-19; application database and local account login verified on 2026-12-19; final account inventory, character set/collation and schema/global privilege scope verified; GLPI installation and post-installation validation verified on 2026-12-22; trusted HTTPS remains pending.
 
 ## Selected environment
 
@@ -482,9 +482,25 @@ The dashboard explicitly identifies its figures as demonstration data; none are 
 
 ![Default GLPI interactive accounts disabled](../screenshots/43-glpi-default-accounts-disabled.webp)
 
-The user list is the evidence of account configuration. The active session displays Super-Admin and the dedicated account initials; a separate login denial after disabling the defaults, password rotation evidence and independent schema table count are not captured.
+The user list is the evidence of account configuration. The active session displays Super-Admin and the dedicated account initials; password rotation evidence is not captured; subsequent negative login test and independent schema table count are documented in Step 6.7.
 
-**Next:** Disable dashboard demonstration mode; verify a fresh disabled-account login denial and the named administrator's fresh login; independently count populated tables without exposing credentials; check installer status before further hardening. Then proceed to Step 7: verify live AD DNS zone, configure trusted lab HTTPS and test certificate validation.
+### Step 6.7 — Post-installation validation (2026-12-22)
+
+**Verified observed checkpoints.** Dashboard demonstration mode disabled; visible asset and ticket counters zero. The isolated negative authentication test shows an explicit account deactivated/removed error (submitted account name is not visible; exercise context is the disabled default administrator). A read-only query against information_schema confirms 447 base tables in the glpi database.
+
+![Non-demo GLPI dashboard](../screenshots/44-glpi-dashboard-non-demo.webp)
+
+![Deactivated-account login denied](../screenshots/45-glpi-disabled-account-login-denied.webp)
+
+![Independent GLPI schema table count](../screenshots/46-glpi-database-table-count.webp)
+
+```bash
+sudo mariadb -e "SELECT COUNT(*) AS glpi_tables FROM information_schema.TABLES WHERE TABLE_SCHEMA='glpi' AND TABLE_TYPE='BASE TABLE';"
+```
+
+The table count verifies schema presence, not database integrity or backup recoverability. The dashboard capture precedes the negative login test; if not already performed, confirm a fresh named administrator login afterward. No credentials are shown.
+
+**Next — Step 7.1: DNS preflight.** On DC01, verify the actual AD DNS root and forward lookup zones; on WIN11-AD-LAB, verify the IPv4 DNS resolver and network configuration. Do not create a DNS record until the live zone is confirmed. Proposed hostname: glpi.<verified AD DNS root>. Keep SSH-forwarded access for credential entry until trusted HTTPS is validated.
 
 Reference: [GLPI installation wizard](https://glpi-install.readthedocs.io/en/latest/install/wizard.html).
 
@@ -499,7 +515,7 @@ Reference: [GLPI Apache configuration](https://glpi-install.readthedocs.io/en/la
 | 3 | Create least-privileged application database account | Local login, schema scope and negative authorization verified | [Inventory](../screenshots/31-glpi-database-account-verification.png) · [Login and denial](../screenshots/32-glpi-database-least-privilege-test.png) · [Grant scope](../screenshots/33-glpi-database-grant-scope.png) |
 | 4 | Download *official packaged release* of GLPI; verify compatible versions and published checksum when available | Installer compatibility checks pass | Installation results |
 | 5 | Configure Apache DocumentRoot as `/var/www/glpi/public`; grant web-write access only where required | Apache `configtest` passes and Windows browser reaches GLPI | [Super-Admin dashboard](../screenshots/42-glpi-super-admin-dashboard.webp) |
-| 6 | Complete initial setup and change/disable any default credentials | Super-Admin UI and disabled account configuration verified; negative login retest pending | [Dashboard](../screenshots/42-glpi-super-admin-dashboard.webp) · [Account state](../screenshots/43-glpi-default-accounts-disabled.webp) |
+| 6 | Complete initial setup and change/disable any default credentials | Super-Admin UI, disabled accounts, deactivated-account rejection and 447 base tables verified | [Dashboard](../screenshots/42-glpi-super-admin-dashboard.webp) · [Account state](../screenshots/43-glpi-default-accounts-disabled.webp) |
 | 7 | Add an AD DNS record matching actual lab domain; configure trusted lab HTTPS | Workstation hostname resolution and certificate validation succeed | Browser address / certificate details |
 | 8 | Snapshot / backup application and database with restore plan | Validated service restart and backup procedure | Evidence where meaningful |
 
