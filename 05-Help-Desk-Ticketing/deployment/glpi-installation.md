@@ -540,7 +540,23 @@ The page loads with the browser's Not secure indicator and blank credentials. Th
 
 ![GLPI01 OpenSSL time Apache and port baseline](../screenshots/53-glpi01-tls-preflight.png)
 
-**Next — Step 7.4.4:** Use a dedicated lab-only OpenSSL root CA rather than installing AD CS on the domain controller for this single lab service. Protect the signing key with encryption and root-only access; retain it offline after issuance, trust only its public certificate on lab clients, and issue a distinct server certificate with DNS SAN glpi.corp.example.test. Do not expose or publish private keys. No certificate or port 443 configuration is verified yet.
+### Step 7.4.4 — Dedicated lab root CA (2026-12-22)
+
+The encrypted RSA 3072-bit root signing key was created using AES-256-CBC in `/root/glpi-lab-ca`, with mode 600. The first certificate request ended prematurely and the private-key passphrase prompt was cancelled. A subsequent attempt used the incorrect `-addtext` option. Correction: use `-addext` and provide the existing key passphrase, rather than regenerate the signing key.
+
+![Interrupted request and option error](../screenshots/54a-glpi-ca-generation-troubleshooting.png)
+
+The corrected self-signed root CA request completed using SHA-256 and 1825 days of validity. Inspection shows:
+- Subject and issuer: CN=GLPI Homelab Root CA.
+- Validity: December 22, 2026 to December 21, 2031 (GMT).
+- Critical basic constraints: CA:TRUE, pathlen:0.
+- Critical key usage: Certificate Sign, CRL Sign.
+- SHA-256 fingerprint displayed for public certificate identification.
+- `ca.crt`: root:root, mode 644; `ca.key`: root:root, mode 600. No key material or passphrase published.
+
+![Successful root CA metadata and file permissions](../screenshots/54-glpi-root-ca-verification.webp)
+
+**Next — Step 7.4.5:** Issue and verify a separate server certificate for glpi.corp.example.test with matching DNS SAN, CA:FALSE and serverAuth. Then configure Apache HTTPS and validate client trust. Root signing key remains on GLPI01 temporarily; offline encrypted backup and relocation after issuance remain pending. No server certificate, port 443 listener or client trust is verified yet.
 
 Reference: [GLPI installation wizard](https://glpi-install.readthedocs.io/en/latest/install/wizard.html).
 

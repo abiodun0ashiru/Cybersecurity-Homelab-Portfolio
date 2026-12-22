@@ -59,6 +59,8 @@
 | [51-win11-glpi-fqdn-login-page.webp](51-win11-glpi-fqdn-login-page.webp) | 2026-12-22 | GLPI login page renders by FQDN over HTTP with Not secure indicator and blank credentials; TLS pending. |
 | [52-dc01-adcs-role-check.webp](52-dc01-adcs-role-check.webp) | 2026-12-22 | Certification Authority role Available (not installed) on WINDC01. |
 | [53-glpi01-tls-preflight.png](53-glpi01-tls-preflight.png) | 2026-12-22 | OpenSSL 3.5.5, clock synchronized, active NTP, Apache syntax OK and TCP/80 only; no TLS listener. |
+| [54a-glpi-ca-generation-troubleshooting.png](54a-glpi-ca-generation-troubleshooting.png) | 2026-12-22 | Encrypted RSA key creation, interrupted passphrase prompt and invalid certificate request option; documented recovery. |
+| [54-glpi-root-ca-verification.webp](54-glpi-root-ca-verification.webp) | 2026-12-22 | Corrected root CA issuance, subject/issuer, validity, critical constraints, signing usage, fingerprint and key file mode 600 verified. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
