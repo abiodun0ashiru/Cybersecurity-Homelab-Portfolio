@@ -80,6 +80,11 @@
 | [70-glpi-rootca-disk-configuration-redacted.webp](70-glpi-rootca-disk-configuration-redacted.webp) | 2026-12-22 | Dedicated 2 GB SCSI persistent single-file VMDK; host profile paths redacted. |
 | [71-glpi-rootca-disk-identification.webp](71-glpi-rootca-disk-identification.webp) | 2026-12-22 | Linux identifies separate unmounted 2 GB disk, distinct from system disk; encryption pending. |
 | [72-glpi-rootca-luks-vault-verification.webp](72-glpi-rootca-luks-vault-verification.webp) | 2026-12-22 | Active LUKS2 mapping on /dev/sdb; ext4 mounted, root-only mode 700 and free capacity verified; CA backup pending. |
+| [73-glpi-rootca-backup-integrity.webp](73-glpi-rootca-backup-integrity.webp) | 2026-12-22 | Root-owned backup, mode 700 directory and mode 600 private key; matching contents and CA certificate fingerprints. |
+| [74-glpi-rootca-vault-locked.webp](74-glpi-rootca-vault-locked.webp) | 2026-12-22 | LUKS mapping inactive; disk unmounted; repeat unmount/close already inactive. |
+| [75a-glpi-rootca-recovery-key-check-troubleshooting.webp](75a-glpi-rootca-recovery-key-check-troubleshooting.webp) | 2026-12-22 | Read-only recovery and valid private key; public-key extraction passphrase-input error and empty hash; retry required. |
+| [75-glpi-rootca-recovery-verification.webp](75-glpi-rootca-recovery-verification.webp) | 2026-12-22 | Recovered root CA self-signature and issued server certificate chain, server purpose and hostname verification OK. |
+| [76-glpi-rootca-vault-relocked.webp](76-glpi-rootca-vault-relocked.webp) | 2026-12-22 | Vault unmounted and mapping inactive following recovery. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
