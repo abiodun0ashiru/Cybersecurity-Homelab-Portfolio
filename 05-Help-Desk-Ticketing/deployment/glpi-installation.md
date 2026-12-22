@@ -510,7 +510,13 @@ The table count verifies schema presence, not database integrity or backup recov
 
 Proposed record: `glpi.corp.example.test` → `192.168.168.30`. No record has been created.
 
-**Next — Step 7.1.2:** On WIN11-AD-LAB, verify IPv4 resolver and TCP/80 reachability; verify DNS queries use WINDC01. Keep SSH-forwarded access for credential entry until trusted HTTPS is validated.
+### Step 7.1.2 — Workstation DNS preflight (2026-12-22)
+
+**Complete. DNS and TCP retest verified.** On WIN11-AD-LAB, Ethernet0 has IPv4 resolver 192.168.168.20. The SOA query for corp.example.test returns primary server dc01.corp.example.test and additional A record 192.168.168.20. The TCP/80 test shows target 192.168.168.30, source 192.168.168.131 and Ethernet0, and TcpTestSucceeded: True. The complete recapture supersedes the earlier clipped screenshot.
+
+![Windows workstation DNS resolution and successful TCP/80 test](../screenshots/48-win11-ad-dns-resolution.webp)
+
+**Next — Step 7.2:** Check for an existing glpi record, then create the A record only if absent. Keep SSH-forwarded access for credential entry until trusted HTTPS is validated.
 
 Reference: [GLPI installation wizard](https://glpi-install.readthedocs.io/en/latest/install/wizard.html).
 
