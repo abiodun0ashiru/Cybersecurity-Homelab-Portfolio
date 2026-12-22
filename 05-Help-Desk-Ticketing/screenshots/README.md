@@ -69,6 +69,9 @@
 | [59-win11-glpi-ca-trust.webp](59-win11-glpi-ca-trust.webp) | 2026-12-22 | Matching SHA-256 hash, LocalMachine Root import and HasPrivateKey=False. |
 | [60-win11-glpi-trusted-login.webp](60-win11-glpi-trusted-login.webp) | 2026-12-22 | Edge confirms secure connection to GLPI HTTPS login page. |
 | [61-win11-glpi-trusted-dashboard.webp](61-win11-glpi-trusted-dashboard.webp) | 2026-12-22 | Secure authenticated Super-Admin dashboard; remaining PHP secure-cookie warning visible. |
+| [62-glpi-http-redirect-verification.webp](62-glpi-http-redirect-verification.webp) | 2026-12-22 | Syntax OK, Apache active, HTTP 301 to canonical HTTPS and CA-validated HTTPS 200. |
+| [63-win11-glpi-http-redirect.webp](63-win11-glpi-http-redirect.webp) | 2026-12-22 | Windows curl.exe HTTP 301 to canonical HTTPS. |
+| [64-win11-glpi-redirect-browser.webp](64-win11-glpi-redirect-browser.webp) | 2026-12-22 | Secure GLPI HTTPS login page at redirect checkpoint. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 

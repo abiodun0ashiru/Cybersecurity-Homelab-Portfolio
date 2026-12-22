@@ -597,7 +597,19 @@ Microsoft Edge shows Connection is secure on the GLPI login page, and the authen
 
 ![Trusted authenticated Super-Admin dashboard and remaining cookie warning](../screenshots/61-win11-glpi-trusted-dashboard.webp)
 
-**Next — Step 7.4.8:** Redirect HTTP to the canonical HTTPS hostname without altering the working TLS virtual host; verify status and Location without publishing session cookies. Then enable and validate PHP secure-session cookies. Offline encrypted CA signing-key backup and relocation remain pending.
+### Step 7.4.8 — HTTP-to-HTTPS redirection (2026-12-22)
+
+Apache configtest returned Syntax OK and reload completed; service remained active. A local HTTP request returned status 301 and the canonical redirect destination https://glpi.corp.example.test/. A separate CA-validated local HTTPS request returned 200.
+
+![Apache syntax, reload, HTTP redirect and trusted HTTPS](../screenshots/62-glpi-http-redirect-verification.webp)
+
+Windows curl.exe requesting the HTTP FQDN returned 301 and the same HTTPS destination. The following browser capture confirms the secure HTTPS GLPI login page. The screenshot alone does not show prior navigation; the terminal result independently establishes the server redirect.
+
+![Windows HTTP 301 redirect](../screenshots/63-win11-glpi-http-redirect.webp)
+
+![Secure browser login at redirect checkpoint](../screenshots/64-win11-glpi-redirect-browser.webp)
+
+**Next — Step 7.4.9:** Enable PHP secure-session cookies in the Apache web runtime, validate cookie attributes without exposing cookie values, and confirm the dashboard warning is resolved. Offline encrypted CA signing-key backup and relocation remain pending.
 
 Reference: [GLPI installation wizard](https://glpi-install.readthedocs.io/en/latest/install/wizard.html).
 
