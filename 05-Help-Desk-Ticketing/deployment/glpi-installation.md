@@ -464,7 +464,15 @@ The replacement console capture confirms `ServerName 192.168.168.30`, `DocumentR
 
 *Decision: retain restricted Marketplace write access; plugin installation through the UI is not required for the current ticketing exercise. Do not grant blanket web-server write access to application code. Revisit a narrowly scoped plugin directory only if a reviewed plugin is needed.*
 
-**Next — Steps 6.4–6.5:** Confirm no required checks fail in the full list and Continue is available. Through the SSH tunnel, connect to MariaDB at localhost with the dedicated glpi_app account, select the existing glpi database, and initialize tables. Do not capture credentials. Capture successful database initialization.
+### Steps 6.4–6.5 — Database initialization
+
+**Complete — 2026-12-22.** GLPI wizard advanced to Step 3 at the loopback forwarded URL; initialization reached 100%.
+
+![GLPI database initialization reached 100 percent](../screenshots/41-glpi-database-initialization.webp)
+
+The installer reports schema creation, default data import, initial forms and rules, security key generation, configuration defaults and completed installation. This establishes successful database initialization and progression beyond prerequisites. The database credential-entry screen was not captured; credentials are deliberately excluded.
+
+**Next — Step 6.6 onward:** Complete wizard, decline optional telemetry if desired, log in through the SSH tunnel, immediately rotate initial administrator credentials, create and test a named Super-Admin before disabling default accounts, and verify dashboard access. Do not publish credentials or session tokens. Independently confirm populated tables and secure the installer as indicated by GLPI after login. Trusted HTTPS remains pending.
 
 Reference: [GLPI installation wizard](https://glpi-install.readthedocs.io/en/latest/install/wizard.html).
 

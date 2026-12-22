@@ -46,6 +46,7 @@
 | [38-win11-glpi-setup-page.webp](38-win11-glpi-setup-page.webp) | 2026-12-20 | GLPI setup landing page rendered in Windows Edge at the lab server IP; database setup pending. |
 | [39-glpi-installer-prerequisites.webp](39-glpi-installer-prerequisites.webp) | 2026-12-22 | Installer Step 0: visible PHP and core extension requirements pass. |
 | [40-glpi-installer-security-and-marketplace-checks.webp](40-glpi-installer-security-and-marketplace-checks.webp) | 2026-12-22 | Encryption, required directories, session security pass; optional Marketplace write warning retained. |
+| [41-glpi-database-initialization.webp](41-glpi-database-initialization.webp) | 2026-12-22 | GLPI database setup reached 100%; schema, initial data/forms/rules, security keys and configuration initialized. |
 
 These authentic captures support VM provisioning, OS installation and a verified package baseline, not a functioning GLPI instance. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
@@ -68,8 +69,7 @@ These authentic captures support VM provisioning, OS installation and a verified
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |
-| GLPI installer prerequisites | Entire required check list passes; Continue available | Visible checks pass; final full-list review pending |
-| GLPI database initialization | Successful schema initialization, no credentials shown | Pending |
+| GLPI first login and account hardening | Named Super-Admin verified; default accounts disabled or secured | Pending |
 | `03-glpi-login-and-dashboard.png` | Working portal reachable from Windows 11 | Not captured |
 | `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |
 | `05-technician-roles.png` | Role separation, no secret values | Not captured |
