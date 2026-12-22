@@ -63,6 +63,8 @@
 | [54-glpi-root-ca-verification.webp](54-glpi-root-ca-verification.webp) | 2026-12-22 | Corrected root CA issuance, subject/issuer, validity, critical constraints, signing usage, fingerprint and key file mode 600 verified. |
 | [55a-glpi-server-csr-troubleshooting.png](55a-glpi-server-csr-troubleshooting.png) | 2026-12-22 | Root self-signature OK; server key generation corrected; incorrect CSR option caused missing file. |
 | [55-glpi-server-certificate-verification.webp](55-glpi-server-certificate-verification.webp) | 2026-12-22 | Signed server certificate metadata, DNS SAN, server purpose, chain/hostname verification and root-only key permissions. |
+| [56-glpi-apache-https-verification.webp](56-glpi-apache-https-verification.webp) | 2026-12-22 | Apache active after restart, HTTPS virtual host, TCP/80 and /443 listeners, certificate-validated local HTTPS 200. |
+| [57-win11-glpi-https-connectivity.webp](57-win11-glpi-https-connectivity.webp) | 2026-12-22 | Windows FQDN resolves to GLPI01 and TCP/443 succeeds; client certificate trust not yet tested. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 

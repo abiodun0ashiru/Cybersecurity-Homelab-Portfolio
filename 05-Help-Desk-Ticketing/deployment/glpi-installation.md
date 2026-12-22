@@ -571,7 +571,19 @@ The resulting CA-signed certificate was inspected and verified:
 
 ![Signed server certificate and local chain/hostname verification](../screenshots/55-glpi-server-certificate-verification.webp)
 
-**Next — Step 7.4.6:** Configure an Apache TLS virtual host on TCP/443 using the signed certificate and distinct server key, preserving the existing public-only document root, rewrite rules and lab access restrictions. Validate local TLS and Windows trust before credential entry or redirect. Offline encrypted root signing-key backup and relocation are pending.
+### Step 7.4.6 — Apache HTTPS activation (2026-12-22)
+
+After Apache restart, service status is active. Virtual host listing shows glpi.corp.example.test on *:443 using glpi-ssl.conf and the original 192.168.168.30 virtual host on *:80. Socket inspection confirms Apache listeners on ports 80 and 443. A local HTTPS curl request using the root CA and hostname mapped to loopback returned HTTP 200 without bypassing certificate validation.
+
+![Apache HTTPS virtual host, listeners and trusted local request](../screenshots/56-glpi-apache-https-verification.webp)
+
+WIN11-AD-LAB resolved glpi.corp.example.test to 192.168.168.30 and Test-NetConnection on port 443 succeeded from 192.168.168.131.
+
+![Windows HTTPS TCP connectivity](../screenshots/57-win11-glpi-https-connectivity.webp)
+
+The captured evidence does not independently display the full new virtual host directives or a separate configtest result; the service restart and active virtual host are verified. TCP success alone does not establish Windows certificate trust.
+
+**Next — Step 7.4.7:** Transfer only the public root certificate to the lab workstation, verify its SHA-256 fingerprint against the server and import into the Windows lab trust store. Verify browser HTTPS and named administrator access before enforcing HTTP-to-HTTPS redirection. Offline encrypted root signing-key backup and relocation remain pending.
 
 Reference: [GLPI installation wizard](https://glpi-install.readthedocs.io/en/latest/install/wizard.html).
 
