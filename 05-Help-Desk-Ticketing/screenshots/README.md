@@ -85,6 +85,7 @@
 | [75a-glpi-rootca-recovery-key-check-troubleshooting.webp](75a-glpi-rootca-recovery-key-check-troubleshooting.webp) | 2026-12-22 | Read-only recovery and valid private key; public-key extraction passphrase-input error and empty hash; retry required. |
 | [75-glpi-rootca-recovery-verification.webp](75-glpi-rootca-recovery-verification.webp) | 2026-12-22 | Recovered root CA self-signature and issued server certificate chain, server purpose and hostname verification OK. |
 | [76-glpi-rootca-vault-relocked.webp](76-glpi-rootca-vault-relocked.webp) | 2026-12-22 | Vault unmounted and mapping inactive following recovery. |
+| [77-glpi-rootca-key-certificate-match.webp](77-glpi-rootca-key-certificate-match.webp) | 2026-12-22 | Corrected public-key extraction, matching SHA-256 digests and byte-for-byte comparison PASS; final relock after retry pending. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
