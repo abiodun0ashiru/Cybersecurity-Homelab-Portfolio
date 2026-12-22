@@ -15,6 +15,13 @@
 
 [Topology](architecture/network-topology.md) · [As-built configuration](configurations/as-built.md) · [Validation tracker](validation/deployment-validation.md) · [Eight help desk tickets](../05-Help-Desk-Ticketing/README.md#verified-active-directory-cases)
 
+## Help desk workflow illustrations
+
+- [Password reset](troubleshooting/password-reset.md#workflow-illustration)
+- [Account lockout and recovery](troubleshooting/account-lockout.md#workflow-illustration)
+- [Finance employee onboarding](troubleshooting/employee-onboarding.md#workflow-illustration)
+- [Employee offboarding](troubleshooting/employee-offboarding.md#workflow-illustration)
+
 ## Lab build guide
 
 ## 01–02 | Build DC01 and configure networking
