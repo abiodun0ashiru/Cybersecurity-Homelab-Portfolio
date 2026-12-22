@@ -14,9 +14,13 @@
 | Ticketing platform | GLPI 12.0.3 installed; Super-Admin UI reachable through the local SSH forward; default interactive accounts disabled |
 | Existing support work | Eight previously verified AD/support exercises linked below, plus the Wazuh monitoring availability case (pending final verification) |
 | New ITSM deliverables | Ticket lifecycle, SLAs, escalation policy, inventory, knowledge base, reports and 18-ticket target |
-| Progress | VM provisioning, server installation, patch validation, static addressing and connectivity diagnostics documented with 46 curated screenshots; do not count retrospective cases as GLPI-resolved tickets |
+| Progress | VM provisioning, server installation, patch validation, static addressing and connectivity diagnostics documented with 47 curated screenshots; do not count retrospective cases as GLPI-resolved tickets |
 
-## Latest milestone — GLPI post-installation validation (2026-12-22)
+## Latest milestone — AD DNS preflight (2026-12-22)
+
+[WINDC01 DNS verification](screenshots/47-dc01-ad-dns-zone-verification.webp) confirms the live AD DNS root `corp.example.test`, NetBIOS `CORP`, primary forward zone `corp.example.test`, and WINDC01 Ethernet0 `192.168.168.20/24`. Proposed GLPI DNS record: `glpi.corp.example.test` → `192.168.168.30` (not yet created). Workstation DNS and HTTP preflight pending.
+
+## GLPI post-installation validation (2026-12-22)
 
 ![GLPI real baseline dashboard](screenshots/44-glpi-dashboard-non-demo.webp)
 
@@ -98,6 +102,6 @@ See [evidence index](screenshots/README.md) for the actual stored images and the
 
 1 GLPI instance · 4+ departments · 2+ technician accounts · 10 employee accounts · 18 GLPI tickets · 15+ **verified** technical resolutions · 10 knowledge articles · 4 SLA levels · 5+ inventoried assets · 2+ security escalation exercises · 1 measured report.
 
-**Next execution gate:** Verify the live AD DNS zone and client resolver before creating the GLPI host record; then configure trusted HTTPS and remaining application hardening. Confirm a fresh named admin login after negative testing if not already done. Import verified lab cases later as **retrospective simulations** with accurate timestamps and no fictitious SLA compliance.
+**Next execution gate:** Live AD DNS zone verified; verify the workstation resolver and reachability before creating the GLPI host record; then configure trusted HTTPS and remaining application hardening. Confirm a fresh named admin login after negative testing if not already done. Import verified lab cases later as **retrospective simulations** with accurate timestamps and no fictitious SLA compliance.
 
 Related projects: [Active Directory](../03-Active-Directory/README.md) · [Wazuh SIEM](../07-Wazuh-SIEM/README.md) · [Threat Detection](../08-Threat-Detection-and-Incident-Response/README.md).

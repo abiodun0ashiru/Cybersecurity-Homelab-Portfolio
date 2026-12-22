@@ -500,7 +500,17 @@ sudo mariadb -e "SELECT COUNT(*) AS glpi_tables FROM information_schema.TABLES W
 
 The table count verifies schema presence, not database integrity or backup recoverability. The dashboard capture precedes the negative login test; if not already performed, confirm a fresh named administrator login afterward. No credentials are shown.
 
-**Next — Step 7.1: DNS preflight.** On DC01, verify the actual AD DNS root and forward lookup zones; on WIN11-AD-LAB, verify the IPv4 DNS resolver and network configuration. Do not create a DNS record until the live zone is confirmed. Proposed hostname: glpi.<verified AD DNS root>. Keep SSH-forwarded access for credential entry until trusted HTTPS is validated.
+## Step 7 — DNS and trusted HTTPS
+
+### Step 7.1.1 — Domain controller DNS preflight (2026-12-22)
+
+**Verified.** Read-only PowerShell commands on WINDC01 confirm DNSRoot `corp.example.test`, NetBIOSName `CORP`, primary forward zones `corp.example.test` and `_msdcs.corp.example.test`, plus Ethernet0 `192.168.168.20/24`. Existing reverse zones listed are loopback/special-use; no 192.168.168 reverse zone is shown.
+
+![DC01 live AD and DNS zone verification](../screenshots/47-dc01-ad-dns-zone-verification.webp)
+
+Proposed record: `glpi.corp.example.test` → `192.168.168.30`. No record has been created.
+
+**Next — Step 7.1.2:** On WIN11-AD-LAB, verify IPv4 resolver and TCP/80 reachability; verify DNS queries use WINDC01. Keep SSH-forwarded access for credential entry until trusted HTTPS is validated.
 
 Reference: [GLPI installation wizard](https://glpi-install.readthedocs.io/en/latest/install/wizard.html).
 
@@ -519,6 +529,6 @@ Reference: [GLPI Apache configuration](https://glpi-install.readthedocs.io/en/la
 | 7 | Add an AD DNS record matching actual lab domain; configure trusted lab HTTPS | Workstation hostname resolution and certificate validation succeed | Browser address / certificate details |
 | 8 | Snapshot / backup application and database with restore plan | Validated service restart and backup procedure | Evidence where meaningful |
 
-**Important:** The original roadmap references `CORP.local`, while existing [Project 1 as-built evidence](../../03-Active-Directory/README.md) records `corp.example.test`. **Verify the live AD DNS zone before creating DNS/LDAP configuration; do not assume either value is correct solely from a plan.**
+**Domain verified:** The earlier roadmap referenced `CORP.local`, but [Project 1 as-built evidence](../../03-Active-Directory/README.md) and [live WINDC01 verification](../screenshots/47-dc01-ad-dns-zone-verification.webp) confirm `corp.example.test`. Use this verified zone for DNS and later LDAP configuration.
 
 Reference: [GLPI official documentation](https://glpi-project.org/documentation/).

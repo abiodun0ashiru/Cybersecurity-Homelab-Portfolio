@@ -52,6 +52,7 @@
 | [44-glpi-dashboard-non-demo.webp](44-glpi-dashboard-non-demo.webp) | 2026-12-22 | Demo banner absent, visible asset and ticket counters zero, Super-Admin interface. |
 | [45-glpi-disabled-account-login-denied.webp](45-glpi-disabled-account-login-denied.webp) | 2026-12-22 | Isolated login test returned explicit deactivated/removed account rejection; submitted account name not shown. |
 | [46-glpi-database-table-count.webp](46-glpi-database-table-count.webp) | 2026-12-22 | Read-only information_schema query confirmed 447 base tables in glpi. |
+| [47-dc01-ad-dns-zone-verification.webp](47-dc01-ad-dns-zone-verification.webp) | 2026-12-22 | Live AD root corp.example.test, NetBIOS CORP, forward zones and DC01 Ethernet0 192.168.168.20/24 verified; client preflight and record creation pending. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
