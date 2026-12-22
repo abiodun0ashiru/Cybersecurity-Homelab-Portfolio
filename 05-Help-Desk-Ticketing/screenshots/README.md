@@ -101,6 +101,7 @@
 | [90-glpi-ca-recovery-cleanup-and-relock.png](90-glpi-ca-recovery-cleanup-and-relock.png) | 2026-12-22 | Temporary public components for this test removed; LUKS mapping inactive and disk unmounted. |
 | [91-glpi-ca-recovery-detachment-service-validation.webp](91-glpi-ca-recovery-detachment-service-validation.webp) | 2026-12-22 | Recovery disk absent from guest; Apache and MariaDB active, Apache syntax OK, local CA-validated HTTPS 200. |
 | [92-win11-glpi-post-recovery-secure-dashboard.webp](92-win11-glpi-post-recovery-secure-dashboard.webp) | 2026-12-22 | Authenticated Super-Admin dashboard shows secure HTTPS after recovery; standalone Windows DNS and port retest not pictured. |
+| [93-win11-glpi-post-recovery-dns-https-connectivity.webp](93-win11-glpi-post-recovery-dns-https-connectivity.webp) | 2026-12-22 | Post-recovery DNS A record resolves to 192.168.168.30 and Windows TCP/443 test succeeds. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
