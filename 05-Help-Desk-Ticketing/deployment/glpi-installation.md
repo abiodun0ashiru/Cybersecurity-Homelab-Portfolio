@@ -508,7 +508,7 @@ The table count verifies schema presence, not database integrity or backup recov
 
 ![DC01 live AD and DNS zone verification](../screenshots/47-dc01-ad-dns-zone-verification.webp)
 
-Proposed record: `glpi.corp.example.test` → `192.168.168.30`. No record has been created.
+Proposed record at this checkpoint: `glpi.corp.example.test` → `192.168.168.30`; subsequently verified in Step 7.2.
 
 ### Step 7.1.2 — Workstation DNS preflight (2026-12-22)
 
@@ -516,7 +516,13 @@ Proposed record: `glpi.corp.example.test` → `192.168.168.30`. No record has be
 
 ![Windows workstation DNS resolution and successful TCP/80 test](../screenshots/48-win11-ad-dns-resolution.webp)
 
-**Next — Step 7.2:** Check for an existing glpi record, then create the A record only if absent. Keep SSH-forwarded access for credential entry until trusted HTTPS is validated.
+### Step 7.2 — GLPI DNS A record verification (2026-12-22)
+
+**Complete — configured state verified.** On WINDC01, `Get-DnsServerResourceRecord -ZoneName "corp.example.test" -Name "glpi"` returns a single A record resolving to 192.168.168.30, TTL 01:00:00 and timestamp 0. The query establishes the record exists; the creation command itself was not captured. Do not create a duplicate.
+
+![GLPI DNS A record verified on WINDC01](../screenshots/49-dc01-glpi-dns-a-record.webp)
+
+**Next — Step 7.3:** Resolve glpi.corp.example.test from WIN11-AD-LAB and test TCP/80 by hostname. Keep SSH-forwarded access for credentials until trusted HTTPS is validated.
 
 Reference: [GLPI installation wizard](https://glpi-install.readthedocs.io/en/latest/install/wizard.html).
 
