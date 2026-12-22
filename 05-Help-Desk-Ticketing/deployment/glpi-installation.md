@@ -583,7 +583,21 @@ WIN11-AD-LAB resolved glpi.corp.example.test to 192.168.168.30 and Test-NetConne
 
 The captured evidence does not independently display the full new virtual host directives or a separate configtest result; the service restart and active virtual host are verified. TCP success alone does not establish Windows certificate trust.
 
-**Next — Step 7.4.7:** Transfer only the public root certificate to the lab workstation, verify its SHA-256 fingerprint against the server and import into the Windows lab trust store. Verify browser HTTPS and named administrator access before enforcing HTTP-to-HTTPS redirection. Offline encrypted root signing-key backup and relocation remain pending.
+### Step 7.4.7 — Windows certificate trust (2026-12-22)
+
+The public root certificate was exported in DER format on GLPI01; its SHA-256 fingerprint matches the Windows file hash (ignoring colon separators). Windows PowerShell confirms the import into Cert:\LocalMachine\Root, matching subject and issuer GLPI Homelab Root CA, expiration December 21, 2031, and HasPrivateKey=False. The CA private key was not included.
+
+![Public CA export and fingerprint](../screenshots/58-glpi-ca-public-export.webp)
+
+![Windows CA integrity verification and trust-store import](../screenshots/59-win11-glpi-ca-trust.webp)
+
+Microsoft Edge shows Connection is secure on the GLPI login page, and the authenticated Super-Admin dashboard is accessible over the canonical HTTPS hostname. The dashboard warns that session.cookie_secure should be enabled; this is a remaining hardening task, not a certificate-trust failure. The replacement dashboard capture omits the password-saving dialog.
+
+![Trusted GLPI login page](../screenshots/60-win11-glpi-trusted-login.webp)
+
+![Trusted authenticated Super-Admin dashboard and remaining cookie warning](../screenshots/61-win11-glpi-trusted-dashboard.webp)
+
+**Next — Step 7.4.8:** Redirect HTTP to the canonical HTTPS hostname without altering the working TLS virtual host; verify status and Location without publishing session cookies. Then enable and validate PHP secure-session cookies. Offline encrypted CA signing-key backup and relocation remain pending.
 
 Reference: [GLPI installation wizard](https://glpi-install.readthedocs.io/en/latest/install/wizard.html).
 

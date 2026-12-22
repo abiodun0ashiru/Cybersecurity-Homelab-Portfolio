@@ -65,6 +65,10 @@
 | [55-glpi-server-certificate-verification.webp](55-glpi-server-certificate-verification.webp) | 2026-12-22 | Signed server certificate metadata, DNS SAN, server purpose, chain/hostname verification and root-only key permissions. |
 | [56-glpi-apache-https-verification.webp](56-glpi-apache-https-verification.webp) | 2026-12-22 | Apache active after restart, HTTPS virtual host, TCP/80 and /443 listeners, certificate-validated local HTTPS 200. |
 | [57-win11-glpi-https-connectivity.webp](57-win11-glpi-https-connectivity.webp) | 2026-12-22 | Windows FQDN resolves to GLPI01 and TCP/443 succeeds; client certificate trust not yet tested. |
+| [58-glpi-ca-public-export.webp](58-glpi-ca-public-export.webp) | 2026-12-22 | Public root CA exported as DER and SHA-256 fingerprint displayed. |
+| [59-win11-glpi-ca-trust.webp](59-win11-glpi-ca-trust.webp) | 2026-12-22 | Matching SHA-256 hash, LocalMachine Root import and HasPrivateKey=False. |
+| [60-win11-glpi-trusted-login.webp](60-win11-glpi-trusted-login.webp) | 2026-12-22 | Edge confirms secure connection to GLPI HTTPS login page. |
+| [61-win11-glpi-trusted-dashboard.webp](61-win11-glpi-trusted-dashboard.webp) | 2026-12-22 | Secure authenticated Super-Admin dashboard; remaining PHP secure-cookie warning visible. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
