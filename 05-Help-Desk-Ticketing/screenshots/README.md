@@ -87,6 +87,10 @@
 | [76-glpi-rootca-vault-relocked.webp](76-glpi-rootca-vault-relocked.webp) | 2026-12-22 | Vault unmounted and mapping inactive following recovery. |
 | [77-glpi-rootca-key-certificate-match.webp](77-glpi-rootca-key-certificate-match.webp) | 2026-12-22 | Corrected public-key extraction, matching SHA-256 digests and byte-for-byte comparison PASS; final relock after retry pending. |
 | [77a-glpi-rootca-final-relock-verification.webp](77a-glpi-rootca-final-relock-verification.webp) | 2026-12-22 | Final relock verified after key-match retry; mapping inactive, CA disk attached but unmounted, OS disk intact. |
+| [80a-glpi-rootca-vmware-detachment-redacted.webp](80a-glpi-rootca-vmware-detachment-redacted.webp) | 2026-12-22 | VMware configuration shows only the 40 GB OS disk; Windows host path redacted. Guest verification remains pending due to conflicting evidence. |
+| [81a-glpi-service-verification-ca-disk-present.webp](81a-glpi-service-verification-ca-disk-present.webp) | 2026-12-22 | Guest still lists unmounted 2 GB crypto_LUKS disk; Apache and MariaDB active, syntax OK, CA-validated local HTTPS 200. |
+| [82a-win11-glpi-dns-failure.webp](82a-win11-glpi-dns-failure.webp) | 2026-12-22 | Windows browser DNS/connectivity failure while testing GLPI; cause not independently confirmed. |
+| [82b-win11-glpi-secure-dashboard-recovered.webp](82b-win11-glpi-secure-dashboard-recovered.webp) | 2026-12-22 | Secure authenticated dashboard recovered; DC01 appears powered on, but DNS root cause not independently verified. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
