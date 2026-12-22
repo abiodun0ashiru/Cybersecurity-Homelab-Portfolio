@@ -91,6 +91,7 @@
 | [81a-glpi-service-verification-ca-disk-present.webp](81a-glpi-service-verification-ca-disk-present.webp) | 2026-12-22 | Guest still lists unmounted 2 GB crypto_LUKS disk; Apache and MariaDB active, syntax OK, CA-validated local HTTPS 200. |
 | [82a-win11-glpi-dns-failure.webp](82a-win11-glpi-dns-failure.webp) | 2026-12-22 | Windows browser DNS/connectivity failure while testing GLPI; cause not independently confirmed. |
 | [82b-win11-glpi-secure-dashboard-recovered.webp](82b-win11-glpi-secure-dashboard-recovered.webp) | 2026-12-22 | Secure authenticated dashboard recovered; DC01 appears powered on, but DNS root cause not independently verified. |
+| [83-glpi-ca-disk-detached-and-dns-https-retest.webp](83-glpi-ca-disk-detached-and-dns-https-retest.webp) | 2026-12-22 | Final guest disk listing confirms 2 GB CA disk no longer attached; Windows DNS A record resolves to 192.168.168.30 and TCP/443 succeeds. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
