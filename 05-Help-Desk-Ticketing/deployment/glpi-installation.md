@@ -522,7 +522,17 @@ Proposed record at this checkpoint: `glpi.corp.example.test` → `192.168.168.30
 
 ![GLPI DNS A record verified on WINDC01](../screenshots/49-dc01-glpi-dns-a-record.webp)
 
-**Next — Step 7.3:** Resolve glpi.corp.example.test from WIN11-AD-LAB and test TCP/80 by hostname. Keep SSH-forwarded access for credentials until trusted HTTPS is validated.
+### Step 7.3 — Workstation FQDN resolution and HTTP access (2026-12-22)
+
+**Complete.** After flushing the Windows DNS cache, `Resolve-DnsName glpi.corp.example.test -Type A` returned 192.168.168.30 with TTL 3600. Ping by hostname returned all four packets with zero loss and TCP/80 by hostname succeeded from 192.168.168.131.
+
+![GLPI hostname DNS resolution and TCP access verified](../screenshots/50-win11-glpi-fqdn-connectivity.webp)
+
+![GLPI login page on the internal FQDN over HTTP](../screenshots/51-win11-glpi-fqdn-login-page.webp)
+
+The page loads with the browser's Not secure indicator and blank credentials. This confirms HTTP reachability, not TLS security. Authentication must continue through SSH forwarding until certificate trust is established.
+
+**Next — Step 7.4:** Check for an existing lab certificate authority, confirm OpenSSL/time baseline and inspect current Apache vhost and TLS listeners. Issue a certificate with DNS SAN glpi.corp.example.test using existing lab CA if available; otherwise use a dedicated lab CA with protected signing key. Configure and test trusted HTTPS before redirecting HTTP.
 
 Reference: [GLPI installation wizard](https://glpi-install.readthedocs.io/en/latest/install/wizard.html).
 

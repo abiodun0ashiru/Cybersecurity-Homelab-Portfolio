@@ -55,6 +55,8 @@
 | [47-dc01-ad-dns-zone-verification.webp](47-dc01-ad-dns-zone-verification.webp) | 2026-12-22 | Live AD root corp.example.test, NetBIOS CORP, forward zones and DC01 Ethernet0 192.168.168.20/24 verified; client preflight and record creation pending. |
 | [48-win11-ad-dns-resolution.webp](48-win11-ad-dns-resolution.webp) | 2026-12-22 | Ethernet0 DNS resolver 192.168.168.20, successful corp.example.test SOA and DC01 A answer; TCP/80 retest from 192.168.168.131 succeeded (True); complete capture supersedes clipped image. |
 | [49-dc01-glpi-dns-a-record.webp](49-dc01-glpi-dns-a-record.webp) | 2026-12-22 | DNS server query confirms glpi A record in corp.example.test points to 192.168.168.30, one-hour TTL; client resolution pending. |
+| [50-win11-glpi-fqdn-connectivity.webp](50-win11-glpi-fqdn-connectivity.webp) | 2026-12-22 | DNS cache flushed, FQDN resolves to 192.168.168.30, four ICMP replies zero loss and TCP/80 succeeds. |
+| [51-win11-glpi-fqdn-login-page.webp](51-win11-glpi-fqdn-login-page.webp) | 2026-12-22 | GLPI login page renders by FQDN over HTTP with Not secure indicator and blank credentials; TLS pending. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
