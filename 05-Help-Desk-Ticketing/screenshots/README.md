@@ -139,6 +139,22 @@
 | [116b-post-renewal-secure-dashboard.webp](116b-post-renewal-secure-dashboard.webp) | 2026-12-24 | Authenticated Edge InPrivate GLPI dashboard shows secure connection after corrected renewal. |
 | [116c-renewed-certificate-browser-validation.webp](116c-renewed-certificate-browser-validation.webp) | 2026-12-24 | Windows certificate viewer shows same root issuer, Dec 24 2026–2027 validity and matching replacement certificate and public-key fingerprints. |
 | [117-glpi-signing-vmdk-cleanup-redacted.webp](117-glpi-signing-vmdk-cleanup-redacted.webp) | 2026-12-24 | Temporary signing VMDK explicitly deleted; original VMDK present and SHA-256 unchanged from precheck; host profile identifiers redacted. |
+| [118a-win11-ufw-admin-source-baseline.webp](118a-win11-ufw-admin-source-baseline.webp) | 2026-12-24 | Windows source IP, AD DNS, GLPI A record and pre-change TCP/22 reachability; guest hostname masked. |
+| [118b-glpi-ufw-network-baseline.webp](118b-glpi-ufw-network-baseline.webp) | 2026-12-24 | GLPI01 lab/NAT interfaces, routing and route to authorized admin; IPv6 interface identifiers masked. |
+| [119-glpi-ufw-listener-service-baseline.webp](119-glpi-ufw-listener-service-baseline.webp) | 2026-12-24 | Listener inventory, Apache/MariaDB active, syntax OK and trusted local HTTPS 200. |
+| [120-glpi-ufw-inactive-baseline.webp](120-glpi-ufw-inactive-baseline.webp) | 2026-12-24 | UFW 0.36.2 installed but inactive; no user rules; IPv4 and IPv6 filter defaults ACCEPT. |
+| [121-glpi-ufw-prechange-backup.webp](121-glpi-ufw-prechange-backup.webp) | 2026-12-24 | IPv6 enabled; root-only UFW configuration archive created and contents listed. |
+| [122-glpi-ufw-default-policy.webp](122-glpi-ufw-default-policy.webp) | 2026-12-24 | Default deny incoming/routed, allow outgoing, low logging configured. |
+| [122b-glpi-ufw-rule-staging-troubleshooting.webp](122b-glpi-ufw-rule-staging-troubleshooting.webp) | 2026-12-24 | Three correct scoped rules staged, followed by accidental broad IPv4/IPv6 rules. |
+| [122c-glpi-ufw-initial-overbroad-policy.webp](122c-glpi-ufw-initial-overbroad-policy.webp) | 2026-12-24 | Initial active firewall had nine rules including six unrestricted entries; not final policy. |
+| [124-glpi-ufw-block-logs-redacted.webp](124-glpi-ufw-block-logs-redacted.webp) | 2026-12-24 | Kernel UFW BLOCK records target TCP/3306 and 8080 from the workstation; MAC values masked. |
+| [124a-glpi-ufw-service-health.webp](124a-glpi-ufw-service-health.webp) | 2026-12-24 | After initial activation: Apache/MariaDB active, Apache syntax OK, MariaDB loopback and trusted local HTTPS 200. |
+| [122d-glpi-ufw-temporary-disable-redacted.webp](122d-glpi-ufw-temporary-disable-redacted.webp) | 2026-12-24 | Temporary disable during remediation; prior nine rules and routes shown; IPv6 interface identifiers masked. |
+| [122a-glpi-ufw-overly-permissive-rule-remediation.webp](122a-glpi-ufw-overly-permissive-rule-remediation.webp) | 2026-12-24 | Explicit deletion of broad 22, 443 and Apache Full rules in IPv4/IPv6; three scoped rules remain. |
+| [125a-glpi-ufw-corrected-policy-persistence.webp](125a-glpi-ufw-corrected-policy-persistence.webp) | 2026-12-24 | UFW active/reloaded with exactly three scoped rules, default deny incoming, logging low, startup enabled and IPv6 yes. |
+| [123c-win11-ufw-corrected-policy-retest.webp](123c-win11-ufw-corrected-policy-retest.webp) | 2026-12-24 | Post-remediation DNS, TCP 22/80/443 true, 3306/8080 false, HTTP 301 to canonical HTTPS. |
+| [123d-win11-restricted-ssh-validation.webp](123d-win11-restricted-ssh-validation.webp) | 2026-12-24 | Authenticated labadmin SSH session with source .131 and destination .30:22; active restricted rules. |
+| [126-win11-glpi-post-firewall-secure-dashboard.webp](126-win11-glpi-post-firewall-secure-dashboard.webp) | 2026-12-24 | Edge InPrivate authenticated Super-Admin dashboard shows secure HTTPS after correction. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
@@ -157,7 +173,7 @@ These authentic captures support VM provisioning, OS installation, verified pack
 | [Windows authentication event](../../03-Active-Directory/screenshots/dc01-kerberos-4771.png) | Security event evidence | Correlation details in Project 1 |
 | [Wazuh correlated event](../../03-Active-Directory/screenshots/wazuh-4771-1.png) | Monitoring / triage | Not proof of automatic ticket integration |
 
-## Screenshots to capture when GLPI is actually deployed
+## Remaining screenshots for GLPI workflow
 
 | Planned filename | Minimum evidence | State |
 | --- | --- | --- |

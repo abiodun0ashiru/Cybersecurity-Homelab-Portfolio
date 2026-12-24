@@ -25,7 +25,7 @@ CompTIA Security+ certified IT support candidate with 3+ years of customer-facin
 | [Networking and Diagnostics](02-Networking-and-Diagnostics/README.md) | VMware DHCP, DNS, routing and TCP recovery | Operational |
 | [Active Directory](03-Active-Directory/README.md) | Windows Server, AD DS, DNS and Group Policy | Complete |
 | [PowerShell Automation](04-PowerShell-Automation/README.md) | Read-only Windows inventory and diagnostics | Planned |
-| [Help Desk Ticketing & ITSM — Project 2](05-Help-Desk-Ticketing/README.md) | GLPI service desk deployment plan, SLA/escalation policies, 18-ticket register and verified legacy support evidence | In Progress — GLPI not yet verified |
+| [Help Desk Ticketing & ITSM — Project 2](05-Help-Desk-Ticketing/README.md) | GLPI deployment, trusted HTTPS, certificate renewal and UFW hardening verified; planned SLA/escalation policies, 18-ticket register and verified legacy evidence | In Progress — GLPI foundation verified; RBAC and live tickets pending |
 | [Linux Administration](06-Linux-Administration/README.md) | systemd, journal and resource diagnostics | In Progress |
 | [Wazuh SIEM](07-Wazuh-SIEM/README.md) | Windows enrollment, TLS and service recovery | Operational |
 | [Threat Detection and Incident Response](08-Threat-Detection-and-Incident-Response/README.md) | Windows logon auditing and operational incident documentation | In Progress |
