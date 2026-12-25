@@ -1,6 +1,6 @@
 # Project 2 — Ticket register
 
-**Register status: operational scenarios planned; controlled RBAC test executed.** The numbers below are **Project 2 target IDs**, not confirmed GLPI IDs. Existing legacy lab artifacts are linked only where known; do not count them as GLPI-processed or SLA-compliant.
+**Register status: operational scenarios planned; controlled RBAC test and SLA deadline retests executed.** The numbers below are **Project 2 target IDs**, not confirmed GLPI IDs. Existing legacy lab artifacts are linked only where known; do not count them as GLPI-processed or SLA-compliant.
 
 | Target ID | Planned scenario | Legacy evidence | GLPI status |
 | --- | --- | --- | --- |
@@ -36,3 +36,16 @@ Requester and impact · incident/service request classification · priority/SLA 
 | 2 | RBAC-TEST-01 - Requester access validation | employee01 | L1 - IT Service Desk / helpdesk01 | Processing (assigned) |
 
 [Requester view](../screenshots/147-glpi-requester-own-test-ticket.png) · [Peer denial](../screenshots/148b-glpi-peer-requester-ticket-access-denied.webp) · [Assignment](../screenshots/149a-glpi-test-ticket-assignment-redacted.webp) · [Technician queue](../screenshots/149b-glpi-technician-assigned-ticket-queue.webp). Excluded from the 18 planned operational scenarios and 15 technical resolutions; no SLA or closure claimed. See the [RBAC runbook](../deployment/rbac-validation-runbook.md).
+
+## Separate controlled SLA tests (2026-12-25)
+
+The initial attempts (#8–11) did not demonstrate correct classification/automatic SLA assignment. New tickets #12–15 were created after rule activation. All final tickets are Processing (assigned) to the lab administrator; they are not resolved operational cases.
+
+| GLPI ID | Controlled scenario | Tier | TTO deadline | TTR deadline |
+| --- | --- | --- | --- | --- |
+| 12 | SLA-TEST-01 — Company-wide authentication outage | P1 | Dec 25 19:55 | Dec 25 23:40 |
+| 13 | SLA-TEST-02 — Department shared folder outage | P2 | Dec 25 20:12 | Dec 26 03:42 |
+| 14 | SLA-TEST-03 — Employee application failure | P3 | Dec 28 10:00 | Dec 30 14:00 |
+| 15 | SLA-TEST-04 — Routine onboarding request | P4 | Dec 28 12:00 | Jan 4 2027 11:00 |
+
+[Final queue](../screenshots/164-glpi-sla-test-queue-redacted.webp) · [Detailed validation, exact opening times and individual evidence](../deployment/sla-configuration-runbook.md#retest-acceptance-results). Dates shown in GLPI UI time; time zone not independently confirmed. All eight deadlines matched configured targets; no ownership achievement, actual technical resolution or SLA compliance claimed. Exclude every controlled test from the operational targets and performance statistics.

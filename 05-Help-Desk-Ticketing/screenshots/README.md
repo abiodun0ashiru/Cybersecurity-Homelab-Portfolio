@@ -184,7 +184,33 @@
 | [149a-glpi-test-ticket-assignment-redacted.webp](149a-glpi-test-ticket-assignment-redacted.webp) | 2026-12-25 | Super-Admin ticket actors show requester and assigned L1 group and Help Desk Technician; administrator name masked. |
 | [149b-glpi-technician-assigned-ticket-queue.webp](149b-glpi-technician-assigned-ticket-queue.webp) | 2026-12-25 | Named Help Desk Technician sees ticket #2 in queue with matching assignee and Processing (assigned) status. |
 
-These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they also establish application RBAC and one controlled ticket submission/assignment, not operational technical resolution. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
+| [150-glpi-parent-category-settings.webp](150-glpi-parent-category-settings.webp) | 2026-12-25 | Identity and Access parent settings; visibility flags enabled. |
+| [151-glpi-child-category-settings.webp](151-glpi-child-category-settings.webp) | 2026-12-25 | Password Reset belongs to Identity and Access. |
+| [152-glpi-itil-category-hierarchy.webp](152-glpi-itil-category-hierarchy.webp) | 2026-12-25 | 24 categories: six parents and 18 children. |
+| [153-glpi-priority-matrix.webp](153-glpi-priority-matrix.webp) | 2026-12-25 | Native impact/urgency priority matrix. |
+| [154-glpi-business-hours-calendar.webp](154-glpi-business-hours-calendar.webp) | 2026-12-25 | Five saved weekday ranges, 08:00–17:00; Sunday selection is unsaved add form. |
+| [155-glpi-four-service-level-tiers.webp](155-glpi-four-service-level-tiers.webp) | 2026-12-25 | Four fictional SLM tiers P1–P4. |
+| [156-glpi-p1-sla-targets.webp](156-glpi-p1-sla-targets.webp) | 2026-12-25 | P1: 15-minute TTO, 4-hour TTR, 24/7. |
+| [157-glpi-p2-sla-targets.webp](157-glpi-p2-sla-targets.webp) | 2026-12-25 | P2: 30-minute TTO, 8-hour TTR, 24/7. |
+| [158-glpi-p3-sla-targets.webp](158-glpi-p3-sla-targets.webp) | 2026-12-25 | P3: 2-hour TTO, 24-hour TTR, business hours. |
+| [159a-glpi-p4-initial-sla-name.webp](159a-glpi-p4-initial-sla-name.webp) | 2026-12-25 | Initial P4 ownership SLA displayed N/A; duration and calendar present. |
+| [159-glpi-p4-sla-targets.webp](159-glpi-p4-sla-targets.webp) | 2026-12-25 | Corrected P4: 4-hour TTO, 48-hour TTR, business hours. |
+| [160a-glpi-inactive-sla-rules.webp](160a-glpi-inactive-sla-rules.webp) | 2026-12-25 | Initial SLA rules inactive; criteria/actions configured. |
+| [160b-glpi-initial-test-classification-redacted.webp](160b-glpi-initial-test-classification-redacted.webp) | 2026-12-25 | Initial test #8 has blank category and Medium/Medium with Very High priority; not a matrix/SLA pass. |
+| [161-glpi-p1-rule-active-or.webp](161-glpi-p1-rule-active-or.webp) | 2026-12-25 | P1 OR rule active, Add only. |
+| [162-glpi-p4-rule-active-or.webp](162-glpi-p4-rule-active-or.webp) | 2026-12-25 | P4 OR rule active, Add only. |
+| [163-glpi-active-sla-rules.webp](163-glpi-active-sla-rules.webp) | 2026-12-25 | All four SLA rules active with corresponding priority criteria and TTO/TTR assignments, Add only. |
+| [164-glpi-sla-test-queue-redacted.webp](164-glpi-sla-test-queue-redacted.webp) | 2026-12-25 | Four retests #12–15 categorized, prioritized and assigned; resolution deadlines visible. |
+| [165a-glpi-p1-test-classification-redacted.webp](165a-glpi-p1-test-classification-redacted.webp) | 2026-12-25 | #12 Incident, DNS and Domain Discovery, Very High/Very High → Very High. |
+| [165b-glpi-p1-test-sla-redacted.webp](165b-glpi-p1-test-sla-redacted.webp) | 2026-12-25 | #12 P1 TTO Dec 25 19:55, TTR Dec 25 23:40; both SLA names visible. |
+| [166a-glpi-p2-test-classification-redacted.webp](166a-glpi-p2-test-classification-redacted.webp) | 2026-12-25 | #13 Incident, Shared Folder Access, High/High → High. |
+| [166b-glpi-p2-test-sla-redacted.webp](166b-glpi-p2-test-sla-redacted.webp) | 2026-12-25 | #13 P2 TTO Dec 25 20:12, TTR Dec 26 03:42; both SLA names visible. |
+| [167a-glpi-p3-test-classification-redacted.webp](167a-glpi-p3-test-classification-redacted.webp) | 2026-12-25 | #14 Incident, Application Failure, Medium/Medium → Medium. |
+| [167b-glpi-p3-test-sla-redacted.webp](167b-glpi-p3-test-sla-redacted.webp) | 2026-12-25 | #14 P3 TTO Dec 28 10:00, TTR Dec 30 14:00; both SLA names visible. |
+| [168a-glpi-p4-test-classification-redacted.webp](168a-glpi-p4-test-classification-redacted.webp) | 2026-12-25 | #15 Request, Employee Onboarding, Low/Low → Low. |
+| [168b-glpi-p4-test-sla-redacted.webp](168b-glpi-p4-test-sla-redacted.webp) | 2026-12-25 | #15 P4 TTO Dec 28 12:00, TTR Jan 4 2027 11:00; both SLA names visible. |
+
+These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they also establish application RBAC, ticket classification and four SLA deadline retests, not operational technical resolution. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
 ## Existing screenshots — verified Project 1 evidence reused by reference
 
@@ -210,7 +236,8 @@ These authentic captures support VM provisioning, OS installation, verified pack
 | Department groups | Fictional HR/Finance/Sales/Operations groups | Captured (128, 130, 140a–g) |
 | Technician roles | Profile and permissions, no secret values | Captured (132–139, 144a–b); shared Technician profile |
 | Ticket submission | End-user creates fictional issue | Controlled RBAC test captured (147); operational scenarios pending |
-| Ticket assignment and SLA | Priority, technician, deadlines | RBAC assignment captured (149a–b); SLA deadlines pending |
+| Ticket assignment and SLA | Priority, technician, deadlines | RBAC assignment captured (149a–b); SLA pairs and deadlines verified (165a–168b) |
+| Category routing and escalation | Assigned group and handoff/escalation evidence | Not captured |
 | `08-ticket-investigation.png` | Diagnostic updates and associated asset | Not captured |
 | `09-ticket-verification-and-closure.png` | Verified fix, user communication and closure | Not captured |
 | `10-knowledge-base.png` | Published troubleshooting guidance | Not captured |

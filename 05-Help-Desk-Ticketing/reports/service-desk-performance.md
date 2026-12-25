@@ -1,24 +1,26 @@
 # Service desk performance report
 
-**Reporting period:** Not started. **Source:** No GLPI ticket export or analytics available yet.
+**Reporting period:** Not started. **Source:** Configuration checkpoints verified; no eligible operational ticket export or measured analytics yet.
 
 | Indicator | Goal | Observed |
 | --- | --- | --- |
-| GLPI deployment | 1 functioning installation | Unverified |
-| Departments | 4+ | Not configured in GLPI |
-| Technicians | 2+ | Not configured in GLPI |
-| Employees | 10 | Not configured in GLPI |
+| GLPI deployment | 1 functioning installation | 1 verified |
+| Departments | 4+ | 4 verified |
+| Technicians | 2+ | 3 fictional support accounts verified |
+| Employees | 10 | 10 fictional employees verified |
 | Documented GLPI tickets | 18 | 0 verified |
 | Resolutions with technical proof | 15+ | Not measured for Project 2 |
 | Published GLPI knowledge articles | 10 | 0 verified |
-| Service-level tiers | 4 | Policy drafted; not applied |
+| Service-level tiers | 4 | 4 configured; 8/8 deadline calculations verified in controlled tests |
 | Assets registered in GLPI | 5+ | 0 verified |
 | Security escalation exercises documented in GLPI | 2+ | 0 verified |
-| Response-time SLA compliance | Measure | N/A |
+| Time-to-own SLA compliance | Measure | N/A — no eligible operating data |
 | Time-to-resolution SLA compliance | Measure | N/A |
 | Mean time to resolve | Measure | N/A |
 
 ## Source distinction
+
+Exclude RBAC ticket #2, initial SLA tests #8–11, and retests #12–15 from all operational throughput, resolution and SLA measures. [SLA configuration evidence](../deployment/sla-configuration-runbook.md) verifies only calculated targets. Assignment is distinct from a human response; no compliance percentage is claimed.
 
 Previous AD troubleshooting case files demonstrate **prior lab technical activity**. They are not GLPI transactions and have no measured GLPI response/resolve timestamps. Consequently historical exercises must not be used to fabricate throughput or SLA achievement.
 

@@ -1,6 +1,6 @@
 # GLPI service desk configuration
 
-**As of 2026-12-25:** Department/support groups and account provisioning completed; requester isolation and technician profile access tests verified. Categories, SLAs, inventory, knowledge base and operational ticket workflows remain planned. See the [RBAC execution runbook](rbac-validation-runbook.md).
+**As of 2026-12-25:** Department/support groups and account provisioning completed; requester isolation and technician profile access tests verified. Categories, priority matrix, four SLA tiers and deadline retests are verified; inventory, knowledge base, routing/escalation and operational ticket workflows remain planned. See the [SLA implementation runbook](sla-configuration-runbook.md). See the [RBAC execution runbook](rbac-validation-runbook.md).
 
 ## Organizational roles
 
@@ -19,16 +19,16 @@ Configured Self-Service for requesters and a shared Technician profile for the t
 | Identity and access | Password resets, account lockouts, user onboarding/offboarding |
 | Networking | DNS, domain discovery, endpoint connectivity |
 | Windows support | Printer, performance, applications, updates, GPO, RDP |
-| Files and permissions | SMB access denied and approved grants |
+| Files and permissions | SMB access denied, approved grants and disk space |
 | Linux services | Apache / service availability |
 | Security | Wazuh monitoring gap, certificate trust, suspicious authentication |
 
-Record requester impact, urgency, category, priority, affected asset, actions, evidence and closure for every real ticket. Link any historical AD evidence as a **retrospective scenario**, not as service-desk operational SLA data.
+The live hierarchy contains six parents and 18 children; see the [category inventory](../screenshots/152-glpi-itil-category-hierarchy.webp). Record requester impact, urgency, category, priority, affected asset, actions, evidence and closure for every operational lab ticket. Link any historical AD evidence as a **retrospective scenario**, not as service-desk operational SLA data.
 
 ## Other GLPI configuration
 
-- Map GLPI's native priority matrix to [four fictional SLA tiers](../policies/service-level-agreements.md) rather than assuming exact native P1–P4 labels.
-- Apply ticket routing and escalation from [support policy](../policies/escalation-procedures.md).
+- Mapped GLPI's native priority matrix to [four fictional SLA tiers](../policies/service-level-agreements.md) rather than assuming exact native P1–P4 labels.
+- Next: apply ticket routing and escalation from [support policy](../policies/escalation-procedures.md).
 - Maintain an [asset inventory](../asset-management/asset-inventory.csv) and link ticket to affected asset after confirming registered items.
 - Publish 10 knowledge base entries with scope, authorization, diagnostics, solution, validation and rollback.
-- User and technician baseline permissions configured; service levels and email notifications remain pending.
+- User and technician baseline permissions configured; service levels and creation-only rules configured and deadline calculations verified; email notifications remain pending.
