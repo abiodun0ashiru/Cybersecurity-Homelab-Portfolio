@@ -155,8 +155,36 @@
 | [123c-win11-ufw-corrected-policy-retest.webp](123c-win11-ufw-corrected-policy-retest.webp) | 2026-12-24 | Post-remediation DNS, TCP 22/80/443 true, 3306/8080 false, HTTP 301 to canonical HTTPS. |
 | [123d-win11-restricted-ssh-validation.webp](123d-win11-restricted-ssh-validation.webp) | 2026-12-24 | Authenticated labadmin SSH session with source .131 and destination .30:22; active restricted rules. |
 | [126-win11-glpi-post-firewall-secure-dashboard.webp](126-win11-glpi-post-firewall-secure-dashboard.webp) | 2026-12-24 | Edge InPrivate authenticated Super-Admin dashboard shows secure HTTPS after correction. |
+| [128-glpi-department-group-settings.webp](128-glpi-department-group-settings.webp) | 2026-12-25 | HR group: requesters and users enabled; assignment, observer, task and other shown flags disabled. |
+| [130-glpi-seven-group-inventory.png](130-glpi-seven-group-inventory.png) | 2026-12-25 | Four departmental and three technical groups with descriptions. |
+| [132-glpi-self-service-permissions.webp](132-glpi-self-service-permissions.webp) | 2026-12-25 | Self-Service own ticket visibility and creation enabled; group-ticket visibility disabled. |
+| [133-glpi-technician-ticket-permissions.png](133-glpi-technician-ticket-permissions.png) | 2026-12-25 | Technician ticket creation/update and own/group/all-ticket visibility enabled; assignment, delete, purge and priority change not selected. |
+| [133a-glpi-technician-administration-permissions.webp](133a-glpi-technician-administration-permissions.webp) | 2026-12-25 | Users read-only, groups read-only, entities read and read notes; profiles and system logs unchecked. |
+| [134-glpi-employee01-self-service-authorization.webp](134-glpi-employee01-self-service-authorization.webp) | 2026-12-25 | Employee01 has one Root Entity Self-Service authorization. |
+| [136-glpi-helpdesk01-technician-authorization.webp](136-glpi-helpdesk01-technician-authorization.webp) | 2026-12-25 | Helpdesk01 has one Root Entity Technician authorization. |
+| [137-glpi-infrastructure01-technician-authorization.webp](137-glpi-infrastructure01-technician-authorization.webp) | 2026-12-25 | Infrastructure01 has one Root Entity Technician authorization. |
+| [138-glpi-security01-technician-authorization.webp](138-glpi-security01-technician-authorization.webp) | 2026-12-25 | Security01 has one Root Entity Technician authorization. |
+| [139-glpi-fictional-account-inventory-redacted.webp](139-glpi-fictional-account-inventory-redacted.webp) | 2026-12-25 | Ten employee and three technical accounts active; administrator surname masked. |
+| [140a-glpi-hr-members.webp](140a-glpi-hr-members.webp) | 2026-12-25 | HR: employee03 and employee04 active. |
+| [140b-glpi-finance-members.webp](140b-glpi-finance-members.webp) | 2026-12-25 | Finance: employee01 and employee02 active. |
+| [140c-glpi-sales-members.webp](140c-glpi-sales-members.webp) | 2026-12-25 | Sales: employee05, employee06 and employee07 active. |
+| [140d-glpi-operations-members.webp](140d-glpi-operations-members.webp) | 2026-12-25 | Operations: employee08, employee09 and employee10 active. |
+| [140e-glpi-l1-service-desk-members.webp](140e-glpi-l1-service-desk-members.webp) | 2026-12-25 | L1 group: Help Desk Technician active. |
+| [140f-glpi-l2-infrastructure-members.png](140f-glpi-l2-infrastructure-members.png) | 2026-12-25 | L2 group: Infrastructure Technician active. |
+| [140g-glpi-security-members.webp](140g-glpi-security-members.webp) | 2026-12-25 | Security group: Security Analyst active. |
+| [142-glpi-self-service-administration-denied.webp](142-glpi-self-service-administration-denied.webp) | 2026-12-25 | Self-Service direct access to user administration denied. |
+| [144a-glpi-technician-user-record-read.webp](144a-glpi-technician-user-record-read.webp) | 2026-12-25 | Help Desk Technician can open employee01 record; configuration, not a save attempt, establishes read-only permission. |
+| [144b-glpi-technician-profile-access-denied.webp](144b-glpi-technician-profile-access-denied.webp) | 2026-12-25 | Technician direct access to profile ID 6 denied. |
+| [145-glpi-infrastructure-technician-login.png](145-glpi-infrastructure-technician-login.png) | 2026-12-25 | Infrastructure technician authenticated dashboard, IT avatar. |
+| [146a-glpi-security-login-error.png](146a-glpi-security-login-error.png) | 2026-12-25 | Generic unexpected error during security account login. |
+| [146b-glpi-security-login-php-diagnosis.webp](146b-glpi-security-login-php-diagnosis.webp) | 2026-12-25 | PHP log shows null password hash TypeError in database authentication; earlier invalid profile-ID exceptions are distinct. |
+| [146-glpi-security-technician-login-recovered.png](146-glpi-security-technician-login-recovered.png) | 2026-12-25 | Security technician authenticated dashboard after operator-reported password reset (SA avatar). |
+| [147-glpi-requester-own-test-ticket.png](147-glpi-requester-own-test-ticket.png) | 2026-12-25 | Employee01 created and can view RBAC-TEST-01, GLPI ticket ID 2. |
+| [148b-glpi-peer-requester-ticket-access-denied.webp](148b-glpi-peer-requester-ticket-access-denied.webp) | 2026-12-25 | Employee02 identity visible; direct access to the same ticket ID denied. |
+| [149a-glpi-test-ticket-assignment-redacted.webp](149a-glpi-test-ticket-assignment-redacted.webp) | 2026-12-25 | Super-Admin ticket actors show requester and assigned L1 group and Help Desk Technician; administrator name masked. |
+| [149b-glpi-technician-assigned-ticket-queue.webp](149b-glpi-technician-assigned-ticket-queue.webp) | 2026-12-25 | Named Help Desk Technician sees ticket #2 in queue with matching assignee and Processing (assigned) status. |
 
-These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they do not establish live ticket processing. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
+These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they also establish application RBAC and one controlled ticket submission/assignment, not operational technical resolution. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
 ## Existing screenshots — verified Project 1 evidence reused by reference
 
@@ -179,10 +207,10 @@ These authentic captures support VM provisioning, OS installation, verified pack
 | --- | --- | --- |
 | GLPI first login and account hardening | Named Super-Admin interface; default account configuration | Captured (42–43, 45); deactivated-account rejection observed |
 | GLPI dashboard without demonstration data | Actual lab baseline, portal reachable from Windows 11 | Captured (44) |
-| `04-department-groups.png` | Fictional HR/Finance/Sales/Operations groups | Not captured |
-| `05-technician-roles.png` | Role separation, no secret values | Not captured |
-| `06-ticket-submission.png` | End-user creates fictional issue | Not captured |
-| `07-ticket-assignment-sla.png` | Priority, technician, deadlines | Not captured |
+| Department groups | Fictional HR/Finance/Sales/Operations groups | Captured (128, 130, 140a–g) |
+| Technician roles | Profile and permissions, no secret values | Captured (132–139, 144a–b); shared Technician profile |
+| Ticket submission | End-user creates fictional issue | Controlled RBAC test captured (147); operational scenarios pending |
+| Ticket assignment and SLA | Priority, technician, deadlines | RBAC assignment captured (149a–b); SLA deadlines pending |
 | `08-ticket-investigation.png` | Diagnostic updates and associated asset | Not captured |
 | `09-ticket-verification-and-closure.png` | Verified fix, user communication and closure | Not captured |
 | `10-knowledge-base.png` | Published troubleshooting guidance | Not captured |

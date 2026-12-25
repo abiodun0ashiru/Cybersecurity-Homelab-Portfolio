@@ -1,6 +1,6 @@
-# GLPI service desk configuration plan
+# GLPI service desk configuration
 
-**Not yet verified in GLPI.** Configure and capture evidence only after the dashboard is operational.
+**As of 2026-12-25:** Department/support groups and account provisioning completed; requester isolation and technician profile access tests verified. Categories, SLAs, inventory, knowledge base and operational ticket workflows remain planned. See the [RBAC execution runbook](rbac-validation-runbook.md).
 
 ## Organizational roles
 
@@ -10,7 +10,7 @@
 - Security: `security01` — suspicious authentication and monitoring incidents.
 - Employee accounts: `employee01`–`employee10` (fictional; Self-Service access).
 
-Assign least-privileged profiles; validate a requester cannot see other users' private tickets or system administration screens. A dedicated read-only LDAP bind account is an **optional** enhancement; use LDAPS after DC certificate trust is established.
+Configured Self-Service for requesters and a shared Technician profile for the three support accounts. The requester negative test and Technician profile denial passed. Technician user administration is configured read-only; See all tickets is enabled, so support groups are routing rather than separate access boundaries. A dedicated read-only LDAP bind account is an **optional** enhancement; use LDAPS after DC certificate trust is established.
 
 ## Categories and workflows
 
@@ -31,4 +31,4 @@ Record requester impact, urgency, category, priority, affected asset, actions, e
 - Apply ticket routing and escalation from [support policy](../policies/escalation-procedures.md).
 - Maintain an [asset inventory](../asset-management/asset-inventory.csv) and link ticket to affected asset after confirming registered items.
 - Publish 10 knowledge base entries with scope, authorization, diagnostics, solution, validation and rollback.
-- Configure user and technician permissions, service levels and email notifications only as supported by the installed release.
+- User and technician baseline permissions configured; service levels and email notifications remain pending.

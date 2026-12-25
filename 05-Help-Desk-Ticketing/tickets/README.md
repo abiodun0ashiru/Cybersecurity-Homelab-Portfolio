@@ -1,6 +1,6 @@
 # Project 2 — Ticket register
 
-**Register status: planned.** The numbers below are **Project 2 target IDs**, not confirmed GLPI IDs. Existing legacy lab artifacts are linked only where known; do not count them as GLPI-processed or SLA-compliant.
+**Register status: operational scenarios planned; controlled RBAC test executed.** The numbers below are **Project 2 target IDs**, not confirmed GLPI IDs. Existing legacy lab artifacts are linked only where known; do not count them as GLPI-processed or SLA-compliant.
 
 | Target ID | Planned scenario | Legacy evidence | GLPI status |
 | --- | --- | --- | --- |
@@ -28,3 +28,11 @@
 Requester and impact · incident/service request classification · priority/SLA · assigned technician/group · dated diagnostic observations · cause (or uncertainty) · authorized fix · user/technical validation · communication · closure decision · screenshot/source evidence.
 
 **Historical evidence handling:** Enter Project 1 work as `Retrospectively documented simulated incident`, retain original December 16, 2026 lab date where verified, and mark GLPI creation time separately.
+
+## Separate controlled RBAC ticket (2026-12-25)
+
+| GLPI ID | Title | Requester | Assigned group / technician | Observed status |
+| --- | --- | --- | --- | --- |
+| 2 | RBAC-TEST-01 - Requester access validation | employee01 | L1 - IT Service Desk / helpdesk01 | Processing (assigned) |
+
+[Requester view](../screenshots/147-glpi-requester-own-test-ticket.png) · [Peer denial](../screenshots/148b-glpi-peer-requester-ticket-access-denied.webp) · [Assignment](../screenshots/149a-glpi-test-ticket-assignment-redacted.webp) · [Technician queue](../screenshots/149b-glpi-technician-assigned-ticket-queue.webp). Excluded from the 18 planned operational scenarios and 15 technical resolutions; no SLA or closure claimed. See the [RBAC runbook](../deployment/rbac-validation-runbook.md).
