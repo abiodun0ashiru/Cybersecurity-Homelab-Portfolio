@@ -1,6 +1,6 @@
 # IT support escalation procedures
 
-**State:** Defined in documentation; routing not yet validated in GLPI.
+**State (2026-12-26):** Category routing and controlled manual/automatic escalation verified in GLPI; operational resolution and standard P2 breach timing are not independently verified.
 
 | Tier | Responsibilities | Triggers |
 | --- | --- | --- |
@@ -16,3 +16,8 @@
 6. Escalate impending SLA breaches and repeat incidents to the responsible lead.
 
 **Security-specific:** Failed sign-ins are indicators requiring context, not proof of compromise. Preserve Wazuh/Windows logs, coordinate with the authorized security owner and distinguish detection from containment.
+
+
+## Implemented escalation controls
+
+Standard P2: at Time to Resolve, Processing (assigned) AND L1 technician group; add L2 Infrastructure without removing L1. Ticket #19 demonstrated manual reassignment after L1 handoff and L2 acknowledgment. Ticket #21 demonstrated an accelerated 10-minute test: the cron audit added L2 at 13:50 after the 13:49 deadline, retaining L1. The temporary assignment rule was disabled. See [execution and evidence](../deployment/routing-escalation-runbook.md).

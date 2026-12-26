@@ -20,7 +20,7 @@
 
 ## Source distinction
 
-Exclude RBAC ticket #2, initial SLA tests #8–11, and retests #12–15 from all operational throughput, resolution and SLA measures. [SLA configuration evidence](../deployment/sla-configuration-runbook.md) verifies only calculated targets. Assignment is distinct from a human response; no compliance percentage is claimed.
+Exclude RBAC ticket #2, initial SLA tests #8–11, and retests #12–15, routing tests #16–18, manual handoff #19 and accelerated breach test #21 from all operational throughput, resolution and SLA measures. [SLA configuration evidence](../deployment/sla-configuration-runbook.md) verifies only calculated targets. Assignment is distinct from a human response; no compliance percentage is claimed.
 
 Previous AD troubleshooting case files demonstrate **prior lab technical activity**. They are not GLPI transactions and have no measured GLPI response/resolve timestamps. Consequently historical exercises must not be used to fabricate throughput or SLA achievement.
 

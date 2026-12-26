@@ -6,6 +6,8 @@ CompTIA Security+ certified IT support candidate with 3+ years of customer-facin
 
 ## Featured evidence
 
+- [GLPI ticket routing, manual escalation and automated SLA breach validation](05-Help-Desk-Ticketing/deployment/routing-escalation-runbook.md) — three routed test tickets, Linux cron remediation and automated audit evidence.
+
 - [Completed Active Directory project](03-Active-Directory/README.md) brings together eight verified help desk cases, Windows Server and workstation administration, and a correlated Wazuh authentication alert.
 
 - [Finance share permissions](03-Active-Directory/troubleshooting/access-denied.md) shows denied access, temporary group-based access, and verified revocation.
@@ -25,7 +27,7 @@ CompTIA Security+ certified IT support candidate with 3+ years of customer-facin
 | [Networking and Diagnostics](02-Networking-and-Diagnostics/README.md) | VMware DHCP, DNS, routing and TCP recovery | Operational |
 | [Active Directory](03-Active-Directory/README.md) | Windows Server, AD DS, DNS and Group Policy | Complete |
 | [PowerShell Automation](04-PowerShell-Automation/README.md) | Read-only Windows inventory and diagnostics | Planned |
-| [Help Desk Ticketing & ITSM — Project 2](05-Help-Desk-Ticketing/README.md) | GLPI deployment and hardening, 7 groups, 13 fictional accounts, RBAC, 24 categories, 4 SLA tiers and 8 verified deadline calculations | In Progress — SLA configuration complete; routing and operational workflows pending |
+| [Help Desk Ticketing & ITSM — Project 2](05-Help-Desk-Ticketing/README.md) | GLPI deployment and hardening, 7 groups, 13 fictional accounts, RBAC, 24 categories, 4 SLA tiers, 8 verified deadlines, 3 verified routing tests and controlled manual/automatic escalation | In Progress — operational ticket resolution pending |
 | [Linux Administration](06-Linux-Administration/README.md) | systemd, journal and resource diagnostics | In Progress |
 | [Wazuh SIEM](07-Wazuh-SIEM/README.md) | Windows enrollment, TLS and service recovery | Operational |
 | [Threat Detection and Incident Response](08-Threat-Detection-and-Incident-Response/README.md) | Windows logon auditing and operational incident documentation | In Progress |

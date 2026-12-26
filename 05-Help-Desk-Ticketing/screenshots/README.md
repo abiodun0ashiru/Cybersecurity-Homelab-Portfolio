@@ -210,6 +210,47 @@
 | [168a-glpi-p4-test-classification-redacted.webp](168a-glpi-p4-test-classification-redacted.webp) | 2026-12-25 | #15 Request, Employee Onboarding, Low/Low → Low. |
 | [168b-glpi-p4-test-sla-redacted.webp](168b-glpi-p4-test-sla-redacted.webp) | 2026-12-25 | #15 P4 TTO Dec 28 12:00, TTR Jan 4 2027 11:00; both SLA names visible. |
 
+### Routing, escalation and Linux cron — 2026-12-26
+
+| Screenshot | Date | Evidence |
+| --- | --- | --- |
+| [169-glpi-l1-group-assignment-settings.webp](169-glpi-l1-group-assignment-settings.webp) | 2026-12-26 | L1 group eligible for ticket assignment and tasks. |
+| [170-glpi-l2-group-assignment-settings.webp](170-glpi-l2-group-assignment-settings.webp) | 2026-12-26 | L2 group eligible for ticket assignment and tasks. |
+| [171-glpi-security-group-assignment-settings.webp](171-glpi-security-group-assignment-settings.webp) | 2026-12-26 | Security group eligible for ticket assignment and tasks. |
+| [172a-glpi-l1-routing-criteria.webp](172a-glpi-l1-routing-criteria.webp) | 2026-12-26 | 12 L1 exact category criteria. |
+| [172b-glpi-l1-routing-action.webp](172b-glpi-l1-routing-action.webp) | 2026-12-26 | Technician Group Assign L1. |
+| [173a-glpi-l2-routing-criteria.webp](173a-glpi-l2-routing-criteria.webp) | 2026-12-26 | Eight L2 exact category criteria. |
+| [173b-glpi-l2-routing-action.webp](173b-glpi-l2-routing-action.webp) | 2026-12-26 | Technician Group Assign L2. |
+| [174a-glpi-security-routing-criteria.webp](174a-glpi-security-routing-criteria.webp) | 2026-12-26 | Four Security category criteria. |
+| [174b-glpi-security-routing-action.webp](174b-glpi-security-routing-action.webp) | 2026-12-26 | Technician Group Assign Security. |
+| [175-glpi-routing-rules-active.webp](175-glpi-routing-rules-active.webp) | 2026-12-26 | Three active creation-only routing rules alongside standard SLA rules. |
+| [176-glpi-routing-test-queue-redacted.webp](176-glpi-routing-test-queue-redacted.webp) | 2026-12-26 | All three controlled routing test tickets with correct assigned groups, priorities and SLA pairs. |
+| [177a-glpi-l1-queue-redacted.webp](177a-glpi-l1-queue-redacted.webp) | 2026-12-26 | L1 Technician filtered queue shows password-reset routing test and RBAC test. |
+| [177b-glpi-l2-queue-redacted.webp](177b-glpi-l2-queue-redacted.webp) | 2026-12-26 | L2 Technician filtered queue shows DNS routing test. |
+| [177c-glpi-security-queue-redacted.webp](177c-glpi-security-queue-redacted.webp) | 2026-12-26 | Security Technician filtered queue shows suspicious-authentication ticket and own requested SLA test. |
+| [178a-glpi-manual-escalation-initial-redacted.webp](178a-glpi-manual-escalation-initial-redacted.webp) | 2026-12-26 | Ticket #19 initially assigned to L1 with P2 TTO/TTR. |
+| [178b-glpi-manual-escalation-handoff-redacted.webp](178b-glpi-manual-escalation-handoff-redacted.webp) | 2026-12-26 | L1 handoff note; ticket assigned to L2 after administrator transfer. |
+| [178c-glpi-l2-acknowledgment-redacted.webp](178c-glpi-l2-acknowledgment-redacted.webp) | 2026-12-26 | L2 technician accepts investigation; resolution remains pending. |
+| [178d-glpi-manual-escalation-history-redacted.webp](178d-glpi-manual-escalation-history-redacted.webp) | 2026-12-26 | Ticket history shows L1 removed, L2 added and L2 follow-up. |
+| [179a-glpi-p2-escalation-settings.webp](179a-glpi-p2-escalation-settings.webp) | 2026-12-26 | Standard P2 escalation active, execution at TTR, AND. |
+| [179b-glpi-p2-escalation-criteria.webp](179b-glpi-p2-escalation-criteria.webp) | 2026-12-26 | Processing (assigned) AND L1 assigned. |
+| [179c-glpi-p2-escalation-action.webp](179c-glpi-p2-escalation-action.webp) | 2026-12-26 | Add L2 technician group, not replace L1. |
+| [180-glpi-slaticket-cli-settings.webp](180-glpi-slaticket-cli-settings.webp) | 2026-12-26 | Scheduled CLI action, one-minute frequency, 0–24 run window, zero consecutive errors. |
+| [181a-glpi-cron-missing-entry.webp](181a-glpi-cron-missing-entry.webp) | 2026-12-26 | www-data crontab contains only comments before correction. |
+| [181b-glpi-cron-diagnosis.webp](181b-glpi-cron-diagnosis.webp) | 2026-12-26 | Cron service running; GLPI cron path found, no matching system cron entry in searched locations. |
+| [182a-glpi-cron-corrected-entry.webp](182a-glpi-cron-corrected-entry.webp) | 2026-12-26 | Every-minute PHP cron entry confirmed under www-data. |
+| [182b-glpi-cron-journal-verification.webp](182b-glpi-cron-journal-verification.webp) | 2026-12-26 | Linux journal shows recurring www-data invocation from 13:20 through 13:24. |
+| [183a-glpi-lab-ten-minute-sla.webp](183a-glpi-lab-ten-minute-sla.webp) | 2026-12-26 | Dedicated 10-minute TTR, 24/7 calendar. |
+| [183b-glpi-lab-escalation-settings.webp](183b-glpi-lab-escalation-settings.webp) | 2026-12-26 | Active LAB escalation linked to test SLA, execution at TTR, AND. |
+| [183c-glpi-lab-escalation-criteria.webp](183c-glpi-lab-escalation-criteria.webp) | 2026-12-26 | Processing (assigned) AND L1 technician group. |
+| [183d-glpi-lab-escalation-action.webp](183d-glpi-lab-escalation-action.webp) | 2026-12-26 | Add L2 technician group. |
+| [184-glpi-temporary-sla-rule-active.webp](184-glpi-temporary-sla-rule-active.webp) | 2026-12-26 | Exact title rule active; assigns LAB TTR for #21 test only. |
+| [185a-glpi-automatic-escalation-before-redacted.webp](185a-glpi-automatic-escalation-before-redacted.webp) | 2026-12-26 | Ticket #21 before breach: L1, LAB TTR 13:49, normal P2 TTO 14:09. |
+| [185b-glpi-automatic-escalation-after-redacted.webp](185b-glpi-automatic-escalation-after-redacted.webp) | 2026-12-26 | Ticket #21 after breach: both L1 and L2 remain assigned. |
+| [185c-glpi-automatic-escalation-audit-redacted.webp](185c-glpi-automatic-escalation-audit-redacted.webp) | 2026-12-26 | History entry 1489 by cron_slaticket adds L2 at 13:50. |
+| [185d-glpi-slaticket-processed-log.webp](185d-glpi-slaticket-processed-log.webp) | 2026-12-26 | 13:50 execution processed one item; nearby runs show zero. |
+| [186-glpi-temporary-sla-rule-disabled.webp](186-glpi-temporary-sla-rule-disabled.webp) | 2026-12-26 | Temporary title rule disabled after test. |
+
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they also establish application RBAC, ticket classification and four SLA deadline retests, not operational technical resolution. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
 ## Existing screenshots — verified Project 1 evidence reused by reference
@@ -237,7 +278,7 @@ These authentic captures support VM provisioning, OS installation, verified pack
 | Technician roles | Profile and permissions, no secret values | Captured (132–139, 144a–b); shared Technician profile |
 | Ticket submission | End-user creates fictional issue | Controlled RBAC test captured (147); operational scenarios pending |
 | Ticket assignment and SLA | Priority, technician, deadlines | RBAC assignment captured (149a–b); SLA pairs and deadlines verified (165a–168b) |
-| Category routing and escalation | Assigned group and handoff/escalation evidence | Not captured |
+| Category routing and escalation | Assigned group and handoff/escalation evidence | Captured (169–186); controlled tests only |
 | `08-ticket-investigation.png` | Diagnostic updates and associated asset | Not captured |
 | `09-ticket-verification-and-closure.png` | Verified fix, user communication and closure | Not captured |
 | `10-knowledge-base.png` | Published troubleshooting guidance | Not captured |

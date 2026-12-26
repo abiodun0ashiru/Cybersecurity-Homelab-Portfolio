@@ -1,6 +1,6 @@
 # Project 2 — Ticket register
 
-**Register status: operational scenarios planned; controlled RBAC test and SLA deadline retests executed.** The numbers below are **Project 2 target IDs**, not confirmed GLPI IDs. Existing legacy lab artifacts are linked only where known; do not count them as GLPI-processed or SLA-compliant.
+**Register status: operational scenarios planned; controlled RBAC test, SLA deadline retests, and routing/escalation tests executed.** The numbers below are **Project 2 target IDs**, not confirmed GLPI IDs. Existing legacy lab artifacts are linked only where known; do not count them as GLPI-processed or SLA-compliant.
 
 | Target ID | Planned scenario | Legacy evidence | GLPI status |
 | --- | --- | --- | --- |
@@ -49,3 +49,16 @@ The initial attempts (#8–11) did not demonstrate correct classification/automa
 | 15 | SLA-TEST-04 — Routine onboarding request | P4 | Dec 28 12:00 | Jan 4 2027 11:00 |
 
 [Final queue](../screenshots/164-glpi-sla-test-queue-redacted.webp) · [Detailed validation, exact opening times and individual evidence](../deployment/sla-configuration-runbook.md#retest-acceptance-results). Dates shown in GLPI UI time; time zone not independently confirmed. All eight deadlines matched configured targets; no ownership achievement, actual technical resolution or SLA compliance claimed. Exclude every controlled test from the operational targets and performance statistics.
+
+
+## Separate controlled routing and escalation tests (2026-12-26)
+
+| GLPI ID | Scenario | Observed outcome |
+| --- | --- | --- |
+| #16 | Password reset | L1, Medium/P3 |
+| #17 | Department DNS failure | L2, High/P2 |
+| #18 | Suspicious authentication | Security, High/P2 |
+| #19 | Account lockout handoff | L1 to L2 manual transfer; L2 acknowledges investigation |
+| #21 | Automated SLA breach | L2 added by cron at 13:50 after 13:49 lab TTR; L1 retained |
+
+[Routing and escalation evidence](../deployment/routing-escalation-runbook.md). All five are controlled tests, excluded from operational throughput, resolution and compliance measures.

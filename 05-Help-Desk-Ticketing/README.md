@@ -1,6 +1,6 @@
 # Project 2 — Help Desk Ticketing & IT Service Management (ITSM)
 
-**Status:** In progress — GLPI01 VM provisioned and Ubuntu Server installed; OS, resources, initial network configuration, SSH and package currency and static host-only IPv4 verified (Steps 1.1–1.8); Step 1.9 network connectivity verified (workstation SSH, DC01/Wazuh reachability and outbound IP/DNS); package refresh retest completed without visible errors; application package candidates checked against GLPI 12 baseline requirements (Step 2.1); Apache installed and local HTTP verified (Step 2.2); PHP 8.5.4, required CLI extensions, Apache integration and local execution verified (Step 2.3); MariaDB 11.8.6 service and local SQL access verified (Step 2.4); MariaDB account and loopback baseline verified (Step 2.5); Apache, PHP and MariaDB post-reboot health verified (Step 2.6); Windows-to-Apache access and MariaDB network isolation verified (Step 2.7); GLPI database provisioning, local account authentication, negative authorization testing and schema/global grant scope verified (Step 3 complete); GLPI 12.0.3 archive integrity and extracted files/ownership verified (Step 4 complete); Apache virtual host, public-only root, configured client allowlist and Windows setup access verified (Step 5 complete); GLPI installation and initial administration verified (Steps 6.1–6.7): Super-Admin dashboard access, four default interactive accounts disabled, deactivated-account rejection, demonstration mode off, and 447 base tables in the glpi schema. Trusted HTTPS, HTTP redirection, offline certificate renewal, rollback and corrected redeployment are verified; UFW hardening and corrected scoped policy are verified; seven groups and 13 fictional accounts are provisioned, selected RBAC tests passed; 24 ITIL categories, four SLA tiers, four active creation rules and eight SLA deadline calculations verified across four controlled retests; operational incident resolutions are **not yet verified**.  
+**Status:** In progress — GLPI01 VM provisioned and Ubuntu Server installed; OS, resources, initial network configuration, SSH and package currency and static host-only IPv4 verified (Steps 1.1–1.8); Step 1.9 network connectivity verified (workstation SSH, DC01/Wazuh reachability and outbound IP/DNS); package refresh retest completed without visible errors; application package candidates checked against GLPI 12 baseline requirements (Step 2.1); Apache installed and local HTTP verified (Step 2.2); PHP 8.5.4, required CLI extensions, Apache integration and local execution verified (Step 2.3); MariaDB 11.8.6 service and local SQL access verified (Step 2.4); MariaDB account and loopback baseline verified (Step 2.5); Apache, PHP and MariaDB post-reboot health verified (Step 2.6); Windows-to-Apache access and MariaDB network isolation verified (Step 2.7); GLPI database provisioning, local account authentication, negative authorization testing and schema/global grant scope verified (Step 3 complete); GLPI 12.0.3 archive integrity and extracted files/ownership verified (Step 4 complete); Apache virtual host, public-only root, configured client allowlist and Windows setup access verified (Step 5 complete); GLPI installation and initial administration verified (Steps 6.1–6.7): Super-Admin dashboard access, four default interactive accounts disabled, deactivated-account rejection, demonstration mode off, and 447 base tables in the glpi schema. Trusted HTTPS, HTTP redirection, offline certificate renewal, rollback and corrected redeployment are verified; UFW hardening and corrected scoped policy are verified; seven groups and 13 fictional accounts are provisioned, selected RBAC tests passed; 24 ITIL categories, four SLA tiers, four active creation rules and eight SLA deadline calculations verified across four controlled retests; three sampled category routes, one manual L1-to-L2 handoff and one accelerated automatic SLA breach escalation are verified; operational incident resolutions are **not yet verified**.  
 **Environment:** VMware Workstation · Windows Server 2025 / Active Directory · Windows 11 · Linux · Wazuh.  
 **Target roles:** Help Desk Technician · Service Desk Analyst · IT Support Specialist · Technical Support Engineer · Cybersecurity Support Engineer.
 
@@ -14,9 +14,23 @@
 | Ticketing platform | GLPI 12.0.3 installed; Super-Admin UI reachable through trusted HTTPS; default interactive accounts disabled |
 | Existing support work | Eight previously verified AD/support exercises linked below, plus the Wazuh monitoring availability case (pending final verification) |
 | New ITSM deliverables | Ticket lifecycle, SLAs, escalation policy, inventory, knowledge base, reports and 18-ticket target |
-| Progress | GLPI foundation, RBAC and SLA configuration documented with 202 curated screenshots; one controlled access test and four successful SLA deadline retests, not operational resolutions. |
+| Progress | GLPI foundation, RBAC, SLA configuration, category routing and escalation documented with curated screenshots; one access test, four SLA deadline retests, three routing tests, one manual handoff and one accelerated automatic breach test, not operational resolutions. |
 
-## Latest milestone — Ticket classification, priorities & SLA configuration (2026-12-25)
+## Latest milestone — Category routing, escalation and Linux cron verification (2026-12-26)
+
+- Configured three active creation-only rules covering 24 exact category values; test tickets #16–18 reached the expected L1, L2 and Security groups with correct SLA pairs.
+- Ticket #19: L1 documented the account-lockout handoff, administrator reassigned the ticket to L2, and the L2 technician acknowledged further investigation.
+- Configured standard P2 escalation at the TTR deadline. Restored a missing Linux cron entry, verified recurring invocations, and tested a separate 10-minute 24/7 SLA.
+- Ticket #21: L1 initially assigned; deadline 13:49, history entry 1489 records `cron_slaticket` adding L2 at 13:50. L1 remained assigned. The temporary SLA assignment rule was disabled after testing.
+
+[Full implementation and validation runbook](deployment/routing-escalation-runbook.md) · [Screenshot index](screenshots/README.md) · [Controlled ticket register](tickets/README.md#separate-controlled-routing-and-escalation-tests-2026-12-26).
+
+![Automatic escalation audit evidence](screenshots/185c-glpi-automatic-escalation-audit-redacted.webp)
+*System-created history shows automatic L2 group addition following the test deadline.*
+
+**Scope:** Controlled tests only. Standard eight-hour P2 breach timing has not been independently exercised; queue views are not strict group-isolation evidence. No technical resolution, SLA compliance or operational throughput is claimed.
+
+## Prior milestone — Ticket classification, priorities & SLA configuration (2026-12-25)
 
 Configured **24 ITIL categories (6 parents, 18 children), four SLA tiers, eight TTO/TTR targets and four active creation rules**. Retained GLPI's impact/urgency matrix and verified four categorized retest tickets (#12–15), with all eight displayed ownership and resolution deadlines matching the configured calendars.
 
@@ -30,7 +44,7 @@ Configured **24 ITIL categories (6 parents, 18 children), four SLA tiers, eight 
 ![P3 business-hours deadline validation](screenshots/167b-glpi-p3-test-sla-redacted.webp)
 *Two calculated deadlines skip nonworking hours; 8/8 deadlines matched across the four retests.*
 
-**Limits:** Configuration and deadlines verified, not SLA compliance or technical resolutions; initial attempts and controlled retests are excluded from operational metrics. Automatic category routing, escalation and actual lifecycle testing are next.
+**Limits:** Configuration and deadlines verified, not SLA compliance or technical resolutions; initial attempts and controlled retests are excluded from operational metrics. Category routing and escalation were subsequently validated in controlled tests; operational lifecycle testing remains pending.
 
 ## Prior milestone — User provisioning, groups & RBAC (2026-12-25)
 
@@ -144,13 +158,15 @@ See [evidence index](screenshots/README.md) for the actual stored images and the
 1. **Intake:** capture who reported the issue, user-facing symptoms, affected asset and business impact.
 2. **Classification:** label an incident vs. service request and choose a service category.
 3. **Prioritization:** assess **impact and urgency**, apply [fictional company SLA](policies/service-level-agreements.md).
-4. **Assignment:** dispatch to Level 1; [escalate](policies/escalation-procedures.md) on scope, risk or skills.
+4. **Assignment:** category-based routing to L1, L2 or Security; [escalate](policies/escalation-procedures.md) on scope, risk or skills.
 5. **Investigation:** record tests, observations, timestamps, competing hypotheses and measured root cause.
 6. **Resolution and validation:** record changed settings, re-test as the affected user and verify least privilege.
 7. **Communication and closure:** explain the outcome to the fictional employee, log acceptance and close only when validated.
 8. **Knowledge management:** publish reusable instructions with authorization and prevention notes.
 
 ## Build and evidence navigation
+
+- [Routing, escalation and Linux cron validation runbook](deployment/routing-escalation-runbook.md) — category rules, controlled handoff, automatic breach audit and cleanup.
 
 - [Deployment plan and verification gates](deployment/glpi-installation.md) — VM provisioning, OS installation, patch baseline and static IP verified; workstation SSH, internal peer and outbound connectivity verified; package refresh retest passed visually; package candidates meet GLPI 12 baseline requirements; Apache local HTTP verified; PHP local execution and syntax retest passed; PHP 8.5.4, XML/bcmath and Apache PHP/rewrite confirmed; MariaDB installed, local SQL access and loopback listener confirmed; database baseline hardening verified; combined post-reboot stack health passed; Windows HTTP access and database isolation verified; application account login and system-table denial verified; account inventory, character set/collation and schema/global grant scope verified; GLPI database initialization, administrator UI and disabled default account configuration verified.
 - [GLPI configuration](deployment/glpi-configuration.md) — completed groups/accounts, categories and SLA configuration; planned inventory.
@@ -169,6 +185,6 @@ See [evidence index](screenshots/README.md) for the actual stored images and the
 
 1 GLPI instance · 4+ departments · 2+ technician accounts · 10 employee accounts · 18 GLPI tickets · 15+ **verified** technical resolutions · 10 knowledge articles · 4 SLA levels · 5+ inventoried assets · 2+ security escalation exercises · 1 measured report.
 
-**Next execution gate:** Configure automatic category routing and escalation, then execute operational ticket workflows. Import verified lab cases later as **retrospective simulations**, with accurate timestamps and no fictitious SLA compliance.
+**Next execution gate:** Execute operational ticket workflows, verify technical fixes, and record user communication and closure. Import verified lab cases later as **retrospective simulations**, with accurate timestamps and no fictitious SLA compliance.
 
 Related projects: [Active Directory](../03-Active-Directory/README.md) · [Wazuh SIEM](../07-Wazuh-SIEM/README.md) · [Threat Detection](../08-Threat-Detection-and-Incident-Response/README.md).

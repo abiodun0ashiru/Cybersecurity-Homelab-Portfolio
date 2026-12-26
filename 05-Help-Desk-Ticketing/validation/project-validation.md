@@ -1,6 +1,6 @@
 # Project 2 validation ledger
 
-**As of 2026-12-25:** GLPI database initialization, administrator dashboard access and default account configuration, deactivated-account rejection, non-demo dashboard and independent 447-table count verified; certificate lifecycle management Steps 1–15 and UFW scoped-policy remediation functionally verified; seven groups, 13 fictional accounts and selected RBAC controls verified; one controlled RBAC ticket submitted and assigned; 24 ITIL categories, four SLA tiers and eight calculated SLA deadlines verified across four controlled retests. No operational resolution claimed.
+**As of 2026-12-26:** GLPI database initialization, administrator dashboard access and default account configuration, deactivated-account rejection, non-demo dashboard and independent 447-table count verified; certificate lifecycle management Steps 1–15 and UFW scoped-policy remediation functionally verified; seven groups, 13 fictional accounts and selected RBAC controls verified; one controlled RBAC ticket submitted and assigned; 24 ITIL categories, four SLA tiers and eight calculated SLA deadlines verified across four controlled retests. Three sampled category routes, manual L1-to-L2 handoff and an accelerated automatic SLA breach escalation also verified. No operational resolution claimed.
 
 | Step | Deliverable | State | Acceptance evidence |
 | --- | --- | --- | --- |
@@ -13,7 +13,7 @@
 | 07 | Ticket categories and priorities | **Complete — defined checkpoint** | [24-category inventory](../screenshots/152-glpi-itil-category-hierarchy.webp); [matrix](../screenshots/153-glpi-priority-matrix.webp); [four retests](../deployment/sla-configuration-runbook.md#retest-acceptance-results) |
 | 08 | SLA definitions | **Complete — configuration and deadline validation** | [Active rules](../screenshots/163-glpi-active-sla-rules.webp); [8/8 calculated deadlines](../deployment/sla-configuration-runbook.md#retest-acceptance-results); no operational compliance claimed |
 | 09 | Asset inventory | Pending | 5+ actual GLPI asset records |
-| 10 | Escalation workflow | Pending | Ticket reassignment and handoff log |
+| 10 | Escalation workflow | **Complete — controlled workflow** | [Manual handoff and automatic breach audit](../deployment/routing-escalation-runbook.md); operational resolution remains pending |
 | 11 | Import verified historical incidents | Pending | Clearly labeled retrospective GLPI cases |
 | 12 | Execute additional technical scenarios | Pending | Ticket-by-ticket symptoms/actions/verified outcome |
 | 13 | Publish knowledge articles | Pending | 10 validated searchable GLPI articles |
@@ -65,4 +65,9 @@ The [Active Directory project](../../03-Active-Directory/README.md) records comp
 
 ## Ticket classification, priority and SLA configuration — 2026-12-25
 
-**Complete (defined checkpoint):** [Implementation and corrective retests](../deployment/sla-configuration-runbook.md) record six parents/18 children, native matrix, Monday–Friday business calendar, four SLM tiers and eight SLA records, four active creation-only rules, and tickets #12–15. All eight deadline calculations match at minute precision. Initial inactive rules, P4 naming correction and initial classification discrepancy are documented. No automatic category routing, breach or pause test, SLA compliance, actual resolution or closure claimed. Controlled tests excluded from operating metrics.
+**Complete (defined checkpoint):** [Implementation and corrective retests](../deployment/sla-configuration-runbook.md) record six parents/18 children, native matrix, Monday–Friday business calendar, four SLM tiers and eight SLA records, four active creation-only rules, and tickets #12–15. All eight deadline calculations match at minute precision. Initial inactive rules, P4 naming correction and initial classification discrepancy are documented. This checkpoint alone does not establish automatic routing, breach or pause behavior; subsequent routing and accelerated breach testing are documented below. No SLA compliance, actual resolution or closure claimed. Controlled tests excluded from operating metrics.
+
+
+## Routing and escalation checkpoint — 2026-12-26
+
+**Complete (controlled checkpoint):** Three category-based routing tests passed (#16–18); manual L1-to-L2 handoff and acknowledgment verified (#19); Linux cron entry restored and recurring invocations observed. The accelerated SLA test (#21) confirms L2 addition by `cron_slaticket` after deadline, with L1 retained. Temporary title rule disabled. Standard P2 breach timing, pause behavior, technical fixes and closure remain unverified. [Runbook and evidence](../deployment/routing-escalation-runbook.md).
