@@ -12,7 +12,7 @@
 | 06 | Employee/technician users | **Complete — scoped exercise** | [13 accounts](../screenshots/139-glpi-fictional-account-inventory-redacted.webp); [RBAC tests](../deployment/rbac-validation-runbook.md#access-validation) |
 | 07 | Ticket categories and priorities | **Complete — defined checkpoint** | [24-category inventory](../screenshots/152-glpi-itil-category-hierarchy.webp); [matrix](../screenshots/153-glpi-priority-matrix.webp); [four retests](../deployment/sla-configuration-runbook.md#retest-acceptance-results) |
 | 08 | SLA definitions | **Complete — configuration and deadline validation** | [Active rules](../screenshots/163-glpi-active-sla-rules.webp); [8/8 calculated deadlines](../deployment/sla-configuration-runbook.md#retest-acceptance-results); no operational compliance claimed |
-| 09 | Asset inventory | Pending | 5+ actual GLPI asset records |
+| 09 | Asset inventory | **Complete — 6 registered assets; bidirectional association verified** | [Final inventory](../screenshots/196-glpi-completed-asset-inventory.webp); [runbook](../asset-management/asset-inventory-runbook.md); [ticket #22 link](../screenshots/197-glpi-ticket-asset-association-redacted.webp) and [reverse link](../screenshots/198-glpi-asset-linked-ticket-history-redacted.webp) |
 | 10 | Escalation workflow | **Complete — controlled workflow** | [Manual handoff and automatic breach audit](../deployment/routing-escalation-runbook.md); operational resolution remains pending |
 | 11 | Import verified historical incidents | Pending | Clearly labeled retrospective GLPI cases |
 | 12 | Execute additional technical scenarios | Pending | Ticket-by-ticket symptoms/actions/verified outcome |
@@ -61,7 +61,7 @@ The [Active Directory project](../../03-Active-Directory/README.md) records comp
 
 ## User provisioning and RBAC — 2026-12-25
 
-**Complete (defined checkpoint):** [Runbook and acceptance matrix](../deployment/rbac-validation-runbook.md) provides linked results for group memberships, role configuration, allowed and denied UI tests, and recovery of the security technician account. Ticket ID 2 is a controlled access test only. [Assignee queue](../screenshots/149b-glpi-technician-assigned-ticket-queue.webp) verifies visibility and assignment, not technician follow-up or resolution; no SLA or closure evidence. No technical-group ticket isolation claimed. Steps 07–08 subsequently completed; Steps 09–15 remain pending.
+**Complete (defined checkpoint):** [Runbook and acceptance matrix](../deployment/rbac-validation-runbook.md) provides linked results for group memberships, role configuration, allowed and denied UI tests, and recovery of the security technician account. Ticket ID 2 is a controlled access test only. [Assignee queue](../screenshots/149b-glpi-technician-assigned-ticket-queue.webp) verifies visibility and assignment, not technician follow-up or resolution; no SLA or closure evidence. No technical-group ticket isolation claimed. Steps 07–10 subsequently completed; Steps 11–15 remain pending.
 
 ## Ticket classification, priority and SLA configuration — 2026-12-25
 
@@ -71,3 +71,7 @@ The [Active Directory project](../../03-Active-Directory/README.md) records comp
 ## Routing and escalation checkpoint — 2026-12-26
 
 **Complete (controlled checkpoint):** Three category-based routing tests passed (#16–18); manual L1-to-L2 handoff and acknowledgment verified (#19); Linux cron entry restored and recurring invocations observed. The accelerated SLA test (#21) confirms L2 addition by `cron_slaticket` after deadline, with L1 retained. Temporary title rule disabled. Standard P2 breach timing, pause behavior, technical fixes and closure remain unverified. [Runbook and evidence](../deployment/routing-escalation-runbook.md).
+
+## Asset inventory and association checkpoint — 2026-12-27
+
+**Complete (manual inventory checkpoint):** Six GLPI computer records, all In Service, with three servers, three workstations, verified model/OS and designated support owners. Actual guest data recorded separately; no automated inventory or component/network-port entries claimed. Ticket #22 links asset ID 3 and is visible from the asset's Tickets tab. [Evidence and acceptance matrix](../asset-management/asset-inventory-runbook.md). Controlled test only; no independent technician access, technical closure or SLA compliance claimed.

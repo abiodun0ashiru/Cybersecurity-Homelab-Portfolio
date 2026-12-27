@@ -1,6 +1,6 @@
 # GLPI service desk configuration
 
-**As of 2026-12-26:** Department/support groups and account provisioning completed; requester isolation and technician profile access tests verified. Categories, priority matrix, four SLA tiers and deadline retests are verified; category-based routing, one manual escalation and one accelerated automatic breach escalation are now verified. Inventory, knowledge base and operational ticket workflows remain planned. See the [routing and escalation runbook](routing-escalation-runbook.md). See the [SLA implementation runbook](sla-configuration-runbook.md). See the [RBAC execution runbook](rbac-validation-runbook.md).
+**As of 2026-12-27:** Department/support groups and account provisioning completed; requester isolation and technician profile access tests verified. Categories, priority matrix, four SLA tiers and deadline retests are verified; category-based routing, one manual escalation and one accelerated automatic breach escalation are now verified. Six verified assets registered and controlled bidirectional association completed; see [asset inventory runbook](../asset-management/asset-inventory-runbook.md). Knowledge base and operational ticket workflows remain planned. See the [routing and escalation runbook](routing-escalation-runbook.md). See the [SLA implementation runbook](sla-configuration-runbook.md). See the [RBAC execution runbook](rbac-validation-runbook.md).
 
 ## Organizational roles
 
@@ -29,6 +29,6 @@ The live hierarchy contains six parents and 18 children; see the [category inven
 
 - Mapped GLPI's native priority matrix to [four fictional SLA tiers](../policies/service-level-agreements.md) rather than assuming exact native P1–P4 labels.
 - Configured and tested category routing and escalation from [support policy](../policies/escalation-procedures.md). See [runbook](routing-escalation-runbook.md); standard P2 timing is configured, not independently breach-tested.
-- Maintain an [asset inventory](../asset-management/asset-inventory.csv) and link ticket to affected asset after confirming registered items.
+- Maintain the [verified asset inventory](../asset-management/asset-inventory.csv); ticket #22 confirms association to WIN11-AD-LAB and reverse visibility in the asset's Tickets tab.
 - Publish 10 knowledge base entries with scope, authorization, diagnostics, solution, validation and rollback.
 - User and technician baseline permissions configured; service levels and creation-only rules configured and deadline calculations verified; email notifications remain pending.

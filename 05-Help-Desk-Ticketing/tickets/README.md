@@ -1,6 +1,6 @@
 # Project 2 — Ticket register
 
-**Register status: operational scenarios planned; controlled RBAC test, SLA deadline retests, and routing/escalation tests executed.** The numbers below are **Project 2 target IDs**, not confirmed GLPI IDs. Existing legacy lab artifacts are linked only where known; do not count them as GLPI-processed or SLA-compliant.
+**Register status: operational scenarios planned; controlled RBAC test, SLA deadline retests, routing/escalation tests, and asset association test executed.** The numbers below are **Project 2 target IDs**, not confirmed GLPI IDs. Existing legacy lab artifacts are linked only where known; do not count them as GLPI-processed or SLA-compliant.
 
 | Target ID | Planned scenario | Legacy evidence | GLPI status |
 | --- | --- | --- | --- |
@@ -62,3 +62,11 @@ The initial attempts (#8–11) did not demonstrate correct classification/automa
 | #21 | Automated SLA breach | L2 added by cron at 13:50 after 13:49 lab TTR; L1 retained |
 
 [Routing and escalation evidence](../deployment/routing-escalation-runbook.md). All five are controlled tests, excluded from operational throughput, resolution and compliance measures.
+
+## Separate controlled asset association test (2026-12-27)
+
+| GLPI ID | Title | Requester | Group | Priority / SLA | Associated asset |
+| --- | --- | --- | --- | --- | --- |
+| 22 | ASSET-TEST-01 — Ticket-to-asset association | Employee 01 | L1 - IT Service Desk | Medium / P3 | WIN11-AD-LAB (GLPI computer ID 3; LAB-WS-001) |
+
+[Ticket Items view](../screenshots/197-glpi-ticket-asset-association-redacted.webp) shows one associated computer; [asset Tickets view](../screenshots/198-glpi-asset-linked-ticket-history-redacted.webp) shows the same ticket #22. Displayed P3 TTO: Dec 28 10:00; TTR: Dec 30 14:00 (GLPI UI time; timezone not independently verified). No resolution or SLA attainment claimed; excluded from operational metrics. [Asset inventory runbook](../asset-management/asset-inventory-runbook.md).

@@ -250,8 +250,24 @@
 | [185c-glpi-automatic-escalation-audit-redacted.webp](185c-glpi-automatic-escalation-audit-redacted.webp) | 2026-12-26 | History entry 1489 by cron_slaticket adds L2 at 13:50. |
 | [185d-glpi-slaticket-processed-log.webp](185d-glpi-slaticket-processed-log.webp) | 2026-12-26 | 13:50 execution processed one item; nearby runs show zero. |
 | [186-glpi-temporary-sla-rule-disabled.webp](186-glpi-temporary-sla-rule-disabled.webp) | 2026-12-26 | Temporary title rule disabled after test. |
+| [187a-windc01-asset-verification.webp](187a-windc01-asset-verification.webp) | 2026-12-26 | Windows Server 2025, DC01, VMware20,1, 2 logical CPUs, 4 GiB and IPv4. |
+| [187b-win11-ad-lab-asset-verification.webp](187b-win11-ad-lab-asset-verification.webp) | 2026-12-26 | Windows 11 Enterprise Evaluation, VMware20,1, 2 logical CPUs, 4 GiB and IPv4. |
+| [187c-win11-helpdesk-asset-verification-redacted.webp](187c-win11-helpdesk-asset-verification-redacted.webp) | 2026-12-26 | Windows 11 Home, VMware20,1, 1 logical CPU, 4 GiB and IPv4; personal profile/hostname masked. |
+| [188a-glpi01-asset-verification-redacted.webp](188a-glpi01-asset-verification-redacted.webp) | 2026-12-26 | Ubuntu 26.04.1 LTS, 2 CPUs, 3.3 GiB usable RAM, 40 GiB virtual disk; identifiers masked. |
+| [188b-wazuh-asset-verification-redacted.webp](188b-wazuh-asset-verification-redacted.webp) | 2026-12-26 | Amazon Linux 2023, 4 CPUs, 7.7 GiB usable RAM, 50 GiB virtual disk; identifiers masked. |
+| [188c-kali-asset-verification-redacted.webp](188c-kali-asset-verification-redacted.webp) | 2026-12-26 | Kali Rolling, 4 CPUs, 3.7 GiB usable RAM, 100 GiB virtual disk; personal hostname and identifiers masked. |
+| [189-glpi-computer-inventory-baseline.webp](189-glpi-computer-inventory-baseline.webp) | 2026-12-26 | Empty Computers list before manual registration. |
+| [190-glpi-windc01-registered-asset.webp](190-glpi-windc01-registered-asset.webp) | 2026-12-27 | Corrected Windows model and L2 group; asset LAB-SRV-001. |
+| [191-glpi-glpi01-registered-asset.webp](191-glpi-glpi01-registered-asset.webp) | 2026-12-27 | Corrected L2 technician and group; asset LAB-SRV-002. |
+| [192-glpi-wazuh-registered-asset.webp](192-glpi-wazuh-registered-asset.webp) | 2026-12-27 | Security technician and group; asset LAB-SRV-003. |
+| [193-glpi-win11-ad-lab-registered-asset.webp](193-glpi-win11-ad-lab-registered-asset.webp) | 2026-12-27 | Corrected Windows model, L1 group; asset LAB-WS-001. |
+| [194-glpi-win11-helpdesk-registered-asset.webp](194-glpi-win11-helpdesk-registered-asset.webp) | 2026-12-27 | Corrected Windows model, L1 group; asset LAB-WS-002. |
+| [195-glpi-kali-registered-asset.webp](195-glpi-kali-registered-asset.webp) | 2026-12-27 | Security technician and group; asset LAB-WS-003. |
+| [196-glpi-completed-asset-inventory.webp](196-glpi-completed-asset-inventory.webp) | 2026-12-27 | Final six-record computer inventory, three servers and three workstations; all OS names populated. |
+| [197-glpi-ticket-asset-association-redacted.webp](197-glpi-ticket-asset-association-redacted.webp) | 2026-12-27 | Ticket #22 shows WIN11-AD-LAB linked under Items, L1 group and P3 SLA pair. |
+| [198-glpi-asset-linked-ticket-history-redacted.webp](198-glpi-asset-linked-ticket-history-redacted.webp) | 2026-12-27 | Asset ID 3 Tickets tab shows one linked ticket #22; administrator name masked. |
 
-These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they also establish application RBAC, ticket classification and four SLA deadline retests, not operational technical resolution. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
+These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they also establish application RBAC, ticket classification and four SLA deadline retests, routing/escalation tests and six registered assets with bidirectional ticket association, not operational technical resolution. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
 ## Existing screenshots — verified Project 1 evidence reused by reference
 
@@ -282,7 +298,7 @@ These authentic captures support VM provisioning, OS installation, verified pack
 | `08-ticket-investigation.png` | Diagnostic updates and associated asset | Not captured |
 | `09-ticket-verification-and-closure.png` | Verified fix, user communication and closure | Not captured |
 | `10-knowledge-base.png` | Published troubleshooting guidance | Not captured |
-| `11-asset-inventory.png` | Verified registered lab assets | Not captured |
+| [Completed computer inventory](196-glpi-completed-asset-inventory.webp) | Six registered assets, [ticket association](197-glpi-ticket-asset-association-redacted.webp) and [reverse link](198-glpi-asset-linked-ticket-history-redacted.webp) | Captured |
 | `12-wazuh-glpi-escalation.png` | Wazuh evidence manually linked to GLPI ticket | Not captured |
 | `13-performance-report.png` | Actual counted results | Not captured |
 
