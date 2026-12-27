@@ -14,7 +14,7 @@
 | 08 | SLA definitions | **Complete — configuration and deadline validation** | [Active rules](../screenshots/163-glpi-active-sla-rules.webp); [8/8 calculated deadlines](../deployment/sla-configuration-runbook.md#retest-acceptance-results); no operational compliance claimed |
 | 09 | Asset inventory | **Complete — 6 registered assets; bidirectional association verified** | [Final inventory](../screenshots/196-glpi-completed-asset-inventory.webp); [runbook](../asset-management/asset-inventory-runbook.md); [ticket #22 link](../screenshots/197-glpi-ticket-asset-association-redacted.webp) and [reverse link](../screenshots/198-glpi-asset-linked-ticket-history-redacted.webp) |
 | 10 | Escalation workflow | **Complete — controlled workflow** | [Manual handoff and automatic breach audit](../deployment/routing-escalation-runbook.md); operational resolution remains pending |
-| 11 | Import verified historical incidents | Pending | Clearly labeled retrospective GLPI cases |
+| 11 | Import verified historical incidents | **Complete — eight retrospective records and controlled requester approval** | [Step 11 runbook](../tickets/historical-incidents-runbook.md); all eight Closed; #33 technician Solved and requester Closed verified |
 | 12 | Execute additional technical scenarios | Pending | Ticket-by-ticket symptoms/actions/verified outcome |
 | 13 | Publish knowledge articles | Pending | 10 validated searchable GLPI articles |
 | 14 | Wazuh security case escalations | Pending | 2 manually linked incidents with source logs |
@@ -61,7 +61,7 @@ The [Active Directory project](../../03-Active-Directory/README.md) records comp
 
 ## User provisioning and RBAC — 2026-12-25
 
-**Complete (defined checkpoint):** [Runbook and acceptance matrix](../deployment/rbac-validation-runbook.md) provides linked results for group memberships, role configuration, allowed and denied UI tests, and recovery of the security technician account. Ticket ID 2 is a controlled access test only. [Assignee queue](../screenshots/149b-glpi-technician-assigned-ticket-queue.webp) verifies visibility and assignment, not technician follow-up or resolution; no SLA or closure evidence. No technical-group ticket isolation claimed. Steps 07–10 subsequently completed; Steps 11–15 remain pending.
+**Complete (defined checkpoint):** [Runbook and acceptance matrix](../deployment/rbac-validation-runbook.md) provides linked results for group memberships, role configuration, allowed and denied UI tests, and recovery of the security technician account. Ticket ID 2 is a controlled access test only. [Assignee queue](../screenshots/149b-glpi-technician-assigned-ticket-queue.webp) verifies visibility and assignment, not technician follow-up or resolution; no SLA or closure evidence. No technical-group ticket isolation claimed. Steps 07–11 subsequently completed; Steps 12–15 remain pending.
 
 ## Ticket classification, priority and SLA configuration — 2026-12-25
 
@@ -75,3 +75,7 @@ The [Active Directory project](../../03-Active-Directory/README.md) records comp
 ## Asset inventory and association checkpoint — 2026-12-27
 
 **Complete (manual inventory checkpoint):** Six GLPI computer records, all In Service, with three servers, three workstations, verified model/OS and designated support owners. Actual guest data recorded separately; no automated inventory or component/network-port entries claimed. Ticket #22 links asset ID 3 and is visible from the asset's Tickets tab. [Evidence and acceptance matrix](../asset-management/asset-inventory-runbook.md). Controlled test only; no independent technician access, technical closure or SLA compliance claimed.
+
+## Step 11 checkpoint — 2026-12-27
+
+**Complete (defined checkpoint).** Eight prior verified AD scenarios were documented retrospectively and are Closed; [closed queue](../screenshots/209-eight-retrospective-cases-closed.webp) verifies the count. [HD-001 history](../screenshots/208a-hd001-admin-audit-redacted.webp) establishes administrator-mediated status transitions. [Ticket #33 technician solution](../screenshots/210d-closure-technician-solved.webp), [requester acceptance](../screenshots/210f-closure-requester-accepted.webp) and [audit](../screenshots/210g-closure-role-separated-audit-redacted.webp) establish separate accounts for solving and closing. See the [runbook](../tickets/historical-incidents-runbook.md) for classification discrepancy and limitations. No new technical remediation or operational SLA performance is established. Step 12 remains pending.

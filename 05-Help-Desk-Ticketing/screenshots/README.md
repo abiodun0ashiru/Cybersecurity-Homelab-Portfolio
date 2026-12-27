@@ -266,6 +266,25 @@
 | [196-glpi-completed-asset-inventory.webp](196-glpi-completed-asset-inventory.webp) | 2026-12-27 | Final six-record computer inventory, three servers and three workstations; all OS names populated. |
 | [197-glpi-ticket-asset-association-redacted.webp](197-glpi-ticket-asset-association-redacted.webp) | 2026-12-27 | Ticket #22 shows WIN11-AD-LAB linked under Items, L1 group and P3 SLA pair. |
 | [198-glpi-asset-linked-ticket-history-redacted.webp](198-glpi-asset-linked-ticket-history-redacted.webp) | 2026-12-27 | Asset ID 3 Tickets tab shows one linked ticket #22; administrator name masked. |
+| [199-step11-baseline-queue-redacted.webp](199-step11-baseline-queue-redacted.webp) | 2026-12-27 | Baseline queue before retrospective import; personal assignee names masked. |
+| [200-hd001-password-reset-closed-redacted.webp](200-hd001-password-reset-closed-redacted.webp) | 2026-12-27 | HD-001 closed password reset and source evidence. |
+| [201-hd002-account-lockout-closed-redacted.webp](201-hd002-account-lockout-closed-redacted.webp) | 2026-12-27 | HD-002 closed account lockout and source evidence. |
+| [202-hd004-finance-access-closed-redacted.webp](202-hd004-finance-access-closed-redacted.webp) | 2026-12-27 | HD-004 closed Finance access and revocation evidence. |
+| [203-hd011-onboarding-closed-redacted.webp](203-hd011-onboarding-closed-redacted.webp) | 2026-12-27 | HD-011 closed onboarding; Type recorded as Incident. |
+| [204-hd015-domain-discovery-closed-redacted.webp](204-hd015-domain-discovery-closed-redacted.webp) | 2026-12-27 | HD-015 closed domain controller discovery. |
+| [205-hd016-group-policy-closed-redacted.webp](205-hd016-group-policy-closed-redacted.webp) | 2026-12-27 | HD-016 closed Group Policy scope correction. |
+| [206-hd017-remote-desktop-closed-redacted.webp](206-hd017-remote-desktop-closed-redacted.webp) | 2026-12-27 | HD-017 closed Remote Desktop authorization. |
+| [207-hd018-offboarding-closed-redacted.webp](207-hd018-offboarding-closed-redacted.webp) | 2026-12-27 | HD-018 closed offboarding and access revocation. |
+| [208a-hd001-admin-audit-redacted.webp](208a-hd001-admin-audit-redacted.webp) | 2026-12-27 | HD-001 audit of administrator-mediated transitions. |
+| [208b-hd001-requester-visibility-redacted.webp](208b-hd001-requester-visibility-redacted.webp) | 2026-12-27 | HD-001 requester can see closed record; does not establish approval. |
+| [209-eight-retrospective-cases-closed.webp](209-eight-retrospective-cases-closed.webp) | 2026-12-27 | Eight retrospective records in Closed filter (before #33). |
+| [210a-closure-requester-submission.webp](210a-closure-requester-submission.webp) | 2026-12-27 | Employee 02 submits controlled #33. |
+| [210b-closure-classification-assignment-redacted.webp](210b-closure-classification-assignment-redacted.webp) | 2026-12-27 | Administrator classification, assignment and asset association. |
+| [210c-closure-technician-investigation.webp](210c-closure-technician-investigation.webp) | 2026-12-27 | Help Desk Technician investigation follow-up. |
+| [210d-closure-technician-solved.webp](210d-closure-technician-solved.webp) | 2026-12-27 | Technician submits solution; status Solved. |
+| [210e-closure-requester-review.webp](210e-closure-requester-review.webp) | 2026-12-27 | Employee 02 approval/refusal UI. |
+| [210f-closure-requester-accepted.webp](210f-closure-requester-accepted.webp) | 2026-12-27 | Requester accepted solution; acceptance attribution and comment. |
+| [210g-closure-role-separated-audit-redacted.webp](210g-closure-role-separated-audit-redacted.webp) | 2026-12-27 | Audit: technician Processing→Solved; Employee 02 Solved→Closed. |
 
 These authentic captures support VM provisioning, OS installation, verified package baseline and initial GLPI administration; they also establish application RBAC, ticket classification and four SLA deadline retests, routing/escalation tests and six registered assets with bidirectional ticket association, not operational technical resolution. Static configuration, workstation remote access and outbound IP/DNS are verified; DC01 and Wazuh connectivity recovered after power-on; subsequent APT refresh completed without visible errors.
 
@@ -295,8 +314,8 @@ These authentic captures support VM provisioning, OS installation, verified pack
 | Ticket submission | End-user creates fictional issue | Controlled RBAC test captured (147); operational scenarios pending |
 | Ticket assignment and SLA | Priority, technician, deadlines | RBAC assignment captured (149a–b); SLA pairs and deadlines verified (165a–168b) |
 | Category routing and escalation | Assigned group and handoff/escalation evidence | Captured (169–186); controlled tests only |
-| `08-ticket-investigation.png` | Diagnostic updates and associated asset | Not captured |
-| `09-ticket-verification-and-closure.png` | Verified fix, user communication and closure | Not captured |
+| [Technician investigation](210c-closure-technician-investigation.webp) | Diagnostic update and associated asset | Captured — controlled information request |
+| [Requester approval and closure](210f-closure-requester-accepted.webp) | User acceptance and closure audit | Captured — controlled lifecycle, not a new technical fix |
 | `10-knowledge-base.png` | Published troubleshooting guidance | Not captured |
 | [Completed computer inventory](196-glpi-completed-asset-inventory.webp) | Six registered assets, [ticket association](197-glpi-ticket-asset-association-redacted.webp) and [reverse link](198-glpi-asset-linked-ticket-history-redacted.webp) | Captured |
 | `12-wazuh-glpi-escalation.png` | Wazuh evidence manually linked to GLPI ticket | Not captured |

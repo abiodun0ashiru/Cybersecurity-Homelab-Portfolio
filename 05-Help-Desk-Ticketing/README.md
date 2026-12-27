@@ -1,6 +1,6 @@
 # Project 2 — Help Desk Ticketing & IT Service Management (ITSM)
 
-**Status:** In progress — GLPI01 VM provisioned and Ubuntu Server installed; OS, resources, initial network configuration, SSH and package currency and static host-only IPv4 verified (Steps 1.1–1.8); Step 1.9 network connectivity verified (workstation SSH, DC01/Wazuh reachability and outbound IP/DNS); package refresh retest completed without visible errors; application package candidates checked against GLPI 12 baseline requirements (Step 2.1); Apache installed and local HTTP verified (Step 2.2); PHP 8.5.4, required CLI extensions, Apache integration and local execution verified (Step 2.3); MariaDB 11.8.6 service and local SQL access verified (Step 2.4); MariaDB account and loopback baseline verified (Step 2.5); Apache, PHP and MariaDB post-reboot health verified (Step 2.6); Windows-to-Apache access and MariaDB network isolation verified (Step 2.7); GLPI database provisioning, local account authentication, negative authorization testing and schema/global grant scope verified (Step 3 complete); GLPI 12.0.3 archive integrity and extracted files/ownership verified (Step 4 complete); Apache virtual host, public-only root, configured client allowlist and Windows setup access verified (Step 5 complete); GLPI installation and initial administration verified (Steps 6.1–6.7): Super-Admin dashboard access, four default interactive accounts disabled, deactivated-account rejection, demonstration mode off, and 447 base tables in the glpi schema. Trusted HTTPS, HTTP redirection, offline certificate renewal, rollback and corrected redeployment are verified; UFW hardening and corrected scoped policy are verified; seven groups and 13 fictional accounts are provisioned, selected RBAC tests passed; 24 ITIL categories, four SLA tiers, four active creation rules and eight SLA deadline calculations verified across four controlled retests; three sampled category routes, one manual L1-to-L2 handoff and one accelerated automatic SLA breach escalation are verified; six verified VMware assets are registered with unique inventory numbers, OS names and support groups; ticket #22 is linked bidirectionally to WIN11-AD-LAB; operational incident resolutions are **not yet verified**.  
+**Status:** In progress — GLPI01 VM provisioned and Ubuntu Server installed; OS, resources, initial network configuration, SSH and package currency and static host-only IPv4 verified (Steps 1.1–1.8); Step 1.9 network connectivity verified (workstation SSH, DC01/Wazuh reachability and outbound IP/DNS); package refresh retest completed without visible errors; application package candidates checked against GLPI 12 baseline requirements (Step 2.1); Apache installed and local HTTP verified (Step 2.2); PHP 8.5.4, required CLI extensions, Apache integration and local execution verified (Step 2.3); MariaDB 11.8.6 service and local SQL access verified (Step 2.4); MariaDB account and loopback baseline verified (Step 2.5); Apache, PHP and MariaDB post-reboot health verified (Step 2.6); Windows-to-Apache access and MariaDB network isolation verified (Step 2.7); GLPI database provisioning, local account authentication, negative authorization testing and schema/global grant scope verified (Step 3 complete); GLPI 12.0.3 archive integrity and extracted files/ownership verified (Step 4 complete); Apache virtual host, public-only root, configured client allowlist and Windows setup access verified (Step 5 complete); GLPI installation and initial administration verified (Steps 6.1–6.7): Super-Admin dashboard access, four default interactive accounts disabled, deactivated-account rejection, demonstration mode off, and 447 base tables in the glpi schema. Trusted HTTPS, HTTP redirection, offline certificate renewal, rollback and corrected redeployment are verified; UFW hardening and corrected scoped policy are verified; seven groups and 13 fictional accounts are provisioned, selected RBAC tests passed; 24 ITIL categories, four SLA tiers, four active creation rules and eight SLA deadline calculations verified across four controlled retests; three sampled category routes, one manual L1-to-L2 handoff and one accelerated automatic SLA breach escalation are verified; six verified VMware assets are registered with unique inventory numbers, OS names and support groups; ticket #22 is linked bidirectionally to WIN11-AD-LAB; eight prior AD incidents/requests are retrospectively documented and closed; separate ticket #33 verifies technician solution submission and requester approval/closure; new operational technical resolutions remain pending.  
 **Environment:** VMware Workstation · Windows Server 2025 / Active Directory · Windows 11 · Linux · Wazuh.  
 **Target roles:** Help Desk Technician · Service Desk Analyst · IT Support Specialist · Technical Support Engineer · Cybersecurity Support Engineer.
 
@@ -14,9 +14,23 @@
 | Ticketing platform | GLPI 12.0.3 installed; Super-Admin UI reachable through trusted HTTPS; default interactive accounts disabled |
 | Existing support work | Eight previously verified AD/support exercises linked below, plus the Wazuh monitoring availability case (pending final verification) |
 | New ITSM deliverables | Ticket lifecycle, SLAs, escalation policy, inventory, knowledge base, reports and 18-ticket target |
-| Progress | GLPI foundation, RBAC, SLA configuration, category routing and escalation documented with curated screenshots; one access test, four SLA deadline retests, three routing tests, one manual handoff and one accelerated automatic breach test, six registered assets and one controlled ticket-to-asset test, not operational resolutions. |
+| Progress | Steps through historical case import and controlled closure validation documented; 8 of 18 planned cases retrospectively recorded, with 1 separate role-separated closure test. New operational technical resolutions pending. |
 
-## Latest milestone — Asset inventory and ticket-to-asset association (2026-12-27)
+## Latest milestone — Historical case import and requester-approved closure (2026-12-27)
+
+- **Step 11 complete:** Eight Project 1 help desk scenarios from December 16 were documented retrospectively in GLPI on December 27: password reset, lockout, Finance share access, onboarding, DC discovery, Group Policy, Remote Desktop authorization and offboarding. All eight records are Closed; original technical evidence remains linked.
+- **Controlled ticket #33 passed:** Employee 02 submitted an information request; Super-Admin classified and assigned it to L1 and the Help Desk Technician; the technician documented asset verification and submitted a solution, changing Processing (assigned) to Solved. Employee 02 explicitly approved it and GLPI recorded Solved → Closed under the requester account.
+- [Case mapping, source evidence, limitations and closure audit](tickets/historical-incidents-runbook.md) · [Ticket register](tickets/README.md) · [Screenshot index](screenshots/README.md).
+
+![Eight closed retrospective help desk cases](screenshots/209-eight-retrospective-cases-closed.webp)
+*Eight imported cases in the closed-ticket filter before the controlled closure test; this is not measured operational throughput.*
+
+![Role-separated ticket closure audit](screenshots/210g-closure-role-separated-audit-redacted.webp)
+*Ticket #33 history identifies the technician's Solved transition and Employee 02's Closed transition. Administrator identifiers redacted.*
+
+**Scope:** Retrospective cases were documented under Super-Admin, not independent requester-approved operational incidents. Ticket #33 was a controlled information request, not a technical fault. No SLA compliance or operational resolution rate is claimed.
+
+## Prior milestone — Asset inventory and ticket-to-asset association (2026-12-27)
 
 - Registered six VMware computers (three servers, three workstations), exceeding the five-asset target. All show In Service, Corporate Lab, verified manufacturer/model and operating system name; asset numbers distinguish servers from workstations.
 - Collected live Windows and Linux guest evidence for model, OS, logical processors, RAM and IPv4; Linux disk sizes also verified. Corrected Windows model values to VMware20,1 and GLPI01 ownership to L2 Infrastructure.
@@ -151,7 +165,7 @@ Configured a dedicated VMware virtual machine with 2 vCPUs, 4 GB RAM, 40 GB SCSI
 
 [Deployment notes and validation](deployment/glpi-installation.md#step-16--install-and-verify-ubuntu-server) · [Full screenshot index](screenshots/README.md).
 
-## Verified work to migrate into GLPI
+## Verified Project 1 work documented retrospectively in GLPI
 
 These are *existing homelab exercises*, not GLPI ticket records. Some legacy case identifiers conflict with the 18-scenario project roadmap; preserve the original source evidence and assign the new `HD-...` ID only once a corresponding GLPI ticket is created.
 
@@ -189,6 +203,7 @@ See [evidence index](screenshots/README.md) for the actual stored images and the
 - [RBAC implementation and validation runbook](deployment/rbac-validation-runbook.md) — provisioning, rights, access tests and security login recovery.
 - [Security hardening checklist](deployment/security-hardening.md) — least privilege, HTTPS, UFW and service account protection.
 - [UFW hardening runbook](deployment/ufw-hardening-runbook.md) — scoped policy, troubleshooting and validation.
+- [Historical case import and controlled closure runbook](tickets/historical-incidents-runbook.md) — eight source-linked cases and an independently role-separated GLPI lifecycle test.
 - [ITSM ticket register](tickets/README.md) — all **18** planned cases, legacy evidence links and GLPI-verification state.
 - [Sample retrospective case: Finance access](tickets/HD-004-finance-share-access.md) — end-to-end ticket narrative grounded in actual Project 1 proof.
 - [Sample retrospective case: DNS recovery](tickets/HD-015-domain-discovery.md) — diagnostic commands and results documented in prior project.
@@ -202,6 +217,6 @@ See [evidence index](screenshots/README.md) for the actual stored images and the
 
 1 GLPI instance · 4+ departments · 2+ technician accounts · 10 employee accounts · 18 GLPI tickets · 15+ **verified** technical resolutions · 10 knowledge articles · 4 SLA levels · 5+ inventoried assets · 2+ security escalation exercises · 1 measured report.
 
-**Next execution gate:** Step 11 — import verified Project 1 lab cases as **retrospective simulations**, with original evidence, separate GLPI creation timestamps and no fictitious SLA compliance; then execute additional operational ticket workflows, verify technical fixes and record user communication and closure.
+**Next execution gate:** Step 12 — execute additional technical scenarios in GLPI, capture actual diagnosis, authorized remediation, technical/user validation and requester-approved closure; keep retrospective and controlled tests separate from operating metrics.
 
 Related projects: [Active Directory](../03-Active-Directory/README.md) · [Wazuh SIEM](../07-Wazuh-SIEM/README.md) · [Threat Detection](../08-Threat-Detection-and-Incident-Response/README.md).

@@ -1,27 +1,27 @@
 # Project 2 — Ticket register
 
-**Register status: operational scenarios planned; controlled RBAC test, SLA deadline retests, routing/escalation tests, and asset association test executed.** The numbers below are **Project 2 target IDs**, not confirmed GLPI IDs. Existing legacy lab artifacts are linked only where known; do not count them as GLPI-processed or SLA-compliant.
+**Register status:** Eight of 18 planned cases are documented retrospectively and Closed in GLPI; remaining technical scenarios are planned. Target IDs (HD-xxx) are distinct from GLPI IDs. Separate controlled tests are not operational incidents or SLA evidence.
 
 | Target ID | Planned scenario | Legacy evidence | GLPI status |
 | --- | --- | --- | --- |
-| HD-001 | Forgotten password | [Project 1 reset](../../03-Active-Directory/troubleshooting/password-reset.md) | Not created / unverified |
-| HD-002 | Locked user account | [Project 1 unlock](../../03-Active-Directory/troubleshooting/account-lockout.md) | Not created / unverified |
+| HD-001 | Forgotten password | [Project 1 reset](../../03-Active-Directory/troubleshooting/password-reset.md) | [#24](../screenshots/200-hd001-password-reset-closed-redacted.webp) — Closed (retrospective) |
+| HD-002 | Locked user account | [Project 1 unlock](../../03-Active-Directory/troubleshooting/account-lockout.md) | [#25](../screenshots/201-hd002-account-lockout-closed-redacted.webp) — Closed (retrospective) |
 | HD-003 | Network connectivity failure | [DNS recovery](../../03-Active-Directory/troubleshooting/domain-login-failure.md) (partial) | Not created / unverified |
-| HD-004 | Shared folder access denied | [Documented case](HD-004-finance-share-access.md) | Not created / unverified |
+| HD-004 | Shared folder access denied | [Documented case](HD-004-finance-share-access.md) | [#26](../screenshots/202-hd004-finance-access-closed-redacted.webp) — Closed (retrospective) |
 | HD-005 | Slow workstation | — | Not created / unverified |
 | HD-006 | Printer not responding | — | Not created / unverified |
 | HD-007 | Application fails to launch | — | Not created / unverified |
 | HD-008 | Windows Update failure | — | Not created / unverified |
 | HD-009 | Wazuh agent disconnected | [Legacy HD-009 case](../case-studies/HD-009-wazuh-agent-disconnected.md) (closure pending) | Not created / unverified |
 | HD-010 | Untrusted TLS certificate | [Wazuh TLS notes](../../07-Wazuh-SIEM/README.md) (related) | Not created / unverified |
-| HD-011 | New employee onboarding | [Project 1 onboarding](../../03-Active-Directory/troubleshooting/employee-onboarding.md) | Not created / unverified |
+| HD-011 | New employee onboarding | [Project 1 onboarding](../../03-Active-Directory/troubleshooting/employee-onboarding.md) | [#28](../screenshots/203-hd011-onboarding-closed-redacted.webp) — Closed (retrospective) |
 | HD-012 | Suspicious authentication activity | [AD event correlation](../../03-Active-Directory/README.md) | Not created / unverified |
 | HD-013 | Insufficient disk space | — | Not created / unverified |
 | HD-014 | Linux service unavailable | — | Not created / unverified |
-| HD-015 | Domain authentication / DC discovery failure | [Documented case](HD-015-domain-discovery.md) | Not created / unverified |
-| HD-016 | Group Policy not applying | [Project 1 GPO scope](../../03-Active-Directory/troubleshooting/group-policy-scope.md) | Not created / unverified |
-| HD-017 | Remote Desktop connection failure | [Project 1 RDP authorization](../../03-Active-Directory/troubleshooting/remote-support.md) | Not created / unverified |
-| HD-018 | Employee offboarding | [Project 1 offboarding](../../03-Active-Directory/troubleshooting/employee-offboarding.md) | Not created / unverified |
+| HD-015 | Domain authentication / DC discovery failure | [Documented case](HD-015-domain-discovery.md) | [#29](../screenshots/204-hd015-domain-discovery-closed-redacted.webp) — Closed (retrospective) |
+| HD-016 | Group Policy not applying | [Project 1 GPO scope](../../03-Active-Directory/troubleshooting/group-policy-scope.md) | [#30](../screenshots/205-hd016-group-policy-closed-redacted.webp) — Closed (retrospective) |
+| HD-017 | Remote Desktop connection failure | [Project 1 RDP authorization](../../03-Active-Directory/troubleshooting/remote-support.md) | [#31](../screenshots/206-hd017-remote-desktop-closed-redacted.webp) — Closed (retrospective) |
+| HD-018 | Employee offboarding | [Project 1 offboarding](../../03-Active-Directory/troubleshooting/employee-offboarding.md) | [#32](../screenshots/207-hd018-offboarding-closed-redacted.webp) — Closed (retrospective) |
 
 ## Entry requirements for each case
 
@@ -70,3 +70,13 @@ The initial attempts (#8–11) did not demonstrate correct classification/automa
 | 22 | ASSET-TEST-01 — Ticket-to-asset association | Employee 01 | L1 - IT Service Desk | Medium / P3 | WIN11-AD-LAB (GLPI computer ID 3; LAB-WS-001) |
 
 [Ticket Items view](../screenshots/197-glpi-ticket-asset-association-redacted.webp) shows one associated computer; [asset Tickets view](../screenshots/198-glpi-asset-linked-ticket-history-redacted.webp) shows the same ticket #22. Displayed P3 TTO: Dec 28 10:00; TTR: Dec 30 14:00 (GLPI UI time; timezone not independently verified). No resolution or SLA attainment claimed; excluded from operational metrics. [Asset inventory runbook](../asset-management/asset-inventory-runbook.md).
+
+## Historical cases and controlled closure (2026-12-27)
+
+[Step 11 runbook](historical-incidents-runbook.md) records all eight mappings, original Project 1 technical evidence, classification, assignees and assets. Historical timestamps refer to documentation, not live response or resolution duration. The operator reported deleting the superseded draft #23; #24 is the retained HD-001 record.
+
+| GLPI ID | Test | Requester | Assignment | Result |
+| --- | --- | --- | --- | --- |
+| 33 | CLOSURE-TEST-01 — Technician Solution and Requester Approval | Employee 02 | L1 / Help Desk Technician | Closed after requester acceptance, as verified by the audit |
+
+[Technician solution (Solved)](../screenshots/210d-closure-technician-solved.webp) · [Requester acceptance](../screenshots/210f-closure-requester-accepted.webp) · [Role-separated audit](../screenshots/210g-closure-role-separated-audit-redacted.webp). Not an operational technical incident; excluded from performance measures.

@@ -6,6 +6,7 @@ CompTIA Security+ certified IT support candidate with 3+ years of customer-facin
 
 ## Featured evidence
 
+- [GLPI historical case register and requester-approved closure test](05-Help-Desk-Ticketing/tickets/historical-incidents-runbook.md) — eight closed retrospective AD cases plus a separate role-separated technician solution and requester acceptance audit.
 - [GLPI asset inventory and ticket-to-asset association](05-Help-Desk-Ticketing/asset-management/asset-inventory-runbook.md) — six manually verified VMware assets, ownership and bidirectional ticket linkage.
 
 - [GLPI ticket routing, manual escalation and automated SLA breach validation](05-Help-Desk-Ticketing/deployment/routing-escalation-runbook.md) — three routed test tickets, Linux cron remediation and automated audit evidence.
@@ -29,7 +30,7 @@ CompTIA Security+ certified IT support candidate with 3+ years of customer-facin
 | [Networking and Diagnostics](02-Networking-and-Diagnostics/README.md) | VMware DHCP, DNS, routing and TCP recovery | Operational |
 | [Active Directory](03-Active-Directory/README.md) | Windows Server, AD DS, DNS and Group Policy | Complete |
 | [PowerShell Automation](04-PowerShell-Automation/README.md) | Read-only Windows inventory and diagnostics | Planned |
-| [Help Desk Ticketing & ITSM — Project 2](05-Help-Desk-Ticketing/README.md) | GLPI deployment and hardening, 7 groups, 13 fictional accounts, RBAC, 24 categories, 4 SLA tiers, 8 verified deadlines, 3 verified routing tests, controlled manual/automatic escalation, 6 registered assets and bidirectional ticket-to-asset linkage | In Progress — operational ticket resolution pending |
+| [Help Desk Ticketing & ITSM — Project 2](05-Help-Desk-Ticketing/README.md) | GLPI deployment and hardening, 7 groups, 13 fictional accounts, RBAC, 24 categories, 4 SLA tiers, 8 verified deadlines, 3 verified routing tests, controlled manual/automatic escalation, 6 registered assets, bidirectional ticket-to-asset linkage, 8 retrospective cases and a requester-approved closure test | In Progress — additional operational technical scenarios pending |
 | [Linux Administration](06-Linux-Administration/README.md) | systemd, journal and resource diagnostics | In Progress |
 | [Wazuh SIEM](07-Wazuh-SIEM/README.md) | Windows enrollment, TLS and service recovery | Operational |
 | [Threat Detection and Incident Response](08-Threat-Detection-and-Incident-Response/README.md) | Windows logon auditing and operational incident documentation | In Progress |
