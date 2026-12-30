@@ -1,0 +1,113 @@
+# Step 12 — Technical incident execution (through 12.4)
+
+**Checkpoint: 2026-12-30.** Three controlled homelab incidents on WIN11-HELPDESK, managed in GLPI via separate fictional employee and technician accounts. Technical execution and ticket lifecycle are documented separately from the eight retrospective AD records and earlier configuration/workflow tests. GLPI history timestamps below are as displayed (timezone not independently verified); later screenshots are supplemental retests, not newly created tickets or backdated audit entries.
+
+## Step 12.1 — Baseline queue
+
+The pre-execution queue showed 20 tickets, 11 assigned and nine closed (eight retrospective cases and the separate #33 closure test). This is a snapshot, not service-desk throughput. See [baseline queue](../screenshots/211-step12-baseline-queue.webp).
+
+| Step | Incident | GLPI ID | Requester | Assigned group / technician | Final status |
+| --- | --- | --- | --- | --- | --- |
+| 12.2 | HD-003 Network Connectivity Failure | 34 | Employee01 | L2 Infrastructure / Infrastructure Technician | Closed |
+| 12.3 | HD-005 Workstation Performance Degradation | 35 | Employee02 | L1 IT Service Desk / Help Desk Technician | Closed |
+| 12.4 | HD-006 Printer Not Responding | 36 | Employee03 | L1 IT Service Desk / Help Desk Technician | Closed |
+
+All three are Medium-priority incidents linked to WIN11-HELPDESK; #34 and #36 show P3 SLA assignment/deadlines. The technical tests were controlled, not production outages.
+
+## HD-003 — Network connectivity failure
+
+**Step 12.2 · GLPI #34 · Networking > Network Connectivity**
+
+- Reported symptom: workstation unable to communicate with internal lab resources; simulated incident.
+- Diagnosis: `Get-NetAdapter`, `Get-NetIPAddress -AddressFamily IPv4` and `Test-NetConnection 192.168.168.30 -Port 443` showed both interfaces initially Up. TCP succeeded via Ethernet1 (192.168.168.129). Disabling Ethernet1 did **not** reproduce a full outage: Windows selected Ethernet0 (192.168.77.130), with TCP still successful.
+- Original remediation: re-enable Ethernet1, verify both adapters Up and TCP/443 succeeds over Ethernet1. Technician documented the alternate path, submitted the solution and Employee01 accepted.
+- Supplemental reproduction: from the local VM console, both interfaces were disabled, producing failed ping and TCP/443. On re-enabling both, Ethernet1 temporarily reported Dormant and ping succeeded while TCP still failed. After stabilization, both were Up and TCP/443 succeeded over Ethernet1. This validates loss/recovery of **TCP reachability**, not a successful HTTPS login or all internal services. The alternate path is not proof of an engineered high-availability design.
+- GLPI audit (Dec 28): submitted 00:38; technician assigned and asset linked; technician follow-up 00:49; Processing → Solved 00:55; Employee01 accepted and Closed 00:56. Later outage reproduction is additional technical evidence, not part of the original closure history.
+
+![Full adapter outage after both adapters disabled](../screenshots/212f-hd003-full-outage-redacted.webp)
+
+*Supplemental simulation — both adapters disabled and TCP/443 failed.*
+
+![Full network recovery](../screenshots/212h-hd003-full-recovery-redacted.webp)
+
+*Both adapters Up and TCP/443 successful through Ethernet1.*
+
+| Evidence | Capture date | What it verifies |
+| --- | --- | --- |
+| [212a](../screenshots/212a-hd003-alternate-path-redacted.webp) | 2026-12-27 | Baseline TCP/443 through Ethernet1; disabling Ethernet1 left TCP reachable through Ethernet0. |
+| [212b](../screenshots/212b-hd003-single-adapter-recovery-redacted.webp) | 2026-12-27 | Ethernet1 re-enabled, both adapters Up, TCP/443 success via Ethernet1. |
+| [212c](../screenshots/212c-hd003-classification-redacted.webp) | 2026-12-27 | Ticket #34 classification, L2 assignment, linked WIN11-HELPDESK and P3 deadlines. |
+| [212d](../screenshots/212d-hd003-technician-investigation.webp) | 2026-12-27 | Infrastructure Technician follow-up records alternate interface and recovery. |
+| [212e](../screenshots/212e-hd003-requester-accepted.webp) | 2026-12-27 | Employee01 accepted technician solution; ticket Closed. |
+| [212f](../screenshots/212f-hd003-full-outage-redacted.webp) | 2026-12-28 | Both adapters Disabled; ping and TCP/443 fail in supplemental retest. |
+| [212g](../screenshots/212g-hd003-initial-recovery-redacted.webp) | 2026-12-28 | Both re-enabled; Ethernet1 Dormant, ping succeeds, TCP/443 still fails. |
+| [212h](../screenshots/212h-hd003-full-recovery-redacted.webp) | 2026-12-28 | Both adapters Up, original IPv4 addresses and TCP/443 success via Ethernet1. |
+| [212i](../screenshots/212i-hd003-audit-redacted.webp) | 2026-12-28 | 20 history entries; technician Solved, Employee01 Closed. |
+
+## HD-005 — Workstation performance degradation
+
+**Step 12.3 · GLPI #35 · Windows Support > Workstation Performance**
+
+- Reported symptom: reduced responsiveness during Windows activity.
+- Investigation: Task Manager and a bounded two-minute PowerShell background job (`HD005-CPU-Test`) demonstrated resource contention on a VM with one virtual CPU and 4 GB RAM. Original ticket records that the job completed automatically and was removed; it does not show a forced termination.
+- The initial investigation was entered as a solution and refused by the technician (not the requester); ticket returned to Processing. The corrected solution was submitted, accepted by Employee02, and closed.
+- Dec 30 supplemental evidence: baseline CPU 18%; workload Running, total CPU 100%, PowerShell process group 90.8%; after workload, total CPU 16% in Processes and 10% in Performance. These are point-in-time observations, not a benchmark or sustained production performance improvement. Removal/termination of the Dec 30 job was not independently captured.
+- GLPI audit (Dec 28): submitted 11:36; asset/technician linked 11:38; initial Solved then Processing 11:39; corrected Solved 11:40, updated 11:41; Employee02 Closed 11:42. December 30 audit capture shows the original history, not new ticket activity.
+
+![High CPU process identified](../screenshots/213d-hd005-high-cpu-process.webp)
+
+*Task Manager during the supplemental controlled workload: 100% total CPU and PowerShell consumes 90.8%.*
+
+![CPU recovery](../screenshots/213g-hd005-cpu-recovery.webp)
+
+*Post-workload CPU at 10% in Performance view.*
+
+| Evidence | Capture date | What it verifies |
+| --- | --- | --- |
+| [213a](../screenshots/213a-hd005-technician-solved.webp) | 2026-12-28 | Original ticket #35 corrected solution; initial investigation was submitted as a solution and refused by technician. |
+| [213b](../screenshots/213b-hd005-requester-accepted.webp) | 2026-12-28 | Employee02 accepted corrected solution; ticket Closed. |
+| [213c](../screenshots/213c-hd005-cpu-baseline.webp) | 2026-12-30 | Normal baseline CPU 18%, 1 virtual CPU, 4 GB RAM. |
+| [213d](../screenshots/213d-hd005-high-cpu-process.webp) | 2026-12-30 | CPU 100%; PowerShell process group consumes 90.8%. |
+| [213e](../screenshots/213e-hd005-background-job.webp) | 2026-12-30 | Bounded two-minute PowerShell job HD005-CPU-Test Running. |
+| [213f](../screenshots/213f-hd005-process-recovery.webp) | 2026-12-30 | Post-workload process view: total CPU 16%. |
+| [213g](../screenshots/213g-hd005-cpu-recovery.webp) | 2026-12-30 | Post-workload performance view: CPU 10%. |
+| [213h](../screenshots/213h-hd005-audit-redacted.webp) | 2026-12-30 | 24 history entries from Dec 28; initial correction, technician Solved and Employee02 Closed. |
+
+## HD-006 — Printer not responding
+
+**Step 12.4 · GLPI #36 · Windows Support > Printer Support**
+
+- Reported symptom: Notepad cannot print using Microsoft Print to PDF.
+- Investigation: `Get-Service Spooler` identifies the stopped Windows Print Spooler during a controlled fault. Dec 30 supplemental reproduction shows Running → Stopped and the Notepad print dialog error `0x800706ba` with Print disabled.
+- Original remediation: `Start-Service Spooler`; `Get-Service Spooler` verified Running, and `Get-Printer | Select-Object Name, PrinterStatus` showed Microsoft Print to PDF Normal. A test document was successfully printed to PDF and opened; this validates the local virtual print path, not physical printer hardware or network printing.
+- GLPI audit (Dec 28): submitted 11:54, linked technician/asset 11:57, follow-up and solution 11:59, Employee03 accepted and Closed 12:01.
+- **Retest cleanup:** Dec 30 captures do not show the service being restarted after the supplemental stopped-spooler test. Confirm the Print Spooler is Running on the VM before moving on; original Dec 28 recovery remains evidenced. No need to reopen the historical ticket solely to capture a later retest.
+
+![Notepad printing error](../screenshots/214h-hd006-printing-error.webp)
+
+*Supplemental reproduction captures the user-facing error while the spooler is stopped.*
+
+![Successful test PDF](../screenshots/214f-hd006-pdf-validation-redacted.webp)
+
+*Original successful PDF output opened for validation.*
+
+| Evidence | Capture date | What it verifies |
+| --- | --- | --- |
+| [214a](../screenshots/214a-hd006-classification-redacted.webp) | 2026-12-28 | Ticket #36 classification, L1/Help Desk Technician, WIN11-HELPDESK and P3 SLA. |
+| [214b](../screenshots/214b-hd006-technician-investigation.webp) | 2026-12-28 | Technician follow-up identifies stopped Print Spooler. |
+| [214c](../screenshots/214c-hd006-technician-solved.webp) | 2026-12-28 | Technician solution and Solved state after spooler restart and PDF validation. |
+| [214d](../screenshots/214d-hd006-requester-accepted.webp) | 2026-12-28 | Employee03 accepted solution and ticket Closed. |
+| [214e](../screenshots/214e-hd006-spooler-restored.webp) | 2026-12-28 | Original recovery: Spooler Running; Microsoft Print to PDF Normal. |
+| [214f](../screenshots/214f-hd006-pdf-validation-redacted.webp) | 2026-12-28 | Original generated test PDF opened with sample text. |
+| [214g](../screenshots/214g-hd006-spooler-stopped.webp) | 2026-12-30 | Supplemental test: service Running, then Stopped. |
+| [214h](../screenshots/214h-hd006-printing-error.webp) | 2026-12-30 | Notepad print dialog shows configuration error 0x800706ba; Print disabled. |
+| [214i](../screenshots/214i-hd006-audit-redacted.webp) | 2026-12-30 | 18 history entries from Dec 28; technician Solved, Employee03 Closed. |
+
+## Checkpoint outcome and next gate
+
+- Three newly executed controlled incidents, all requester-approved and Closed; 11 of 18 planned cases now have GLPI records (eight retrospective, three controlled technical incidents). Separate test #33 is not counted.
+- Technical evidence, group/technician assignment, asset links, solutions, requester acceptance and audit trails documented.
+- Captures are dated as supplied; sensitive local identifiers are masked and redundant views omitted. No measured operating SLA compliance, production incident counts or throughput claimed.
+- Confirm current spooler state and proceed to the next Step 12 scenario; remaining scenarios, knowledge articles, security escalations and reporting are not complete.
+
+[Back to project README](../README.md) · [Case register](README.md) · [Screenshot index](../screenshots/README.md) · [Validation register](../validation/project-validation.md)

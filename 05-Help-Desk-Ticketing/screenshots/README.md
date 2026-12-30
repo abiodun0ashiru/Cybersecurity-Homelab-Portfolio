@@ -311,11 +311,11 @@ These authentic captures support VM provisioning, OS installation, verified pack
 | GLPI dashboard without demonstration data | Actual lab baseline, portal reachable from Windows 11 | Captured (44) |
 | Department groups | Fictional HR/Finance/Sales/Operations groups | Captured (128, 130, 140a–g) |
 | Technician roles | Profile and permissions, no secret values | Captured (132–139, 144a–b); shared Technician profile |
-| Ticket submission | End-user creates fictional issue | Controlled RBAC test captured (147); operational scenarios pending |
+| Ticket submission | End-user creates fictional issue | Controlled RBAC test captured (147); technical incidents #34–36 documented (212–214) |
 | Ticket assignment and SLA | Priority, technician, deadlines | RBAC assignment captured (149a–b); SLA pairs and deadlines verified (165a–168b) |
 | Category routing and escalation | Assigned group and handoff/escalation evidence | Captured (169–186); controlled tests only |
-| [Technician investigation](210c-closure-technician-investigation.webp) | Diagnostic update and associated asset | Captured — controlled information request |
-| [Requester approval and closure](210f-closure-requester-accepted.webp) | User acceptance and closure audit | Captured — controlled lifecycle, not a new technical fix |
+| [Technician investigation](210c-closure-technician-investigation.webp) | Diagnostic update and associated asset | Captured — controlled information request; technical investigations also captured (212–214) |
+| [Requester approval and closure](210f-closure-requester-accepted.webp) | User acceptance and closure audit | Captured — controlled lifecycle; technical case acceptance and audits captured (212–214) |
 | `10-knowledge-base.png` | Published troubleshooting guidance | Not captured |
 | [Completed computer inventory](196-glpi-completed-asset-inventory.webp) | Six registered assets, [ticket association](197-glpi-ticket-asset-association-redacted.webp) and [reverse link](198-glpi-asset-linked-ticket-history-redacted.webp) | Captured |
 | `12-wazuh-glpi-escalation.png` | Wazuh evidence manually linked to GLPI ticket | Not captured |
@@ -328,3 +328,38 @@ These authentic captures support VM provisioning, OS installation, verified pack
 - Use descriptive alt text and a one-sentence caption beneath each image.
 - Link screenshots to their specific ticket and the [validation register](../validation/project-validation.md).
 - Retain the authentic date and state of each exercise; mark later documentation as retrospective.
+
+
+## Step 12 — technical incident evidence (through 12.4)
+
+[Case walkthrough](../tickets/step12-technical-incidents-runbook.md). Capture dates reflect original filenames, not necessarily GLPI UI dates. Sensitive identifiers masked; redundant screenshots omitted. Original closures and supplemental retests remain distinct.
+
+| Evidence | Capture date | What it verifies |
+| --- | --- | --- |
+| [211](211-step12-baseline-queue.webp) | 2026-12-27 | Pre-Step 12 queue: 20 total, 11 assigned, 9 closed; includes tests and retrospective records. |
+| [212a](212a-hd003-alternate-path-redacted.webp) | 2026-12-27 | Baseline TCP/443 through Ethernet1; disabling Ethernet1 left TCP reachable through Ethernet0. |
+| [212b](212b-hd003-single-adapter-recovery-redacted.webp) | 2026-12-27 | Ethernet1 re-enabled, both adapters Up, TCP/443 success via Ethernet1. |
+| [212c](212c-hd003-classification-redacted.webp) | 2026-12-27 | Ticket #34 classification, L2 assignment, linked WIN11-HELPDESK and P3 deadlines. |
+| [212d](212d-hd003-technician-investigation.webp) | 2026-12-27 | Infrastructure Technician follow-up records alternate interface and recovery. |
+| [212e](212e-hd003-requester-accepted.webp) | 2026-12-27 | Employee01 accepted technician solution; ticket Closed. |
+| [212f](212f-hd003-full-outage-redacted.webp) | 2026-12-28 | Both adapters Disabled; ping and TCP/443 fail in supplemental retest. |
+| [212g](212g-hd003-initial-recovery-redacted.webp) | 2026-12-28 | Both re-enabled; Ethernet1 Dormant, ping succeeds, TCP/443 still fails. |
+| [212h](212h-hd003-full-recovery-redacted.webp) | 2026-12-28 | Both adapters Up, original IPv4 addresses and TCP/443 success via Ethernet1. |
+| [212i](212i-hd003-audit-redacted.webp) | 2026-12-28 | 20 history entries; technician Solved, Employee01 Closed. |
+| [213a](213a-hd005-technician-solved.webp) | 2026-12-28 | Original ticket #35 corrected solution; initial investigation was submitted as a solution and refused by technician. |
+| [213b](213b-hd005-requester-accepted.webp) | 2026-12-28 | Employee02 accepted corrected solution; ticket Closed. |
+| [213c](213c-hd005-cpu-baseline.webp) | 2026-12-30 | Normal baseline CPU 18%, 1 virtual CPU, 4 GB RAM. |
+| [213d](213d-hd005-high-cpu-process.webp) | 2026-12-30 | CPU 100%; PowerShell process group consumes 90.8%. |
+| [213e](213e-hd005-background-job.webp) | 2026-12-30 | Bounded two-minute PowerShell job HD005-CPU-Test Running. |
+| [213f](213f-hd005-process-recovery.webp) | 2026-12-30 | Post-workload process view: total CPU 16%. |
+| [213g](213g-hd005-cpu-recovery.webp) | 2026-12-30 | Post-workload performance view: CPU 10%. |
+| [213h](213h-hd005-audit-redacted.webp) | 2026-12-30 | 24 history entries from Dec 28; initial correction, technician Solved and Employee02 Closed. |
+| [214a](214a-hd006-classification-redacted.webp) | 2026-12-28 | Ticket #36 classification, L1/Help Desk Technician, WIN11-HELPDESK and P3 SLA. |
+| [214b](214b-hd006-technician-investigation.webp) | 2026-12-28 | Technician follow-up identifies stopped Print Spooler. |
+| [214c](214c-hd006-technician-solved.webp) | 2026-12-28 | Technician solution and Solved state after spooler restart and PDF validation. |
+| [214d](214d-hd006-requester-accepted.webp) | 2026-12-28 | Employee03 accepted solution and ticket Closed. |
+| [214e](214e-hd006-spooler-restored.webp) | 2026-12-28 | Original recovery: Spooler Running; Microsoft Print to PDF Normal. |
+| [214f](214f-hd006-pdf-validation-redacted.webp) | 2026-12-28 | Original generated test PDF opened with sample text. |
+| [214g](214g-hd006-spooler-stopped.webp) | 2026-12-30 | Supplemental test: service Running, then Stopped. |
+| [214h](214h-hd006-printing-error.webp) | 2026-12-30 | Notepad print dialog shows configuration error 0x800706ba; Print disabled. |
+| [214i](214i-hd006-audit-redacted.webp) | 2026-12-30 | 18 history entries from Dec 28; technician Solved, Employee03 Closed. |

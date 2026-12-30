@@ -1,15 +1,15 @@
 # Project 2 — Ticket register
 
-**Register status:** Eight of 18 planned cases are documented retrospectively and Closed in GLPI; remaining technical scenarios are planned. Target IDs (HD-xxx) are distinct from GLPI IDs. Separate controlled tests are not operational incidents or SLA evidence.
+**Register status:** Eleven of 18 planned cases are Closed in GLPI: eight retrospective and three newly executed controlled technical incidents; remaining scenarios are planned. Target IDs (HD-xxx) are distinct from GLPI IDs. Separate controlled tests are not operational incidents or SLA evidence.
 
 | Target ID | Planned scenario | Legacy evidence | GLPI status |
 | --- | --- | --- | --- |
 | HD-001 | Forgotten password | [Project 1 reset](../../03-Active-Directory/troubleshooting/password-reset.md) | [#24](../screenshots/200-hd001-password-reset-closed-redacted.webp) — Closed (retrospective) |
 | HD-002 | Locked user account | [Project 1 unlock](../../03-Active-Directory/troubleshooting/account-lockout.md) | [#25](../screenshots/201-hd002-account-lockout-closed-redacted.webp) — Closed (retrospective) |
-| HD-003 | Network connectivity failure | [DNS recovery](../../03-Active-Directory/troubleshooting/domain-login-failure.md) (partial) | Not created / unverified |
+| HD-003 | Network connectivity failure | [Step 12 case](step12-technical-incidents-runbook.md#hd-003--network-connectivity-failure) | [#34](../screenshots/212e-hd003-requester-accepted.webp) — Closed (controlled technical incident) |
 | HD-004 | Shared folder access denied | [Documented case](HD-004-finance-share-access.md) | [#26](../screenshots/202-hd004-finance-access-closed-redacted.webp) — Closed (retrospective) |
-| HD-005 | Slow workstation | — | Not created / unverified |
-| HD-006 | Printer not responding | — | Not created / unverified |
+| HD-005 | Slow workstation | [Step 12 case](step12-technical-incidents-runbook.md#hd-005--workstation-performance-degradation) | [#35](../screenshots/213b-hd005-requester-accepted.webp) — Closed (controlled technical incident) |
+| HD-006 | Printer not responding | [Step 12 case](step12-technical-incidents-runbook.md#hd-006--printer-not-responding) | [#36](../screenshots/214d-hd006-requester-accepted.webp) — Closed (controlled technical incident) |
 | HD-007 | Application fails to launch | — | Not created / unverified |
 | HD-008 | Windows Update failure | — | Not created / unverified |
 | HD-009 | Wazuh agent disconnected | [Legacy HD-009 case](../case-studies/HD-009-wazuh-agent-disconnected.md) (closure pending) | Not created / unverified |
@@ -80,3 +80,8 @@ The initial attempts (#8–11) did not demonstrate correct classification/automa
 | 33 | CLOSURE-TEST-01 — Technician Solution and Requester Approval | Employee 02 | L1 / Help Desk Technician | Closed after requester acceptance, as verified by the audit |
 
 [Technician solution (Solved)](../screenshots/210d-closure-technician-solved.webp) · [Requester acceptance](../screenshots/210f-closure-requester-accepted.webp) · [Role-separated audit](../screenshots/210g-closure-role-separated-audit-redacted.webp). Not an operational technical incident; excluded from performance measures.
+
+
+## Step 12 technical incidents (through 12.4)
+
+[Diagnostic walkthrough and evidence](step12-technical-incidents-runbook.md) covers #34–36, separate technician solutions and requester approvals, and later retests. All three are controlled lab incidents, excluded from production performance measures.
