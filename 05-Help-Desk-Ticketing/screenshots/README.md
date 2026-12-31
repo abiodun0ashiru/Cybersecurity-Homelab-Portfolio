@@ -330,7 +330,7 @@ These authentic captures support VM provisioning, OS installation, verified pack
 - Retain the authentic date and state of each exercise; mark later documentation as retrospective.
 
 
-## Step 12 — technical incident evidence (through 12.7)
+## Step 12 — technical incident evidence (through 12.8)
 
 [Case walkthrough](../tickets/step12-technical-incidents-runbook.md). Capture dates reflect original filenames, not necessarily GLPI UI dates. Sensitive identifiers masked; redundant screenshots omitted. Original closures and supplemental retests remain distinct.
 
@@ -413,3 +413,32 @@ These authentic captures support VM provisioning, OS installation, verified pack
 | [217u-hd009-history-redacted.webp](217u-hd009-history-redacted.webp) | 18 historical audit entries and role-separated transitions |
 
 Personal workstation name and administrative identifiers masked where visible; Windows event capture cropped to relevant records. All screenshots are lab evidence, not operational service metrics.
+
+
+## Step 12.8 — HD-010 certificate trust and supplemental kernel finding
+
+| Capture | Evidence |
+| --- | --- |
+| [218a-wazuh-service-port-baseline-redacted.webp](218a-wazuh-service-port-baseline-redacted.webp) | Wazuh baseline: all three services active, listeners and both agents |
+| [218b-hd010-tcp-baseline-redacted.webp](218b-hd010-tcp-baseline-redacted.webp) | WIN11-HELPDESK TCP/443 reachable; ICMP ping false |
+| [218c-hd010-root-trust-precheck.webp](218c-hd010-root-trust-precheck.webp) | No matching Wazuh Lab Root CA in CurrentUser or LocalMachine Root stores |
+| [218d-hd010-browser-trust-warning.webp](218d-hd010-browser-trust-warning.webp) | Browser privacy warning and Not secure status |
+| [218e-hd010-browser-certificate.webp](218e-hd010-browser-certificate.webp) | Dashboard leaf subject, issuer, validity and SHA-256 fingerprint |
+| [218f-hd010-requester-intake.webp](218f-hd010-requester-intake.webp) | Employee07 reported incident and business impact |
+| [218g-hd010-classification-redacted.webp](218g-hd010-classification-redacted.webp) | Classification, Security assignment, associated workstation and P3 deadline targets |
+| [218h-wazuh-certificate-config.webp](218h-wazuh-certificate-config.webp) | TLS enabled, configured certificate, issuer, dates, SHA-256 and IP SAN |
+| [218i-wazuh-certificate-verification.webp](218i-wazuh-certificate-verification.webp) | OpenSSL server-purpose/IP verification OK; explicit-CA curl returns 302 |
+| [218j-wazuh-public-ca-export-hash.webp](218j-wazuh-public-ca-export-hash.webp) | Public CA exported as DER certificate and hashed on Linux |
+| [218k-hd010-ca-transfer-hash-redacted.webp](218k-hd010-ca-transfer-hash-redacted.webp) | SCP public CA transfer and matching SHA-256 on Windows |
+| [218l-hd010-current-user-root-import.webp](218l-hd010-current-user-root-import.webp) | Certificate imported into CurrentUser Root and verified |
+| [218m-hd010-curl-revocation-diagnostic.webp](218m-hd010-curl-revocation-diagnostic.webp) | TCP/443 success; strict Schannel revocation failure; best-effort retest 302 |
+| [218n-hd010-trusted-dashboard-redacted.webp](218n-hd010-trusted-dashboard-redacted.webp) | Authenticated dashboard over HTTPS with browser padlock and two active agents |
+| [218o-wazuh-kernel-soft-lockup.webp](218o-wazuh-kernel-soft-lockup.webp) | Kernel watchdog reports CPU#0 stuck for 22 seconds; cause unresolved |
+| [218p-wazuh-final-health-cleanup-redacted.webp](218p-wazuh-final-health-cleanup-redacted.webp) | Later service/agent status active; temporary exported CA copy removed |
+| [218q-hd010-technician-followup.webp](218q-hd010-technician-followup.webp) | Security Analyst investigation and documented remediation |
+| [218r-hd010-ticket-solved.webp](218r-hd010-ticket-solved.webp) | Technician solution and Solved state |
+| [218s-hd010-requester-accepted.webp](218s-hd010-requester-accepted.webp) | Employee07 Self-Service acceptance |
+| [218t-hd010-ticket-closed.webp](218t-hd010-ticket-closed.webp) | Closed status, accepted solution and close date |
+| [218u-hd010-history-redacted.webp](218u-hd010-history-redacted.webp) | 18 audit entries showing separated actor transitions |
+
+21 selected captures. Redacted identifiable workstation names, local profile path and personal administrator identifiers; login page omitted as redundant with the authenticated HTTPS dashboard. Private lab IPs and public certificate metadata retained. The kernel stall is unresolved, not a counted incident. [Case study](../case-studies/HD-010-untrusted-tls-certificate.md).

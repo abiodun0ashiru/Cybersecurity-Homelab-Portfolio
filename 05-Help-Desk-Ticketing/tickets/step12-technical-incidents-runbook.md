@@ -1,6 +1,6 @@
-# Step 12 — Technical incident execution (through 12.7)
+# Step 12 — Technical incident execution (through 12.8)
 
-**Checkpoint: 2026-12-31.** Four controlled homelab incidents, one diagnostic case and one prior Wazuh availability incident with fresh recovery verification on WIN11-HELPDESK, managed in GLPI via separate fictional employee and technician accounts. Technical execution and ticket lifecycle are documented separately from the eight retrospective AD records and earlier configuration/workflow tests. GLPI history timestamps below are as displayed (timezone not independently verified); later screenshots are supplemental retests, not newly created tickets or backdated audit entries.
+**Checkpoint: 2026-12-31.** Five controlled homelab incidents, one diagnostic case and one prior Wazuh availability incident with fresh recovery verification on WIN11-HELPDESK, managed in GLPI via separate fictional employee and technician accounts. Technical execution and ticket lifecycle are documented separately from the eight retrospective AD records and earlier configuration/workflow tests. GLPI history timestamps below are as displayed (timezone not independently verified); later screenshots are supplemental retests, not newly created tickets or backdated audit entries.
 
 ## Step 12.1 — Baseline queue
 
@@ -14,8 +14,9 @@ The pre-execution queue showed 20 tickets, 11 assigned and nine closed (eight re
 | 12.5 | HD-007 Application Fails to Launch | 37 | Employee04 | L1 IT Service Desk / Help Desk Technician | Closed |
 | 12.6 | HD-008 Windows Update Failure | 38 | Employee05 | L1 IT Service Desk / Help Desk Technician | Closed |
 | 12.7 | HD-009 Wazuh Agent Disconnected | 39 | Employee06 | Security / Security Analyst | Closed |
+| 12.8 | HD-010 Untrusted TLS Certificate | 40 | Employee07 | Security / Security Analyst | Closed |
 
-All six are Medium-priority incidents linked to WIN11-HELPDESK; #34, #36, #37, #38 and #39 show P3 SLA assignment/deadlines. The technical tests were controlled, not production outages.
+All seven are Medium-priority incidents linked to WIN11-HELPDESK; #34, #36, #37, #38, #39 and #40 show P3 SLA assignment/deadlines. The technical tests were controlled, not production outages.
 
 ## HD-003 — Network connectivity failure
 
@@ -291,11 +292,27 @@ The 15:41 event occurred after the 15:13 reboot; this verifies fresh endpoint Ap
 | [217t](../screenshots/217t-hd009-ticket-closed.webp) | Closed status, solution and acceptance |
 | [217u](../screenshots/217u-hd009-history-redacted.webp) | 18 historical audit entries and role-separated transitions |
 
+## HD-010 — Untrusted TLS certificate
+
+**Step 12.8 · GLPI #40 · 2026-12-31 · Security > Certificate and TLS**
+
+- Reported browser privacy warning on WIN11-HELPDESK. Wazuh services and agents active; TCP/443 reachable despite ping failure. Both Windows root stores lacked the matching lab CA. Existing leaf certificate valid, correct IP SAN; OpenSSL server-purpose and IP verification OK with authorized CA.
+- Exported public CA as DER, transferred via SCP, matched Linux and Windows SHA-256 hashes and imported into CurrentUser Root. Browser opened trusted HTTPS and authenticated; dashboard displayed two active endpoints. Strict Windows curl returned CRYPT_E_NO_REVOCATION_CHECK; a one-command best-effort revocation retest returned HTTP 302, not evidence of full revocation validation. No server certificate replacement or private key transfer evidenced.
+- Technician submitted solution at 22:00:57; Employee07 approved and closed at 22:01:32 (GLPI displayed time). [Full case and all 21 captures](../case-studies/HD-010-untrusted-tls-certificate.md).
+
+![Before: browser trust warning](../screenshots/218d-hd010-browser-trust-warning.webp)
+
+![After: authenticated HTTPS and active endpoints](../screenshots/218n-hd010-trusted-dashboard-redacted.webp)
+
+![Closed GLPI ticket](../screenshots/218t-hd010-ticket-closed.webp)
+
+**Supplemental Wazuh kernel soft lockup:** watchdog reported CPU#0 stuck for 22 seconds. Subsequent service/agent check was healthy; cause, lasting remediation and recurrence are not established. [Standalone observation and future diagnostic plan](../../06-Linux-Administration/troubleshooting/wazuh-kernel-soft-lockup/README.md). Not a separate case or evidence of a cause for HD-009/HD-010.
+
 ## Checkpoint outcome and next gate
 
-- Six lab cases, all requester-approved and Closed; 14 of 18 planned cases now have GLPI records (eight retrospective, four controlled technical incidents, one diagnostic case without persistent fault reproduction, one Wazuh availability case). The Indexer timeout is nested within #39. Separate test #33 and unplanned Employee05 authentication recovery are not counted.
+- Seven lab cases, all requester-approved and Closed; 15 of 18 planned cases now have GLPI records (eight retrospective, five controlled technical incidents, one diagnostic case without persistent fault reproduction, one Wazuh availability case). The Indexer timeout is nested within #39. Separate test #33 and unplanned Employee05 authentication recovery are not counted.
 - Technical evidence, group/technician assignment, asset links, solutions, requester acceptance and audit trails documented.
 - Captures are dated as supplied; sensitive local identifiers are masked and redundant views omitted. No measured operating SLA compliance, production incident counts or throughput claimed.
-- Confirm current spooler state and proceed to Step 12.8; remaining scenarios, knowledge articles, security escalations and reporting are not complete.
+- Confirm current spooler state and proceed to Step 12.9 (HD-012 Suspicious Authentication Activity); remaining scenarios, knowledge articles, security escalations and reporting are not complete.
 
 [Back to project README](../README.md) · [Case register](README.md) · [Screenshot index](../screenshots/README.md) · [Validation register](../validation/project-validation.md)

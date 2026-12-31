@@ -220,3 +220,8 @@ Trusted HTTPS communication was established while preserving the original intern
 Certificate validation involves more than encryption. It also requires certificate chain trust, server identity verification, validity checks and appropriate certificate lifecycle management.
 
 [Previous: Network Configuration](02-network-configuration.md) | [Next: Windows Agent Installation](04-windows-agent-installation.md)
+
+
+## December 31 follow-up — HD-010 client certificate trust
+
+The affected WIN11-HELPDESK user lacked the authorized lab CA in both Windows root stores. Verified the existing dashboard leaf and IP SAN with OpenSSL; confirmed TCP/443 and HTTP 302 using explicit CA. Exported public CA as DER, matched source/destination SHA-256 and imported to CurrentUser Root. Trusted browser HTTPS and authenticated dashboard with two active agents verified. Strict Schannel curl reported CRYPT_E_NO_REVOCATION_CHECK; scoped best-effort retest returned HTTP 302. Revocation availability is not equivalent to verified revocation status. No new server certificate or private-key transfer evidenced. [Detailed incident, limitations, and screenshots](../../05-Help-Desk-Ticketing/case-studies/HD-010-untrusted-tls-certificate.md).

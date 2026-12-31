@@ -6,7 +6,8 @@ CompTIA Security+ certified IT support candidate with 3+ years of customer-facin
 
 ## Featured evidence
 
-- [GLPI technical incident walkthroughs — Steps 12.1–12.7](05-Help-Desk-Ticketing/tickets/step12-technical-incidents-runbook.md) — four controlled technical incidents, a Windows Update diagnostic case and HD-009 Wazuh monitoring recovery; requester-approved closure, post-reboot telemetry, and separate troubleshooting evidence.
+- [GLPI technical incident walkthroughs — Steps 12.1–12.8](05-Help-Desk-Ticketing/tickets/step12-technical-incidents-runbook.md) — five controlled technical incidents (including HD-010 TLS trust restoration), a Windows Update diagnostic case and HD-009 Wazuh monitoring recovery; seven requester-approved closures, post-reboot telemetry and separate troubleshooting evidence.
+- [HD-010 certificate trust recovery](05-Help-Desk-Ticketing/case-studies/HD-010-untrusted-tls-certificate.md) — Windows trust-store diagnosis, verified public CA transfer, OpenSSL validation and trusted HTTPS restoration. [Supplemental Linux kernel soft lockup finding](06-Linux-Administration/troubleshooting/wazuh-kernel-soft-lockup/README.md) (cause unresolved).
 - [GLPI historical case register and requester-approved closure test](05-Help-Desk-Ticketing/tickets/historical-incidents-runbook.md) — eight closed retrospective AD cases plus a separate role-separated technician solution and requester acceptance audit.
 - [GLPI asset inventory and ticket-to-asset association](05-Help-Desk-Ticketing/asset-management/asset-inventory-runbook.md) — six manually verified VMware assets, ownership and bidirectional ticket linkage.
 
@@ -31,8 +32,8 @@ CompTIA Security+ certified IT support candidate with 3+ years of customer-facin
 | [Networking and Diagnostics](02-Networking-and-Diagnostics/README.md) | VMware DHCP, DNS, routing and TCP recovery | Operational |
 | [Active Directory](03-Active-Directory/README.md) | Windows Server, AD DS, DNS and Group Policy | Complete |
 | [PowerShell Automation](04-PowerShell-Automation/README.md) | Read-only Windows inventory and diagnostics | Planned |
-| [Help Desk Ticketing & ITSM — Project 2](05-Help-Desk-Ticketing/README.md) | GLPI deployment and hardening, 7 groups, 13 fictional accounts, RBAC, 24 categories, 4 SLA tiers, 8 verified deadlines, 3 verified routing tests, controlled manual/automatic escalation, 6 registered assets, bidirectional ticket-to-asset linkage, 8 retrospective cases, a separate requester-approved closure test and 4 controlled technical incidents, 1 Windows Update diagnostic case, 1 Wazuh availability case with supplemental Indexer recovery, and separate Employee05 login recovery | In Progress — through Step 12.7 |
-| [Linux Administration](06-Linux-Administration/README.md) | systemd, journal and resource diagnostics | In Progress |
+| [Help Desk Ticketing & ITSM — Project 2](05-Help-Desk-Ticketing/README.md) | GLPI deployment and hardening, 7 groups, 13 fictional accounts, RBAC, 24 categories, 4 SLA tiers, 8 verified deadlines, 3 verified routing tests, controlled manual/automatic escalation, 6 registered assets, bidirectional ticket-to-asset linkage, 8 retrospective cases, a separate requester-approved closure test and 5 controlled technical incidents, 1 Windows Update diagnostic case, 1 Wazuh availability case with supplemental Indexer recovery, and separate Employee05 login recovery; 15/18 planned cases recorded | In Progress — through Step 12.8 |
+| [Linux Administration](06-Linux-Administration/README.md) | systemd, journal and resource diagnostics; kernel watchdog finding recorded | In Progress |
 | [Wazuh SIEM](07-Wazuh-SIEM/README.md) | Windows enrollment, TLS and service recovery | Operational |
 | [Threat Detection and Incident Response](08-Threat-Detection-and-Incident-Response/README.md) | Windows logon auditing and operational incident documentation | In Progress |
 | [Vulnerability Management](09-Vulnerability-Management/README.md) | Asset inventory, risk prioritization and patch validation | Planned |

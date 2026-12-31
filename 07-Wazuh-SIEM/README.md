@@ -10,7 +10,7 @@ Throughout the project, I implemented network segmentation, configured secure da
 
 ## Project Status
 
-**Windows endpoint enrollment verified. Wazuh services recovered after a later outage; reboot persistence and fresh Windows Application telemetry verified in HD-009.**
+**Windows endpoint enrollment verified. Wazuh services recovered after a later outage; reboot persistence and fresh Windows Application telemetry verified in HD-009; trusted client HTTPS restored in HD-010.**
 
 ## Objectives
 
@@ -123,3 +123,8 @@ Reboot and fresh Windows Application telemetry validation completed on December 
 
 
 [HD-009 service desk case and event correlation](../05-Help-Desk-Ticketing/case-studies/HD-009-wazuh-agent-disconnected.md) · [Additional Indexer startup timeout](../06-Linux-Administration/troubleshooting/wazuh-indexer-startup/README.md).
+
+
+## December 31 TLS trust validation and kernel observation
+
+[HD-010 case study](../05-Help-Desk-Ticketing/case-studies/HD-010-untrusted-tls-certificate.md): existing dashboard certificate verified against authorized lab root and correct IP; public CA transfer hash matched; imported only into affected Windows user's Root store. Trusted browser access and two active agents verified; Windows curl revocation availability limitation documented. [Supplemental kernel watchdog soft lockup](../06-Linux-Administration/troubleshooting/wazuh-kernel-soft-lockup/README.md) recorded separately with later active service/agent snapshot; root cause and permanent remediation unverified.
