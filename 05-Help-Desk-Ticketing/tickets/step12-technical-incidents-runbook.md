@@ -1,6 +1,6 @@
-# Step 12 — Technical incident execution (through 12.4)
+# Step 12 — Technical incident execution (through 12.5)
 
-**Checkpoint: 2026-12-30.** Three controlled homelab incidents on WIN11-HELPDESK, managed in GLPI via separate fictional employee and technician accounts. Technical execution and ticket lifecycle are documented separately from the eight retrospective AD records and earlier configuration/workflow tests. GLPI history timestamps below are as displayed (timezone not independently verified); later screenshots are supplemental retests, not newly created tickets or backdated audit entries.
+**Checkpoint: 2026-12-31.** Four controlled homelab incidents on WIN11-HELPDESK, managed in GLPI via separate fictional employee and technician accounts. Technical execution and ticket lifecycle are documented separately from the eight retrospective AD records and earlier configuration/workflow tests. GLPI history timestamps below are as displayed (timezone not independently verified); later screenshots are supplemental retests, not newly created tickets or backdated audit entries.
 
 ## Step 12.1 — Baseline queue
 
@@ -11,8 +11,9 @@ The pre-execution queue showed 20 tickets, 11 assigned and nine closed (eight re
 | 12.2 | HD-003 Network Connectivity Failure | 34 | Employee01 | L2 Infrastructure / Infrastructure Technician | Closed |
 | 12.3 | HD-005 Workstation Performance Degradation | 35 | Employee02 | L1 IT Service Desk / Help Desk Technician | Closed |
 | 12.4 | HD-006 Printer Not Responding | 36 | Employee03 | L1 IT Service Desk / Help Desk Technician | Closed |
+| 12.5 | HD-007 Application Fails to Launch | 37 | Employee04 | L1 IT Service Desk / Help Desk Technician | Closed |
 
-All three are Medium-priority incidents linked to WIN11-HELPDESK; #34 and #36 show P3 SLA assignment/deadlines. The technical tests were controlled, not production outages.
+All four are Medium-priority incidents linked to WIN11-HELPDESK; #34, #36 and #37 show P3 SLA assignment/deadlines. The technical tests were controlled, not production outages.
 
 ## HD-003 — Network connectivity failure
 
@@ -103,11 +104,57 @@ All three are Medium-priority incidents linked to WIN11-HELPDESK; #34 and #36 sh
 | [214h](../screenshots/214h-hd006-printing-error.webp) | 2026-12-30 | Notepad print dialog shows configuration error 0x800706ba; Print disabled. |
 | [214i](../screenshots/214i-hd006-audit-redacted.webp) | 2026-12-30 | 18 history entries from Dec 28; technician Solved, Employee03 Closed. |
 
+## HD-007 — Application fails to launch
+
+**Step 12.5 · GLPI #37 · 2026-12-31 · Windows Support > Application Failure**
+
+- **Reported symptom:** Employee04 could not launch Notepad using the designated desktop shortcut on WIN11-HELPDESK. The controlled fault was a dedicated `HD007-Notepad-Test.lnk` pointing to a nonexistent executable, not a damaged application.
+- **Classification and ownership:** Incident, Medium urgency/impact/priority, L1 - IT Service Desk / Help Desk Technician, asset WIN11-HELPDESK. Both P3 targets displayed: TTO 2027-01-01 08:21 and TTR 2027-01-05 12:21 (GLPI UI time). This confirms assignment, not independent SLA measurement.
+- **Diagnosis:** The Missing Shortcut dialog identified `HD007-Notepad-Missing.exe`. PowerShell used `WScript.Shell.CreateShortcut()` to inspect TargetPath; `Test-Path` returned False for the invalid target. `Get-Command notepad.exe` resolved the legitimate executable in System32; `Test-Path` returned True. Direct `Start-Process "$env:WINDIR\System32\notepad.exe"` opened Notepad, ruling out a general launch failure of the tested executable. The direct-launch screenshot retains previous HD-006 text; it is evidence of launch, not the new text-entry test.
+- **Remediation:** Set the test shortcut's TargetPath to `$env:WINDIR\System32\notepad.exe`, saved and re-read the shortcut, and confirmed `Test-Path` returned True. No application reinstall or system executable modification was needed.
+- **Functional validation:** The repaired shortcut was used to launch Notepad with HD-007 text-entry validation visible. The GLPI technician recorded the investigation as a follow-up and a separate solution; Employee04 accepted the solution. This is a controlled shortcut-related launch failure, not an application crash or production incident.
+
+![Missing Shortcut error](../screenshots/215a-hd007-application-launch-failure.webp)
+
+*User-facing symptom: the intentionally invalid test shortcut target cannot be located.*
+
+![Invalid target and legitimate executable validation](../screenshots/215c-hd007-shortcut-diagnostics.webp)
+
+*PowerShell isolates the missing shortcut target while verifying the real application path.*
+
+![Successful application recovery](../screenshots/215f-hd007-application-recovery.webp)
+
+*Notepad displays the HD-007 functional validation text after the shortcut repair.*
+
+**GLPI historical audit (UI date/time; timezone not independently verified):**
+
+| Time (Dec 31) | Actor | Event |
+| --- | --- | --- |
+| 15:21 | Employee04 | Incident created; L1 group association and Processing assignment recorded |
+| 15:23 | Administrator | Help Desk Technician and WIN11-HELPDESK associated |
+| 15:34 | Help Desk Technician | Investigation follow-up added |
+| 15:36 | Help Desk Technician | Solution added; Processing → Solved (resolution date 15:36:26) |
+| 15:37 | Employee04 | Solution accepted; Solved → Closed; closing date recorded |
+
+Opened 15:21:01; 18 audit entries displayed. Technician resolution and requester closure were role-separated. No production SLA compliance, throughput or measured operational recovery rate is claimed.
+
+| Evidence | Capture date | What it verifies |
+| --- | --- | --- |
+| [215a](../screenshots/215a-hd007-application-launch-failure.webp) | 2026-12-31 | Missing Shortcut dialog searches for the deliberately nonexistent HD007-Notepad-Missing.exe. |
+| [215b](../screenshots/215b-hd007-ticket-classification-redacted.webp) | 2026-12-31 | GLPI #37: Employee04, Incident, Windows Support > Application Failure, Medium/Medium/Medium, L1 / Help Desk Technician, WIN11-HELPDESK, P3 TTO/TTR. |
+| [215c](../screenshots/215c-hd007-shortcut-diagnostics.webp) | 2026-12-31 | PowerShell reads the shortcut target; Test-Path False for the invalid target, Get-Command resolves notepad.exe and Test-Path True for the legitimate executable. |
+| [215d](../screenshots/215d-hd007-direct-application-launch.webp) | 2026-12-31 | Start-Process launches Notepad directly; previous HD-006 test text is still displayed, confirming application launch rather than new text entry. |
+| [215e](../screenshots/215e-hd007-shortcut-restored.webp) | 2026-12-31 | WScript.Shell shortcut target corrected and saved; re-read TargetPath is C:\Windows\System32\notepad.exe and Test-Path True. |
+| [215f](../screenshots/215f-hd007-application-recovery.webp) | 2026-12-31 | Notepad displays HD-007 validation text with repaired test shortcut selected and PowerShell verification in background. |
+| [215g](../screenshots/215g-hd007-technician-solved.webp) | 2026-12-31 | Technician follow-up and distinct solution, status Solved and recorded resolution date. |
+| [215h](../screenshots/215h-hd007-requester-accepted.webp) | 2026-12-31 | Employee04 acceptance of technician solution, requester response and Closed status. |
+| [215i](../screenshots/215i-hd007-historical-audit-redacted.webp) | 2026-12-31 | 18 audit events showing creation, L1 assignment, technician/asset association, follow-up, solution, Solved and requester Closed. |
+
 ## Checkpoint outcome and next gate
 
-- Three newly executed controlled incidents, all requester-approved and Closed; 11 of 18 planned cases now have GLPI records (eight retrospective, three controlled technical incidents). Separate test #33 is not counted.
+- Four newly executed controlled incidents, all requester-approved and Closed; 12 of 18 planned cases now have GLPI records (eight retrospective, four controlled technical incidents). Separate test #33 is not counted.
 - Technical evidence, group/technician assignment, asset links, solutions, requester acceptance and audit trails documented.
 - Captures are dated as supplied; sensitive local identifiers are masked and redundant views omitted. No measured operating SLA compliance, production incident counts or throughput claimed.
-- Confirm current spooler state and proceed to the next Step 12 scenario; remaining scenarios, knowledge articles, security escalations and reporting are not complete.
+- Confirm current spooler state and proceed to Step 12.6 (HD-008 Windows Update failure); remaining scenarios, knowledge articles, security escalations and reporting are not complete.
 
 [Back to project README](../README.md) · [Case register](README.md) · [Screenshot index](../screenshots/README.md) · [Validation register](../validation/project-validation.md)

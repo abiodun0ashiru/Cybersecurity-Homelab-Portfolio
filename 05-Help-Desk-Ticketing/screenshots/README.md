@@ -311,11 +311,11 @@ These authentic captures support VM provisioning, OS installation, verified pack
 | GLPI dashboard without demonstration data | Actual lab baseline, portal reachable from Windows 11 | Captured (44) |
 | Department groups | Fictional HR/Finance/Sales/Operations groups | Captured (128, 130, 140a–g) |
 | Technician roles | Profile and permissions, no secret values | Captured (132–139, 144a–b); shared Technician profile |
-| Ticket submission | End-user creates fictional issue | Controlled RBAC test captured (147); technical incidents #34–36 documented (212–214) |
+| Ticket submission | End-user creates fictional issue | Controlled RBAC test captured (147); technical incidents #34–37 documented (212–215) |
 | Ticket assignment and SLA | Priority, technician, deadlines | RBAC assignment captured (149a–b); SLA pairs and deadlines verified (165a–168b) |
 | Category routing and escalation | Assigned group and handoff/escalation evidence | Captured (169–186); controlled tests only |
-| [Technician investigation](210c-closure-technician-investigation.webp) | Diagnostic update and associated asset | Captured — controlled information request; technical investigations also captured (212–214) |
-| [Requester approval and closure](210f-closure-requester-accepted.webp) | User acceptance and closure audit | Captured — controlled lifecycle; technical case acceptance and audits captured (212–214) |
+| [Technician investigation](210c-closure-technician-investigation.webp) | Diagnostic update and associated asset | Captured — controlled information request; technical investigations also captured (212–215) |
+| [Requester approval and closure](210f-closure-requester-accepted.webp) | User acceptance and closure audit | Captured — controlled lifecycle; technical case acceptance and audits captured (212–215) |
 | `10-knowledge-base.png` | Published troubleshooting guidance | Not captured |
 | [Completed computer inventory](196-glpi-completed-asset-inventory.webp) | Six registered assets, [ticket association](197-glpi-ticket-asset-association-redacted.webp) and [reverse link](198-glpi-asset-linked-ticket-history-redacted.webp) | Captured |
 | `12-wazuh-glpi-escalation.png` | Wazuh evidence manually linked to GLPI ticket | Not captured |
@@ -330,7 +330,7 @@ These authentic captures support VM provisioning, OS installation, verified pack
 - Retain the authentic date and state of each exercise; mark later documentation as retrospective.
 
 
-## Step 12 — technical incident evidence (through 12.4)
+## Step 12 — technical incident evidence (through 12.5)
 
 [Case walkthrough](../tickets/step12-technical-incidents-runbook.md). Capture dates reflect original filenames, not necessarily GLPI UI dates. Sensitive identifiers masked; redundant screenshots omitted. Original closures and supplemental retests remain distinct.
 
@@ -363,3 +363,12 @@ These authentic captures support VM provisioning, OS installation, verified pack
 | [214g](214g-hd006-spooler-stopped.webp) | 2026-12-30 | Supplemental test: service Running, then Stopped. |
 | [214h](214h-hd006-printing-error.webp) | 2026-12-30 | Notepad print dialog shows configuration error 0x800706ba; Print disabled. |
 | [214i](214i-hd006-audit-redacted.webp) | 2026-12-30 | 18 history entries from Dec 28; technician Solved, Employee03 Closed. |
+| [215a](215a-hd007-application-launch-failure.webp) | 2026-12-31 | Missing Shortcut dialog searches for the deliberately nonexistent HD007-Notepad-Missing.exe. |
+| [215b](215b-hd007-ticket-classification-redacted.webp) | 2026-12-31 | GLPI #37: Employee04, Incident, Windows Support > Application Failure, Medium/Medium/Medium, L1 / Help Desk Technician, WIN11-HELPDESK, P3 TTO/TTR. |
+| [215c](215c-hd007-shortcut-diagnostics.webp) | 2026-12-31 | PowerShell reads the shortcut target; Test-Path False for the invalid target, Get-Command resolves notepad.exe and Test-Path True for the legitimate executable. |
+| [215d](215d-hd007-direct-application-launch.webp) | 2026-12-31 | Start-Process launches Notepad directly; previous HD-006 test text is still displayed, confirming application launch rather than new text entry. |
+| [215e](215e-hd007-shortcut-restored.webp) | 2026-12-31 | WScript.Shell shortcut target corrected and saved; re-read TargetPath is C:\Windows\System32\notepad.exe and Test-Path True. |
+| [215f](215f-hd007-application-recovery.webp) | 2026-12-31 | Notepad displays HD-007 validation text with repaired test shortcut selected and PowerShell verification in background. |
+| [215g](215g-hd007-technician-solved.webp) | 2026-12-31 | Technician follow-up and distinct solution, status Solved and recorded resolution date. |
+| [215h](215h-hd007-requester-accepted.webp) | 2026-12-31 | Employee04 acceptance of technician solution, requester response and Closed status. |
+| [215i](215i-hd007-historical-audit-redacted.webp) | 2026-12-31 | 18 audit events showing creation, L1 assignment, technician/asset association, follow-up, solution, Solved and requester Closed. |

@@ -8,8 +8,8 @@
 | Departments | 4+ | 4 verified |
 | Technicians | 2+ | 3 fictional support accounts verified |
 | Employees | 10 | 10 fictional employees verified |
-| Documented GLPI tickets | 18 | 11 recorded (8 retrospective + 3 controlled technical incidents); no production cases |
-| Resolutions with technical proof | 15+ | 8 prior technical outcomes linked; 3 controlled technical incident outcomes documented; no production resolutions |
+| Documented GLPI tickets | 18 | 12 recorded (8 retrospective + 4 controlled technical incidents); no production cases |
+| Resolutions with technical proof | 15+ | 8 prior technical outcomes linked; 4 controlled technical incident outcomes documented; no production resolutions |
 | Published GLPI knowledge articles | 10 | 0 verified |
 | Service-level tiers | 4 | 4 configured; 8/8 deadline calculations verified in controlled tests |
 | Assets registered in GLPI | 5+ | 6 verified — 3 servers, 3 workstations |
@@ -20,13 +20,13 @@
 
 ## Source distinction
 
-Exclude RBAC ticket #2, initial SLA tests #8–11, and retests #12–15, routing tests #16–18, manual handoff #19, accelerated breach test #21, asset association test #22, eight retrospective cases #24–26, #28–32, controlled closure test #33, and controlled technical incidents #34–36 from all operational throughput, resolution and SLA measures. [SLA configuration evidence](../deployment/sla-configuration-runbook.md) verifies only calculated targets. Assignment is distinct from a human response; no compliance percentage is claimed.
+Exclude RBAC ticket #2, initial SLA tests #8–11, and retests #12–15, routing tests #16–18, manual handoff #19, accelerated breach test #21, asset association test #22, eight retrospective cases #24–26, #28–32, controlled closure test #33, and controlled technical incidents #34–37 from all operational throughput, resolution and SLA measures. [SLA configuration evidence](../deployment/sla-configuration-runbook.md) verifies only calculated targets. Assignment is distinct from a human response; no compliance percentage is claimed.
 
 Previous AD troubleshooting case files demonstrate **prior lab technical activity**. Eight were entered into GLPI retrospectively on December 27, 2026; the original work occurred on December 16. Their GLPI timestamps measure later documentation, not historical service performance. Consequently historical exercises must not be used to fabricate throughput or SLA achievement.
 
 Once live cases exist, report: period and timezone, included/excluded tickets, resolved vs. opened counts, severity distribution, response/resolve distributions, breach count, escalation rate and supporting GLPI export/screenshots.
 
-[Historical case and closure evidence](../tickets/historical-incidents-runbook.md). Eleven of 18 planned scenarios have GLPI records (eight retrospective and three controlled technical incidents). Ticket #33 verifies workflow only; neither it nor retrospective cases contribute to operating throughput, technical resolution counts or SLA compliance.
+[Historical case and closure evidence](../tickets/historical-incidents-runbook.md). Twelve of 18 planned scenarios have GLPI records (eight retrospective and four controlled technical incidents). Ticket #33 verifies workflow only; neither it nor retrospective cases contribute to operating throughput, technical resolution counts or SLA compliance.
 
 
-[Step 12.1–12.4 technical incident evidence](../tickets/step12-technical-incidents-runbook.md): three requester-approved Closed tickets (#34–36); supplemental diagnostic retests are not new incidents. No operational rates are calculated.
+[Step 12.1–12.5 technical incident evidence](../tickets/step12-technical-incidents-runbook.md): four requester-approved Closed tickets (#34–37); supplemental diagnostic retests are not new incidents. No operational rates are calculated.

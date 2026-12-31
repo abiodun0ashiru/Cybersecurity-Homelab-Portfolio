@@ -1,6 +1,6 @@
 # Project 2 — Ticket register
 
-**Register status:** Eleven of 18 planned cases are Closed in GLPI: eight retrospective and three newly executed controlled technical incidents; remaining scenarios are planned. Target IDs (HD-xxx) are distinct from GLPI IDs. Separate controlled tests are not operational incidents or SLA evidence.
+**Register status:** Twelve of 18 planned cases are Closed in GLPI: eight retrospective and four newly executed controlled technical incidents; remaining scenarios are planned. Target IDs (HD-xxx) are distinct from GLPI IDs. Separate controlled tests are not operational incidents or SLA evidence.
 
 | Target ID | Planned scenario | Legacy evidence | GLPI status |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@
 | HD-004 | Shared folder access denied | [Documented case](HD-004-finance-share-access.md) | [#26](../screenshots/202-hd004-finance-access-closed-redacted.webp) — Closed (retrospective) |
 | HD-005 | Slow workstation | [Step 12 case](step12-technical-incidents-runbook.md#hd-005--workstation-performance-degradation) | [#35](../screenshots/213b-hd005-requester-accepted.webp) — Closed (controlled technical incident) |
 | HD-006 | Printer not responding | [Step 12 case](step12-technical-incidents-runbook.md#hd-006--printer-not-responding) | [#36](../screenshots/214d-hd006-requester-accepted.webp) — Closed (controlled technical incident) |
-| HD-007 | Application fails to launch | — | Not created / unverified |
+| HD-007 | Application fails to launch | [Step 12 case](step12-technical-incidents-runbook.md#hd-007--application-fails-to-launch) | [#37](../screenshots/215h-hd007-requester-accepted.webp) — Closed (controlled technical incident) |
 | HD-008 | Windows Update failure | — | Not created / unverified |
 | HD-009 | Wazuh agent disconnected | [Legacy HD-009 case](../case-studies/HD-009-wazuh-agent-disconnected.md) (closure pending) | Not created / unverified |
 | HD-010 | Untrusted TLS certificate | [Wazuh TLS notes](../../07-Wazuh-SIEM/README.md) (related) | Not created / unverified |
@@ -82,6 +82,6 @@ The initial attempts (#8–11) did not demonstrate correct classification/automa
 [Technician solution (Solved)](../screenshots/210d-closure-technician-solved.webp) · [Requester acceptance](../screenshots/210f-closure-requester-accepted.webp) · [Role-separated audit](../screenshots/210g-closure-role-separated-audit-redacted.webp). Not an operational technical incident; excluded from performance measures.
 
 
-## Step 12 technical incidents (through 12.4)
+## Step 12 technical incidents (through 12.5)
 
-[Diagnostic walkthrough and evidence](step12-technical-incidents-runbook.md) covers #34–36, separate technician solutions and requester approvals, and later retests. All three are controlled lab incidents, excluded from production performance measures.
+[Diagnostic walkthrough and evidence](step12-technical-incidents-runbook.md) covers #34–37, separate technician solutions and requester approvals, and later retests. All four are controlled lab incidents, excluded from production performance measures.
