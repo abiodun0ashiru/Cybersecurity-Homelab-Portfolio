@@ -1,6 +1,6 @@
-# Step 12 — Technical incident execution (through 12.5)
+# Step 12 — Technical incident execution (through 12.6)
 
-**Checkpoint: 2026-12-31.** Four controlled homelab incidents on WIN11-HELPDESK, managed in GLPI via separate fictional employee and technician accounts. Technical execution and ticket lifecycle are documented separately from the eight retrospective AD records and earlier configuration/workflow tests. GLPI history timestamps below are as displayed (timezone not independently verified); later screenshots are supplemental retests, not newly created tickets or backdated audit entries.
+**Checkpoint: 2026-12-31.** Four controlled homelab incidents and one diagnostic case on WIN11-HELPDESK, managed in GLPI via separate fictional employee and technician accounts. Technical execution and ticket lifecycle are documented separately from the eight retrospective AD records and earlier configuration/workflow tests. GLPI history timestamps below are as displayed (timezone not independently verified); later screenshots are supplemental retests, not newly created tickets or backdated audit entries.
 
 ## Step 12.1 — Baseline queue
 
@@ -12,8 +12,9 @@ The pre-execution queue showed 20 tickets, 11 assigned and nine closed (eight re
 | 12.3 | HD-005 Workstation Performance Degradation | 35 | Employee02 | L1 IT Service Desk / Help Desk Technician | Closed |
 | 12.4 | HD-006 Printer Not Responding | 36 | Employee03 | L1 IT Service Desk / Help Desk Technician | Closed |
 | 12.5 | HD-007 Application Fails to Launch | 37 | Employee04 | L1 IT Service Desk / Help Desk Technician | Closed |
+| 12.6 | HD-008 Windows Update Failure | 38 | Employee05 | L1 IT Service Desk / Help Desk Technician | Closed |
 
-All four are Medium-priority incidents linked to WIN11-HELPDESK; #34, #36 and #37 show P3 SLA assignment/deadlines. The technical tests were controlled, not production outages.
+All five are Medium-priority incidents linked to WIN11-HELPDESK; #34, #36, #37 and #38 show P3 SLA assignment/deadlines. The technical tests were controlled, not production outages.
 
 ## HD-003 — Network connectivity failure
 
@@ -150,11 +151,72 @@ Opened 15:21:01; 18 audit entries displayed. Technician resolution and requester
 | [215h](../screenshots/215h-hd007-requester-accepted.webp) | 2026-12-31 | Employee04 acceptance of technician solution, requester response and Closed status. |
 | [215i](../screenshots/215i-hd007-historical-audit-redacted.webp) | 2026-12-31 | 18 audit events showing creation, L1 assignment, technician/asset association, follow-up, solution, Solved and requester Closed. |
 
+## HD-008 — Windows Update failure
+
+**Step 12.6 · GLPI #38 · 2026-12-31 · Windows Support > Windows Update**
+
+- **Intake:** Employee05 reported a potential Windows Update functionality issue and requested verification. Medium urgency, impact and priority; L1 IT Service Desk and Help Desk Technician, WIN11-HELPDESK, P3 TTO/TTR.
+- **Baseline and diagnostics:** PowerShell Windows Update Agent search (`Microsoft.Update.Session`, online software update search for uninstalled updates) returned ResultCode 2 and zero available updates. `Get-Service wuauserv` and `sc.exe qc wuauserv` confirmed Running / Manual (DEMAND_START). 
+- **Controlled interruption:** A bounded try/finally test confirmed wuauserv Stopped / Disabled before the scan. The scan returned ResultCode 2, zero updates; immediately after it, the service was Running / Manual, before explicit restoration. The recovery mechanism was not established. Finally restored the original Manual startup configuration and confirmed Running. A persistent scan failure could not be reproduced; no further corrective action was required.
+- **Validation:** The supplemental independent scan showed wuauserv Running / Manual, BITS Stopped / Manual, CryptSvc and UsoSvc Running / Automatic; ResultCode 2 and one available update. The earlier ticket solution correctly records zero updates at the earlier scan; the later result confirms detection still functions. No download, installation or patch compliance was verified.
+- **Closure:** Technician documented the diagnostic result as a solution, Employee05 accepted and GLPI recorded Closed. No separate technician investigation follow-up is evidenced; the solution contains the investigation outcome. 
+
+![Controlled service interruption and restoration](../screenshots/216c-hd008-interruption-and-recovery.webp)
+*Stopped/Disabled before scan; successful scan and restoration verified.*
+
+![Final successful update scan](../screenshots/216f-hd008-update-scan-recovery.webp)
+*ResultCode 2; one available update detected on later retest.*
+
+![Closed ticket and accepted solution](../screenshots/216g-hd008-ticket-closed.webp)
+*Role-separated solution and requester acceptance.*
+
+| Time (Dec 31, as displayed in GLPI) | Actor | Event |
+| --- | --- | --- |
+| 18:35 | Employee05 | Created #38, L1 assignment and Processing recorded (opened 18:35:02) |
+| 18:36 | Administrator | Technician and WIN11-HELPDESK associated |
+| 18:39 | Help Desk Technician | Solution added; Processing → Solved (18:39:17) |
+| 18:40 | Employee05 | Acceptance follow-up and Solved → Closed (18:40:01) |
+
+17 audit entries visible; timezone not independently verified. The troubleshooting and supplemental scan precede/follow ticket documentation respectively; ticket timestamps are not technical elapsed work or production SLA evidence.
+
+| Evidence | Capture date | What it verifies |
+| --- | --- | --- |
+| [216a](../screenshots/216a-hd008-baseline-scan.webp) | 2026-12-31 | Successful baseline scan: ResultCode 2, zero available updates. |
+| [216b](../screenshots/216b-hd008-service-configuration.webp) | 2026-12-31 | Windows Update service Running/Manual; sc.exe confirms DEMAND_START. |
+| [216c](../screenshots/216c-hd008-interruption-and-recovery.webp) | 2026-12-31 | Controlled interruption: Stopped/Disabled before scan, successful result 2/0, Running/Manual after scan and after explicit restoration. |
+| [216d](../screenshots/216d-hd008-classification-redacted.webp) | 2026-12-31 | Ticket #38, Employee05, Windows Update category, medium priority/urgency/impact, L1 and technician, asset and P3 TTO/TTR. |
+| [216e](../screenshots/216e-hd008-requester-accepted.webp) | 2026-12-31 | Employee05 accepts technician solution and confirms scanning functionality. |
+| [216f](../screenshots/216f-hd008-update-scan-recovery.webp) | 2026-12-31 | Final independent scan: Windows Update Running/Manual, BITS Stopped/Manual, CryptSvc and UsoSvc Running/Automatic; ResultCode 2, one available update. |
+| [216g](../screenshots/216g-hd008-ticket-closed.webp) | 2026-12-31 | Technician view: solution accepted, Closed, opening/resolution/closing dates. |
+| [216h](../screenshots/216h-hd008-historical-audit-redacted.webp) | 2026-12-31 | 17 audit entries: creation, L1 and technician assignment, workstation association, Solved and requester Closed. |
+
+## Additional troubleshooting — Employee05 authentication recovery
+
+During preparation for HD-008, the Employee05 login returned a generic unexpected error. The Super-Admin verified exactly one Self-Service authorization for Employee05 (ID 12) in Root Entity. On GLPI01, the existing SSH session was used to inspect `sudo tail -n 40 /var/www/glpi/files/_log/php-errors.log`. The log showed a PHP TypeError: `Auth::passwordIsOutdated()` expected a string hash but received null, with `connection_db`, `validateLogin` and `login` in the stack. This supports a local credential-state diagnosis, not an authorization failure; the stored hash and reason for the null value were not independently verified.
+
+A local password reset was advised and the subsequent fresh Edge InPrivate session successfully loaded the Self-Service dashboard; the expanded profile explicitly identified 05 Employee and Root Entity. The successful login and subsequent #38 submission/acceptance verify restored access under the intended role. The exact corrective action was not captured or independently confirmed, so do not attribute recovery definitively to the reset. No password or hash is published. This is an unplanned lab troubleshooting case, not an additional planned ticket or a production incident.
+
+![Employee05 login error](../screenshots/216x1-employee05-login-error.webp)
+*Initial unexpected error.*
+
+![PHP authentication exception](../screenshots/216x3-employee05-php-authentication-error-redacted.webp)
+*Server-side evidence; privileged SSH identity masked.*
+
+![Employee05 Self-Service login restored](../screenshots/216x4-employee05-successful-login-validation.webp)
+*Identity and intended role verified in the fresh session.*
+
+| Evidence | Capture date | What it verifies |
+| --- | --- | --- |
+| [216x1](../screenshots/216x1-employee05-login-error.webp) | 2026-12-31 | Generic unexpected GLPI login error. |
+| [216x2](../screenshots/216x2-employee05-self-service-authorization.webp) | 2026-12-31 | Employee05 ID 12 has one Self-Service authorization in Root Entity. |
+| [216x3](../screenshots/216x3-employee05-php-authentication-error-redacted.webp) | 2026-12-31 | GLPI PHP log shows null argument to Auth::passwordIsOutdated() in database authentication path. |
+| [216x4](../screenshots/216x4-employee05-successful-login-validation.webp) | 2026-12-31 | Fresh InPrivate session, expanded profile identifies 05 Employee, Self-Service / Root Entity. |
+
 ## Checkpoint outcome and next gate
 
-- Four newly executed controlled incidents, all requester-approved and Closed; 12 of 18 planned cases now have GLPI records (eight retrospective, four controlled technical incidents). Separate test #33 is not counted.
+- Five controlled cases, all requester-approved and Closed; 13 of 18 planned cases now have GLPI records (eight retrospective, four controlled technical incidents, one diagnostic case without persistent fault reproduction). Separate test #33 and unplanned Employee05 authentication recovery are not counted.
 - Technical evidence, group/technician assignment, asset links, solutions, requester acceptance and audit trails documented.
 - Captures are dated as supplied; sensitive local identifiers are masked and redundant views omitted. No measured operating SLA compliance, production incident counts or throughput claimed.
-- Confirm current spooler state and proceed to Step 12.6 (HD-008 Windows Update failure); remaining scenarios, knowledge articles, security escalations and reporting are not complete.
+- Confirm current spooler state and proceed to Step 12.7; remaining scenarios, knowledge articles, security escalations and reporting are not complete.
 
 [Back to project README](../README.md) · [Case register](README.md) · [Screenshot index](../screenshots/README.md) · [Validation register](../validation/project-validation.md)

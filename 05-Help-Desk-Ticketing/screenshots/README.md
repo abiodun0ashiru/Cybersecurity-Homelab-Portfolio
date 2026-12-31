@@ -311,7 +311,7 @@ These authentic captures support VM provisioning, OS installation, verified pack
 | GLPI dashboard without demonstration data | Actual lab baseline, portal reachable from Windows 11 | Captured (44) |
 | Department groups | Fictional HR/Finance/Sales/Operations groups | Captured (128, 130, 140a–g) |
 | Technician roles | Profile and permissions, no secret values | Captured (132–139, 144a–b); shared Technician profile |
-| Ticket submission | End-user creates fictional issue | Controlled RBAC test captured (147); technical incidents #34–37 documented (212–215) |
+| Ticket submission | End-user creates fictional issue | Controlled RBAC test captured (147); technical cases #34–38 documented (212–216) |
 | Ticket assignment and SLA | Priority, technician, deadlines | RBAC assignment captured (149a–b); SLA pairs and deadlines verified (165a–168b) |
 | Category routing and escalation | Assigned group and handoff/escalation evidence | Captured (169–186); controlled tests only |
 | [Technician investigation](210c-closure-technician-investigation.webp) | Diagnostic update and associated asset | Captured — controlled information request; technical investigations also captured (212–215) |
@@ -330,7 +330,7 @@ These authentic captures support VM provisioning, OS installation, verified pack
 - Retain the authentic date and state of each exercise; mark later documentation as retrospective.
 
 
-## Step 12 — technical incident evidence (through 12.5)
+## Step 12 — technical incident evidence (through 12.6)
 
 [Case walkthrough](../tickets/step12-technical-incidents-runbook.md). Capture dates reflect original filenames, not necessarily GLPI UI dates. Sensitive identifiers masked; redundant screenshots omitted. Original closures and supplemental retests remain distinct.
 
@@ -372,3 +372,15 @@ These authentic captures support VM provisioning, OS installation, verified pack
 | [215g](215g-hd007-technician-solved.webp) | 2026-12-31 | Technician follow-up and distinct solution, status Solved and recorded resolution date. |
 | [215h](215h-hd007-requester-accepted.webp) | 2026-12-31 | Employee04 acceptance of technician solution, requester response and Closed status. |
 | [215i](215i-hd007-historical-audit-redacted.webp) | 2026-12-31 | 18 audit events showing creation, L1 assignment, technician/asset association, follow-up, solution, Solved and requester Closed. |
+| [216a](216a-hd008-baseline-scan.webp) | 2026-12-31 | Successful baseline scan: ResultCode 2, zero available updates. |
+| [216b](216b-hd008-service-configuration.webp) | 2026-12-31 | Windows Update service Running/Manual; sc.exe confirms DEMAND_START. |
+| [216c](216c-hd008-interruption-and-recovery.webp) | 2026-12-31 | Controlled interruption: Stopped/Disabled before scan, successful result 2/0, Running/Manual after scan and after explicit restoration. |
+| [216d](216d-hd008-classification-redacted.webp) | 2026-12-31 | Ticket #38, Employee05, Windows Update category, medium priority/urgency/impact, L1 and technician, asset and P3 TTO/TTR. |
+| [216e](216e-hd008-requester-accepted.webp) | 2026-12-31 | Employee05 accepts technician solution and confirms scanning functionality. |
+| [216f](216f-hd008-update-scan-recovery.webp) | 2026-12-31 | Final independent scan: Windows Update Running/Manual, BITS Stopped/Manual, CryptSvc and UsoSvc Running/Automatic; ResultCode 2, one available update. |
+| [216g](216g-hd008-ticket-closed.webp) | 2026-12-31 | Technician view: solution accepted, Closed, opening/resolution/closing dates. |
+| [216h](216h-hd008-historical-audit-redacted.webp) | 2026-12-31 | 17 audit entries: creation, L1 and technician assignment, workstation association, Solved and requester Closed. |
+| [216x1](216x1-employee05-login-error.webp) | 2026-12-31 | Generic unexpected GLPI login error. |
+| [216x2](216x2-employee05-self-service-authorization.webp) | 2026-12-31 | Employee05 ID 12 has one Self-Service authorization in Root Entity. |
+| [216x3](216x3-employee05-php-authentication-error-redacted.webp) | 2026-12-31 | GLPI PHP log shows null argument to Auth::passwordIsOutdated() in database authentication path. |
+| [216x4](216x4-employee05-successful-login-validation.webp) | 2026-12-31 | Fresh InPrivate session, expanded profile identifies 05 Employee, Self-Service / Root Entity. |

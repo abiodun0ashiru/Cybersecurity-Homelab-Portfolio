@@ -77,6 +77,10 @@ The direct access comparison is particularly valuable because both employee01 an
 
 The null hash error supports a credential-state diagnosis; the stored database value was not independently queried, so the underlying reason for the null hash remains unverified. No passwords or hash values are published.
 
+## Supplemental authentication recovery — 2026-12-31
+
+Employee05 encountered the same null-hash argument exception pattern during Step 12.6; [authorization, log and successful Self-Service login evidence](../tickets/step12-technical-incidents-runbook.md#additional-troubleshooting--employee05-authentication-recovery) is documented separately. Exact remediation not independently confirmed; no broader RBAC guarantee or LDAP integration claimed.
+
 ## Acceptance and next gate
 
 The provisioning and RBAC checkpoint is complete for the tested controls. RBAC-TEST-01 (GLPI ID 2) is a controlled access test, not an incident-resolution case or an SLA performance record. Its observed status is Processing (assigned), not solved/closed. The original 18 planned operational scenarios, 15 verified resolutions, SLA definitions, inventory, escalations, knowledge base and reporting remain separate deliverables.
