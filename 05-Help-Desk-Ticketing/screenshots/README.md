@@ -311,7 +311,7 @@ These authentic captures support VM provisioning, OS installation, verified pack
 | GLPI dashboard without demonstration data | Actual lab baseline, portal reachable from Windows 11 | Captured (44) |
 | Department groups | Fictional HR/Finance/Sales/Operations groups | Captured (128, 130, 140a–g) |
 | Technician roles | Profile and permissions, no secret values | Captured (132–139, 144a–b); shared Technician profile |
-| Ticket submission | End-user creates fictional issue | Controlled RBAC test captured (147); technical cases #34–38 documented (212–216) |
+| Ticket submission | End-user creates fictional issue | Controlled RBAC test captured (147); technical cases #34–39 documented (212–217) |
 | Ticket assignment and SLA | Priority, technician, deadlines | RBAC assignment captured (149a–b); SLA pairs and deadlines verified (165a–168b) |
 | Category routing and escalation | Assigned group and handoff/escalation evidence | Captured (169–186); controlled tests only |
 | [Technician investigation](210c-closure-technician-investigation.webp) | Diagnostic update and associated asset | Captured — controlled information request; technical investigations also captured (212–215) |
@@ -330,7 +330,7 @@ These authentic captures support VM provisioning, OS installation, verified pack
 - Retain the authentic date and state of each exercise; mark later documentation as retrospective.
 
 
-## Step 12 — technical incident evidence (through 12.6)
+## Step 12 — technical incident evidence (through 12.7)
 
 [Case walkthrough](../tickets/step12-technical-incidents-runbook.md). Capture dates reflect original filenames, not necessarily GLPI UI dates. Sensitive identifiers masked; redundant screenshots omitted. Original closures and supplemental retests remain distinct.
 
@@ -384,3 +384,32 @@ These authentic captures support VM provisioning, OS installation, verified pack
 | [216x2](216x2-employee05-self-service-authorization.webp) | 2026-12-31 | Employee05 ID 12 has one Self-Service authorization in Root Entity. |
 | [216x3](216x3-employee05-php-authentication-error-redacted.webp) | 2026-12-31 | GLPI PHP log shows null argument to Auth::passwordIsOutdated() in database authentication path. |
 | [216x4](216x4-employee05-successful-login-validation.webp) | 2026-12-31 | Fresh InPrivate session, expanded profile identifies 05 Employee, Self-Service / Root Entity. |
+
+
+## Step 12.7 — HD-009 and supplemental Indexer recovery
+
+| Capture | Evidence |
+| --- | --- |
+| [217a-hd009-agent-connectivity.webp](217a-hd009-agent-connectivity.webp) | Windows agent service and TCP connectivity baseline |
+| [217b-hd009-agent-log-reconnection.webp](217b-hd009-agent-log-reconnection.webp) | Historical connection errors followed by successful reconnection |
+| [217c-indexer-startup-timeout.webp](217c-indexer-startup-timeout.webp) | Indexer failed with systemd timeout |
+| [217d-indexer-journal.webp](217d-indexer-journal.webp) | Indexer journal diagnostics and Java warnings |
+| [217e-indexer-resource-diagnostics.webp](217e-indexer-resource-diagnostics.webp) | Memory, filesystem capacity and current-boot kernel OOM search |
+| [217f-indexer-systemd-override.webp](217f-indexer-systemd-override.webp) | Vendor 180-second timeout and persistent 300-second drop-in |
+| [217g-indexer-startup-success.webp](217g-indexer-startup-success.webp) | Effective five-minute startup timeout, success and running state |
+| [217h-wazuh-services-agents-redacted.webp](217h-wazuh-services-agents-redacted.webp) | All three services, listeners and active agents after recovery |
+| [217i-hd009-intake-redacted.webp](217i-hd009-intake-redacted.webp) | Ticket #39 classification, asset, assignment and P3 deadlines |
+| [217j-wazuh-post-reboot-services-redacted.webp](217j-wazuh-post-reboot-services-redacted.webp) | Post-reboot manager/indexer effective timeout, listeners, active agents and RAM |
+| [217k-hd009-windows-agent-audit-redacted.webp](217k-hd009-windows-agent-audit-redacted.webp) | Windows agent Running/Automatic; logon audit; failed runas password prompt |
+| [217l-wazuh-reboot-verification.webp](217l-wazuh-reboot-verification.webp) | Boot timestamp, uptime and three active services |
+| [217m-hd009-failed-logon-test.webp](217m-hd009-failed-logon-test.webp) | No local Security 4625 events following attempted test |
+| [217n-wazuh-endpoints-redacted.webp](217n-wazuh-endpoints-redacted.webp) | Dashboard shows two active Windows endpoints and zero disconnected |
+| [217o-hd009-wazuh-event-correlation-redacted.webp](217o-hd009-wazuh-event-correlation-redacted.webp) | Three Rule 60642 matches for agent 001 |
+| [217p-hd009-windows-event-correlation.webp](217p-hd009-windows-event-correlation.webp) | Local Application Event 16384 records with matching timestamps |
+| [217q-hd009-technician-followup.webp](217q-hd009-technician-followup.webp) | Security Analyst follow-up and investigation notes |
+| [217r-hd009-ticket-solved.webp](217r-hd009-ticket-solved.webp) | Technician solution and Solved status |
+| [217s-hd009-requester-accepted.webp](217s-hd009-requester-accepted.webp) | Employee06 acceptance from Self-Service |
+| [217t-hd009-ticket-closed.webp](217t-hd009-ticket-closed.webp) | Closed status, solution and acceptance |
+| [217u-hd009-history-redacted.webp](217u-hd009-history-redacted.webp) | 18 historical audit entries and role-separated transitions |
+
+Personal workstation name and administrative identifiers masked where visible; Windows event capture cropped to relevant records. All screenshots are lab evidence, not operational service metrics.

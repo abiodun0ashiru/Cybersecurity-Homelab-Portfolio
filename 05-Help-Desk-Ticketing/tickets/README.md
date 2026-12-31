@@ -12,7 +12,7 @@
 | HD-006 | Printer not responding | [Step 12 case](step12-technical-incidents-runbook.md#hd-006--printer-not-responding) | [#36](../screenshots/214d-hd006-requester-accepted.webp) — Closed (controlled technical incident) |
 | HD-007 | Application fails to launch | [Step 12 case](step12-technical-incidents-runbook.md#hd-007--application-fails-to-launch) | [#37](../screenshots/215h-hd007-requester-accepted.webp) — Closed (controlled technical incident) |
 | HD-008 | Windows Update failure | [Step 12 case](step12-technical-incidents-runbook.md#hd-008--windows-update-failure) | [#38](../screenshots/216g-hd008-ticket-closed.webp) — Closed (diagnostic case; no persistent fault reproduced) |
-| HD-009 | Wazuh agent disconnected | [Legacy HD-009 case](../case-studies/HD-009-wazuh-agent-disconnected.md) (closure pending) | Not created / unverified |
+| HD-009 | Wazuh agent disconnected | [Step 12 case](step12-technical-incidents-runbook.md#hd-009--wazuh-agent-disconnected) | [#39](../screenshots/217t-hd009-ticket-closed.webp) — Closed (post-reboot telemetry verified) |
 | HD-010 | Untrusted TLS certificate | [Wazuh TLS notes](../../07-Wazuh-SIEM/README.md) (related) | Not created / unverified |
 | HD-011 | New employee onboarding | [Project 1 onboarding](../../03-Active-Directory/troubleshooting/employee-onboarding.md) | [#28](../screenshots/203-hd011-onboarding-closed-redacted.webp) — Closed (retrospective) |
 | HD-012 | Suspicious authentication activity | [AD event correlation](../../03-Active-Directory/README.md) | Not created / unverified |
@@ -82,6 +82,9 @@ The initial attempts (#8–11) did not demonstrate correct classification/automa
 [Technician solution (Solved)](../screenshots/210d-closure-technician-solved.webp) · [Requester acceptance](../screenshots/210f-closure-requester-accepted.webp) · [Role-separated audit](../screenshots/210g-closure-role-separated-audit-redacted.webp). Not an operational technical incident; excluded from performance measures.
 
 
-## Step 12 technical incidents (through 12.6)
+## Step 12 technical incidents (through 12.7)
 
-[Diagnostic walkthrough and evidence](step12-technical-incidents-runbook.md) covers #34–38, separate technician solutions and requester approvals, and later retests. All five are controlled lab cases, excluded from production performance measures. The [Employee05 authentication recovery](step12-technical-incidents-runbook.md#additional-troubleshooting--employee05-authentication-recovery) is unplanned and not part of the 18-case count.
+[Diagnostic walkthrough and evidence](step12-technical-incidents-runbook.md) covers #34–39, separate technician solutions and requester approvals, and later retests. All six are lab cases, excluded from production performance measures. The [Employee05 authentication recovery](step12-technical-incidents-runbook.md#additional-troubleshooting--employee05-authentication-recovery) is unplanned and not part of the 18-case count.
+
+
+The additional Indexer startup timeout is nested within HD-009, not a separate ticket. Fourteen of 18 planned scenarios are documented.

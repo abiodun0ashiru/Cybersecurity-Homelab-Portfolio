@@ -8,7 +8,7 @@
 
 **Remediation:** increased guest RAM from 4 GB to 8 GB and extended systemd startup timeout from 45 to 300 seconds using a persistent drop-in. Startup result subsequently reported success.
 
-**Status:** manager, indexer, and dashboard verified active after a controlled restart. Incident closure remains pending fresh endpoint telemetry and reboot validation.
+**Status:** manager, indexer, and dashboard verified active after a controlled restart. Final December 31 reboot and fresh Windows Application telemetry verification completed; GLPI HD-009 #39 closed after requester acceptance.
 
 ### Investigation evidence
 
@@ -29,3 +29,6 @@
 [Operating system diagnostics and systemd configuration](../../../06-Linux-Administration/troubleshooting/wazuh-startup/README.md)
 
 [Technical remediation](../../../07-Wazuh-SIEM/documentation/05-agent-troubleshooting.md)
+
+
+[Final service desk validation and audit](../../../05-Help-Desk-Ticketing/tickets/step12-technical-incidents-runbook.md#hd-009--wazuh-agent-disconnected) · [Additional Indexer timeout case](../../../06-Linux-Administration/troubleshooting/wazuh-indexer-startup/README.md). The additional fault was remediated by a separate 180 → 300-second systemd drop-in. A failed-login test did not produce Event 4625; routine Application telemetry instead demonstrated recovery. No cyberattack or confirmed root cause of slow startup is claimed.

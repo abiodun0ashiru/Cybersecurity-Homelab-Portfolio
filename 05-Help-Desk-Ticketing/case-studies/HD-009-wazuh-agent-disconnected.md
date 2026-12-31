@@ -1,9 +1,11 @@
 # HD-009 · Wazuh agent disconnected
 
-**Homelab simulation** · Monitoring degraded on one Windows endpoint · Medium priority in this lab.
+**Homelab simulation · GLPI #39 · Closed · December 31, 2026**
 
-The Windows service was running while TCP connections to the manager failed. ICMP reachability and TCP probes helped distinguish host reachability from service availability. Manager diagnostics showed a systemd startup timeout. The documented remediation increased guest memory and applied a persistent startup timeout override. The service subsequently reported success and the lab recorded listening ports and agent activity.
+The prior Windows agent communication fault was traced to a manager startup timeout. During follow-up infrastructure validation, a separate Indexer startup timeout was identified and remediated using a persistent systemd override (180 → 300 seconds). A controlled reboot confirmed all three infrastructure services active, both enrolled endpoints Active, and fresh post-reboot Windows Application Event 16384 visible as Wazuh Rule 60642. The failed-logon test did not yield Event 4625; failed-authentication alerting was therefore not verified by this exercise. The root cause of delayed initialization remains unconfirmed.
 
-**Closure** Keep open until a fresh Windows event reaches Wazuh and service health survives a reboot. The evidence does not establish memory pressure as the sole cause.
+![Post-reboot endpoint and service checks](../screenshots/217j-wazuh-post-reboot-services-redacted.webp)
 
-[Agent diagnostics and service recovery](../../07-Wazuh-SIEM/documentation/05-agent-troubleshooting.md) · [Availability incident](../../08-Threat-Detection-and-Incident-Response/incident-reports/monitoring-service-outage/README.md)
+![Requester-approved closed ticket](../screenshots/217t-hd009-ticket-closed.webp)
+
+[Full incident sequence and audit evidence](../tickets/step12-technical-incidents-runbook.md#hd-009--wazuh-agent-disconnected) · [Original manager troubleshooting](../../07-Wazuh-SIEM/documentation/05-agent-troubleshooting.md) · [Indexer startup case](../../06-Linux-Administration/troubleshooting/wazuh-indexer-startup/README.md)

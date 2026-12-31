@@ -6,7 +6,7 @@ CompTIA Security+ certified IT support candidate with 3+ years of customer-facin
 
 ## Featured evidence
 
-- [GLPI technical incident walkthroughs — Steps 12.1–12.6](05-Help-Desk-Ticketing/tickets/step12-technical-incidents-runbook.md) — four reproduced technical issues plus a Windows Update diagnostic case with no persistent fault reproduced; requester-approved closure, audit evidence and additional Employee05 authentication recovery.
+- [GLPI technical incident walkthroughs — Steps 12.1–12.7](05-Help-Desk-Ticketing/tickets/step12-technical-incidents-runbook.md) — four controlled technical incidents, a Windows Update diagnostic case and HD-009 Wazuh monitoring recovery; requester-approved closure, post-reboot telemetry, and separate troubleshooting evidence.
 - [GLPI historical case register and requester-approved closure test](05-Help-Desk-Ticketing/tickets/historical-incidents-runbook.md) — eight closed retrospective AD cases plus a separate role-separated technician solution and requester acceptance audit.
 - [GLPI asset inventory and ticket-to-asset association](05-Help-Desk-Ticketing/asset-management/asset-inventory-runbook.md) — six manually verified VMware assets, ownership and bidirectional ticket linkage.
 
@@ -19,7 +19,7 @@ CompTIA Security+ certified IT support candidate with 3+ years of customer-facin
 - [Remote Desktop authorization](03-Active-Directory/troubleshooting/remote-support.md) shows an authorization denial followed by a verified support session.
 
 - [Windows VM network recovery](02-Networking-and-Diagnostics/windows-vm-connectivity-troubleshooting/README.md) explains how I restored DHCP, DNS, routing and external TCP connectivity.
-- [Wazuh SIEM](07-Wazuh-SIEM/README.md) documents Windows enrollment, dashboard TLS remediation and manager recovery. Fresh Windows telemetry and reboot validation are pending.
+- [Wazuh SIEM](07-Wazuh-SIEM/README.md) documents Windows enrollment, dashboard TLS remediation and manager recovery. Post-reboot service health and fresh Windows Application telemetry verified; [Indexer startup timeout case](06-Linux-Administration/troubleshooting/wazuh-indexer-startup/README.md).
 - [Windows IT support](01-Windows-IT-Support/README.md) includes the workstation notes and a roadmap for support exercises.
 
 ## Project index
@@ -31,7 +31,7 @@ CompTIA Security+ certified IT support candidate with 3+ years of customer-facin
 | [Networking and Diagnostics](02-Networking-and-Diagnostics/README.md) | VMware DHCP, DNS, routing and TCP recovery | Operational |
 | [Active Directory](03-Active-Directory/README.md) | Windows Server, AD DS, DNS and Group Policy | Complete |
 | [PowerShell Automation](04-PowerShell-Automation/README.md) | Read-only Windows inventory and diagnostics | Planned |
-| [Help Desk Ticketing & ITSM — Project 2](05-Help-Desk-Ticketing/README.md) | GLPI deployment and hardening, 7 groups, 13 fictional accounts, RBAC, 24 categories, 4 SLA tiers, 8 verified deadlines, 3 verified routing tests, controlled manual/automatic escalation, 6 registered assets, bidirectional ticket-to-asset linkage, 8 retrospective cases, a separate requester-approved closure test and 4 controlled technical incidents, 1 Windows Update diagnostic case and separate Employee05 login recovery | In Progress — through Step 12.6 |
+| [Help Desk Ticketing & ITSM — Project 2](05-Help-Desk-Ticketing/README.md) | GLPI deployment and hardening, 7 groups, 13 fictional accounts, RBAC, 24 categories, 4 SLA tiers, 8 verified deadlines, 3 verified routing tests, controlled manual/automatic escalation, 6 registered assets, bidirectional ticket-to-asset linkage, 8 retrospective cases, a separate requester-approved closure test and 4 controlled technical incidents, 1 Windows Update diagnostic case, 1 Wazuh availability case with supplemental Indexer recovery, and separate Employee05 login recovery | In Progress — through Step 12.7 |
 | [Linux Administration](06-Linux-Administration/README.md) | systemd, journal and resource diagnostics | In Progress |
 | [Wazuh SIEM](07-Wazuh-SIEM/README.md) | Windows enrollment, TLS and service recovery | Operational |
 | [Threat Detection and Incident Response](08-Threat-Detection-and-Incident-Response/README.md) | Windows logon auditing and operational incident documentation | In Progress |

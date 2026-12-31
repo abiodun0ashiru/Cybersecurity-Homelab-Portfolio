@@ -10,7 +10,7 @@ Throughout the project, I implemented network segmentation, configured secure da
 
 ## Project Status
 
-**Windows endpoint enrollment verified. Wazuh services recovered after a later outage, with fresh endpoint telemetry and reboot validation pending.**
+**Windows endpoint enrollment verified. Wazuh services recovered after a later outage; reboot persistence and fresh Windows Application telemetry verified in HD-009.**
 
 ## Objectives
 
@@ -119,4 +119,7 @@ This project was conducted in an authorized cybersecurity home lab for education
 
 ## Next validation
 
-Verify services after a reboot, capture fresh Windows telemetry, and then exercise file integrity monitoring, Sysmon collection, a second endpoint and monitoring rules.
+Reboot and fresh Windows Application telemetry validation completed on December 31. Two Windows agents are Active. Continue targeted Security-channel failed-logon testing, file integrity monitoring, Sysmon collection and monitoring rules.
+
+
+[HD-009 service desk case and event correlation](../05-Help-Desk-Ticketing/case-studies/HD-009-wazuh-agent-disconnected.md) · [Additional Indexer startup timeout](../06-Linux-Administration/troubleshooting/wazuh-indexer-startup/README.md).

@@ -1,6 +1,6 @@
 # Project 2 — Help Desk Ticketing & IT Service Management (ITSM)
 
-**Status:** In progress — GLPI01 VM provisioned and Ubuntu Server installed; OS, resources, initial network configuration, SSH and package currency and static host-only IPv4 verified (Steps 1.1–1.8); Step 1.9 network connectivity verified (workstation SSH, DC01/Wazuh reachability and outbound IP/DNS); package refresh retest completed without visible errors; application package candidates checked against GLPI 12 baseline requirements (Step 2.1); Apache installed and local HTTP verified (Step 2.2); PHP 8.5.4, required CLI extensions, Apache integration and local execution verified (Step 2.3); MariaDB 11.8.6 service and local SQL access verified (Step 2.4); MariaDB account and loopback baseline verified (Step 2.5); Apache, PHP and MariaDB post-reboot health verified (Step 2.6); Windows-to-Apache access and MariaDB network isolation verified (Step 2.7); GLPI database provisioning, local account authentication, negative authorization testing and schema/global grant scope verified (Step 3 complete); GLPI 12.0.3 archive integrity and extracted files/ownership verified (Step 4 complete); Apache virtual host, public-only root, configured client allowlist and Windows setup access verified (Step 5 complete); GLPI installation and initial administration verified (Steps 6.1–6.7): Super-Admin dashboard access, four default interactive accounts disabled, deactivated-account rejection, demonstration mode off, and 447 base tables in the glpi schema. Trusted HTTPS, HTTP redirection, offline certificate renewal, rollback and corrected redeployment are verified; UFW hardening and corrected scoped policy are verified; seven groups and 13 fictional accounts are provisioned, selected RBAC tests passed; 24 ITIL categories, four SLA tiers, four active creation rules and eight SLA deadline calculations verified across four controlled retests; three sampled category routes, one manual L1-to-L2 handoff and one accelerated automatic SLA breach escalation are verified; six verified VMware assets are registered with unique inventory numbers, OS names and support groups; ticket #22 is linked bidirectionally to WIN11-AD-LAB; eight prior AD incidents/requests are retrospectively documented and closed; separate ticket #33 verifies technician solution submission and requester approval/closure; Steps 12.1–12.6 documented: four controlled technical incidents (#34–37) and one Windows Update diagnostic case (#38) closed by separate requesters; Employee05 authentication recovery separately documented; remaining scenarios pending.  
+**Status:** In progress — GLPI01 VM provisioned and Ubuntu Server installed; OS, resources, initial network configuration, SSH and package currency and static host-only IPv4 verified (Steps 1.1–1.8); Step 1.9 network connectivity verified (workstation SSH, DC01/Wazuh reachability and outbound IP/DNS); package refresh retest completed without visible errors; application package candidates checked against GLPI 12 baseline requirements (Step 2.1); Apache installed and local HTTP verified (Step 2.2); PHP 8.5.4, required CLI extensions, Apache integration and local execution verified (Step 2.3); MariaDB 11.8.6 service and local SQL access verified (Step 2.4); MariaDB account and loopback baseline verified (Step 2.5); Apache, PHP and MariaDB post-reboot health verified (Step 2.6); Windows-to-Apache access and MariaDB network isolation verified (Step 2.7); GLPI database provisioning, local account authentication, negative authorization testing and schema/global grant scope verified (Step 3 complete); GLPI 12.0.3 archive integrity and extracted files/ownership verified (Step 4 complete); Apache virtual host, public-only root, configured client allowlist and Windows setup access verified (Step 5 complete); GLPI installation and initial administration verified (Steps 6.1–6.7): Super-Admin dashboard access, four default interactive accounts disabled, deactivated-account rejection, demonstration mode off, and 447 base tables in the glpi schema. Trusted HTTPS, HTTP redirection, offline certificate renewal, rollback and corrected redeployment are verified; UFW hardening and corrected scoped policy are verified; seven groups and 13 fictional accounts are provisioned, selected RBAC tests passed; 24 ITIL categories, four SLA tiers, four active creation rules and eight SLA deadline calculations verified across four controlled retests; three sampled category routes, one manual L1-to-L2 handoff and one accelerated automatic SLA breach escalation are verified; six verified VMware assets are registered with unique inventory numbers, OS names and support groups; ticket #22 is linked bidirectionally to WIN11-AD-LAB; eight prior AD incidents/requests are retrospectively documented and closed; separate ticket #33 verifies technician solution submission and requester approval/closure; Steps 12.1–12.7 documented: four controlled technical incidents (#34–37), one Windows Update diagnostic case (#38), and Wazuh monitoring availability case (#39) closed by separate requesters; separate Indexer startup timeout remediated within #39; Employee05 authentication recovery separately documented; remaining scenarios pending.  
 **Environment:** VMware Workstation · Windows Server 2025 / Active Directory · Windows 11 · Linux · Wazuh.  
 **Target roles:** Help Desk Technician · Service Desk Analyst · IT Support Specialist · Technical Support Engineer · Cybersecurity Support Engineer.
 
@@ -12,11 +12,11 @@
 | --- | --- |
 | Existing infrastructure | Active Directory, workstation troubleshooting and Wazuh artifacts already documented elsewhere in this repository |
 | Ticketing platform | GLPI 12.0.3 installed; Super-Admin UI reachable through trusted HTTPS; default interactive accounts disabled |
-| Existing support work | Eight previously verified AD/support exercises linked below, plus the Wazuh monitoring availability case (pending final verification) |
+| Existing support work | Eight previously verified AD/support exercises linked below, plus the Wazuh monitoring availability case (post-reboot and fresh telemetry verified) |
 | New ITSM deliverables | Ticket lifecycle, SLAs, escalation policy, inventory, knowledge base, reports and 18-ticket target |
-| Progress | Steps through 12.6 documented; 13 of 18 planned cases recorded (8 retrospective, 4 controlled technical incidents, 1 diagnostic case), plus separate role-separated closure test and unplanned authentication troubleshooting. |
+| Progress | Steps through 12.7 documented; 14 of 18 planned cases recorded (8 retrospective, 4 controlled technical incidents, 1 diagnostic case, 1 Wazuh availability case), plus separate role-separated closure test and unplanned authentication troubleshooting. |
 
-## Latest milestone — Technical incident execution (through Step 12.6, 2026-12-31)
+## Latest milestone — Technical incident execution (through Step 12.7, 2026-12-31)
 
 [Full technical incident walkthroughs, diagnostics and audit evidence](tickets/step12-technical-incidents-runbook.md).
 
@@ -27,8 +27,9 @@
 | Printer not responding (12.4) | #36 / HD-006 | Stopped spooler diagnosed; original recovery and test PDF verified; supplemental print error captured |
 | Application fails to launch (12.5) | #37 / HD-007 | Invalid shortcut target diagnosed; direct Notepad launch, shortcut repair and text-entry validation verified |
 | Windows Update failure (12.6) | #38 / HD-008 | Controlled interruption; service recovered, scan successful, no persistent fault reproduced; later scan found one available update |
+| Wazuh agent disconnected (12.7) | #39 / HD-009 | Manager and Indexer overrides verified after reboot; two agents Active and fresh Windows Application alert indexed |
 
-All five linked to WIN11-HELPDESK and Closed after requester acceptance. Original December 28 ticket history is distinct from later diagnostic captures; the last December 30 print retest does not include a fresh service recovery capture. No operating SLA performance is claimed.
+All six linked to WIN11-HELPDESK and Closed after requester acceptance. Original December 28 ticket history is distinct from later diagnostic captures; the last December 30 print retest does not include a fresh service recovery capture. No operating SLA performance is claimed.
 
 ![High CPU diagnosis](screenshots/213d-hd005-high-cpu-process.webp)
 *Controlled workload: Task Manager identifies PowerShell as the dominant CPU consumer.*
@@ -41,6 +42,14 @@ All five linked to WIN11-HELPDESK and Closed after requester acceptance. Origina
 
 ![Windows Update verification](screenshots/216f-hd008-update-scan-recovery.webp)
 *Independent scan succeeded (ResultCode 2); one available update detected, no installation verified.*
+
+![Indexer startup timeout recovery](screenshots/217g-indexer-startup-success.webp)
+*Persistent systemd override extends the Indexer startup deadline from 180 to 300 seconds; startup succeeded.*
+
+![Fresh Windows alert correlation](screenshots/217o-hd009-wazuh-event-correlation-redacted.webp)
+*Three Rule 60642 alerts match Windows Application Event 16384 timestamps; one follows the reboot. Failed-authentication test did not generate Event 4625.*
+
+[HD-009 case study](case-studies/HD-009-wazuh-agent-disconnected.md) · [Standalone Indexer troubleshooting case](../06-Linux-Administration/troubleshooting/wazuh-indexer-startup/README.md)
 
 **Bonus troubleshooting:** [Employee05 authentication recovery](tickets/step12-technical-incidents-runbook.md#additional-troubleshooting--employee05-authentication-recovery) — verified account authorization, diagnosed a PHP null password-hash argument from application logs, and verified restored Self-Service login. Exact corrective action not independently confirmed.
 
@@ -207,7 +216,7 @@ These are *existing homelab exercises*, not GLPI ticket records. Some legacy cas
 | [Onboarding](../03-Active-Directory/troubleshooting/employee-onboarding.md) | New user authenticated and tested Finance share access | Source write-up |
 | [Offboarding](../03-Active-Directory/troubleshooting/employee-offboarding.md) | Disabled user, removed access, denied fresh sign-in | Source write-up |
 | [Remote support](../03-Active-Directory/troubleshooting/remote-support.md) | Authorization failure and successful controlled retest | [Denied](../03-Active-Directory/screenshots/rdp-denied.jpg) · [Restored](../03-Active-Directory/screenshots/rdp-restored.jpg) |
-| [Wazuh monitoring availability](case-studies/HD-009-wazuh-agent-disconnected.md) | Manager diagnostics and service recovery; fresh event/reboot checks still pending | Source case study |
+| [Wazuh monitoring availability](case-studies/HD-009-wazuh-agent-disconnected.md) | Manager and Indexer startup recovery; post-reboot checks and fresh Windows Application telemetry verified | Source case study |
 
 See [evidence index](screenshots/README.md) for the actual stored images and their exact provenance; screenshots above are reused via links, not duplicated or presented as GLPI proof.
 
@@ -245,6 +254,6 @@ See [evidence index](screenshots/README.md) for the actual stored images and the
 
 1 GLPI instance · 4+ departments · 2+ technician accounts · 10 employee accounts · 18 GLPI tickets · 15+ **verified** technical resolutions · 10 knowledge articles · 4 SLA levels · 5+ inventoried assets · 2+ security escalation exercises · 1 measured report.
 
-**Next execution gate:** Step 12.7 — continue remaining planned scenarios; confirm the spooler is Running if not already checked. Capture diagnosis, technical/user validation and requester-approved closure; keep controlled cases separate from operating metrics.
+**Next execution gate:** Step 12.8 — continue remaining planned scenarios; confirm the spooler is Running if not already checked. Capture diagnosis, technical/user validation and requester-approved closure; keep controlled cases separate from operating metrics.
 
 Related projects: [Active Directory](../03-Active-Directory/README.md) · [Wazuh SIEM](../07-Wazuh-SIEM/README.md) · [Threat Detection](../08-Threat-Detection-and-Incident-Response/README.md).

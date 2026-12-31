@@ -2,7 +2,7 @@
 
 ## Linux service administration: Wazuh startup recovery
 
-Diagnosed a systemd startup timeout using `systemctl status`, `journalctl`, `free -h`, `nproc` and `df -h`. Increased VMware guest RAM from 4 GB to 8 GB; the service still timed out at 45 seconds. Applied a persistent drop-in using `[Service]` and `TimeoutStartSec=300` rather than editing the vendor unit. Verified effective startup timeout of five minutes, unchanged stop timeout of 45 seconds, and `Result=success`. Memory pressure was a possible contributor, not a proven root cause. Reboot persistence remains pending.
+Diagnosed a systemd startup timeout using `systemctl status`, `journalctl`, `free -h`, `nproc` and `df -h`. Increased VMware guest RAM from 4 GB to 8 GB; the service still timed out at 45 seconds. Applied a persistent drop-in using `[Service]` and `TimeoutStartSec=300` rather than editing the vendor unit. Verified effective startup timeout of five minutes, unchanged stop timeout of 45 seconds, and `Result=success`. Memory pressure was a possible contributor, not a proven root cause. December 31 post-reboot verification confirmed both Manager and Indexer effective five-minute startup deadlines and success.
 
 ### Resource assessment
 
@@ -29,3 +29,6 @@ Diagnosed a systemd startup timeout using `systemctl status`, `journalctl`, `fre
 [Operational incident and recovery evidence](../../../08-Threat-Detection-and-Incident-Response/incident-reports/monitoring-service-outage/README.md)
 
 [Wazuh troubleshooting case study](../../../07-Wazuh-SIEM/documentation/05-agent-troubleshooting.md)
+
+
+[Additional Indexer startup timeout troubleshooting](../wazuh-indexer-startup/README.md) · [Final HD-009 ticket and telemetry validation](../../../05-Help-Desk-Ticketing/tickets/step12-technical-incidents-runbook.md#hd-009--wazuh-agent-disconnected).

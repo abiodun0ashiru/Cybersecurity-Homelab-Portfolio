@@ -295,3 +295,8 @@ The vendor unit specifies `TimeoutSec=45`. A persistent systemd drop-in at `/etc
 - [SIEM agent connection and enrollment logs](../troubleshooting/telemetry-recovery/README.md)
 - [Incident triage and verified service recovery](../../08-Threat-Detection-and-Incident-Response/incident-reports/monitoring-service-outage/README.md)
 - [Host and VM resource diagnostics and the systemd override](../../06-Linux-Administration/troubleshooting/wazuh-startup/README.md)
+
+
+### Final verification — 2026-12-31 (Step 12.7)
+
+The previous pending checks are now verified: following an additional Indexer startup timeout and its persistent 180 → 300-second override, the controlled reboot at 20:13 UTC left Manager, Indexer and Dashboard active, communication ports listening and both enrolled agents Active. Manager and Indexer both reported a five-minute effective start timeout and successful result. Windows Application Event 16384 at 15:41:13 Eastern was matched to Rule 60642 in Threat Hunting after the reboot. The failed-logon test did not generate local 4625 and is not claimed as a successful detection. GLPI #39 was solved by Security Analyst and closed by Employee06. [Full case and timestamped evidence](../../05-Help-Desk-Ticketing/tickets/step12-technical-incidents-runbook.md#hd-009--wazuh-agent-disconnected) · [Indexer-specific troubleshooting](../../06-Linux-Administration/troubleshooting/wazuh-indexer-startup/README.md).

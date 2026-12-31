@@ -1,6 +1,6 @@
-# Step 12 — Technical incident execution (through 12.6)
+# Step 12 — Technical incident execution (through 12.7)
 
-**Checkpoint: 2026-12-31.** Four controlled homelab incidents and one diagnostic case on WIN11-HELPDESK, managed in GLPI via separate fictional employee and technician accounts. Technical execution and ticket lifecycle are documented separately from the eight retrospective AD records and earlier configuration/workflow tests. GLPI history timestamps below are as displayed (timezone not independently verified); later screenshots are supplemental retests, not newly created tickets or backdated audit entries.
+**Checkpoint: 2026-12-31.** Four controlled homelab incidents, one diagnostic case and one prior Wazuh availability incident with fresh recovery verification on WIN11-HELPDESK, managed in GLPI via separate fictional employee and technician accounts. Technical execution and ticket lifecycle are documented separately from the eight retrospective AD records and earlier configuration/workflow tests. GLPI history timestamps below are as displayed (timezone not independently verified); later screenshots are supplemental retests, not newly created tickets or backdated audit entries.
 
 ## Step 12.1 — Baseline queue
 
@@ -13,8 +13,9 @@ The pre-execution queue showed 20 tickets, 11 assigned and nine closed (eight re
 | 12.4 | HD-006 Printer Not Responding | 36 | Employee03 | L1 IT Service Desk / Help Desk Technician | Closed |
 | 12.5 | HD-007 Application Fails to Launch | 37 | Employee04 | L1 IT Service Desk / Help Desk Technician | Closed |
 | 12.6 | HD-008 Windows Update Failure | 38 | Employee05 | L1 IT Service Desk / Help Desk Technician | Closed |
+| 12.7 | HD-009 Wazuh Agent Disconnected | 39 | Employee06 | Security / Security Analyst | Closed |
 
-All five are Medium-priority incidents linked to WIN11-HELPDESK; #34, #36, #37 and #38 show P3 SLA assignment/deadlines. The technical tests were controlled, not production outages.
+All six are Medium-priority incidents linked to WIN11-HELPDESK; #34, #36, #37, #38 and #39 show P3 SLA assignment/deadlines. The technical tests were controlled, not production outages.
 
 ## HD-003 — Network connectivity failure
 
@@ -212,11 +213,89 @@ A local password reset was advised and the subsequent fresh Edge InPrivate sessi
 | [216x3](../screenshots/216x3-employee05-php-authentication-error-redacted.webp) | 2026-12-31 | GLPI PHP log shows null argument to Auth::passwordIsOutdated() in database authentication path. |
 | [216x4](../screenshots/216x4-employee05-successful-login-validation.webp) | 2026-12-31 | Fresh InPrivate session, expanded profile identifies 05 Employee, Self-Service / Root Entity. |
 
+## HD-009 — Wazuh agent disconnected
+
+**Step 12.7 · GLPI #39 · 2026-12-31 · Security > Monitoring and Wazuh**
+
+The reported prior endpoint monitoring interruption was investigated as an availability incident in a controlled homelab, not an attack. WIN11-HELPDESK (agent 001; 192.168.168.129) was associated with ticket #39; Employee06 requested support and Security / Analyst Security handled it. Medium impact, urgency and priority; P3 TTO Jan 1 2027 10:00 and TTR Jan 5 2027 14:00 as displayed.
+
+### Diagnosis and corrective action
+
+- Windows agent service Running/Automatic and TCP probes to manager 192.168.168.10 on 1514/1515 successful during the retest. Historical agent logs show connection refusals and communication timeouts, then successful reconnection at approximately 13:56:59 local time. Prior manager-side failure and remediation (4 to 8 GB guest RAM, startup timeout 45 to 300 seconds) are documented in the [original manager case](../../07-Wazuh-SIEM/documentation/05-agent-troubleshooting.md).
+- A distinct Indexer startup timeout was found during infrastructure validation. Systemd reported Result=timeout with an effective three-minute start timeout. Journal and resource checks showed Java warnings, 7.7 GiB RAM (6.5 GiB available after failure), no swap, 28 GB available on root (46% used) and no matching OOM termination messages in the current boot's kernel journal. Neither memory pressure nor the underlying cause of slow initialization was proven.
+- Applied a persistent systemd drop-in rather than editing the vendor unit: `/etc/systemd/system/wazuh-indexer.service.d/override.conf`, with `[Service]` and `TimeoutStartSec=300`. The vendor unit's 180-second startup limit became an effective five minutes; Result=success, ActiveState=active, SubState=running. See the [standalone Linux Indexer troubleshooting case](../../06-Linux-Administration/troubleshooting/wazuh-indexer-startup/README.md).
+
+![Indexer effective override and successful startup](../screenshots/217g-indexer-startup-success.webp)
+
+### Post-reboot and endpoint validation
+
+Controlled reboot at 20:13 UTC (15:13 Eastern), December 31; uptime showed 18 minutes at 20:31 UTC. Manager, Indexer and Dashboard all active; manager and indexer each report effective five-minute startup deadline and success. TCP 1514/1515 listening; 9200 is loopback-bound. Both Windows agents (001 and DC01/002) Active on CLI and dashboard, zero disconnected. Post-reboot RAM 7.7 GiB total, 5.2 GiB used and 2.3 GiB available; no swap. No evidence of long-term stability beyond this observation.
+
+![Post-reboot health and agent checks](../screenshots/217j-wazuh-post-reboot-services-redacted.webp)
+
+### End-to-end event correlation
+
+Windows logon auditing showed Success and Failure enabled, but the attempted `runas` test returned “Unable to acquire user password”; no local 4625 was found in the queried window and supplied dashboard searches returned no 4625. This does not prove failed-authentication detection nor a Security-channel collection fault.
+
+Instead, compared naturally occurring Windows Application events from Microsoft-Windows-Security-SPP (Event ID **16384**) to Wazuh Rule **60642**, level 3, “Software protection service scheduled successfully.” Search: `agent.id: "001" AND rule.id: "60642"`, last hour. The three timestamps and corresponding description align:
+
+| Windows local event time (Eastern) | Windows record ID | Wazuh alert time (Eastern) |
+| --- | --- | --- |
+| 14:50:35 | 3326 | 14:50:35 |
+| 15:07:11 | 3328 | 15:07:11 |
+| 15:41:13 | 3342 | 15:41:13 |
+
+The 15:41 event occurred after the 15:13 reboot; this verifies fresh endpoint Application event collection, rule processing, indexing and dashboard visibility. Record IDs are from the local log; expanded indexed record IDs were not captured. This is routine software protection telemetry, not a failed-logon alert.
+
+![Three matching alerts in Threat Hunting](../screenshots/217o-hd009-wazuh-event-correlation-redacted.webp)
+![Windows Application event records and matching times](../screenshots/217p-hd009-windows-event-correlation.webp)
+
+### Ticket lifecycle
+
+| GLPI UI time (timezone not independently confirmed) | Actor | Evidence |
+| --- | --- | --- |
+| 20:10:17 | Employee06 | Created incident; Processing (assigned) |
+| 20:11 | Administrator | Assigned Security Analyst; linked WIN11-HELPDESK |
+| 20:51 | Security Analyst | Investigation follow-up |
+| 20:53:42 | Security Analyst | Solution submitted; Solved |
+| 20:55:22 | Employee06 | Accepted solution; Closed |
+
+18 audit entries support role-separated closure. UI elapsed time approximately 43m25s to solution and 45m05s to closure, **not actual outage duration or operating SLA attainment**. Indexer troubleshooting is nested in #39, not a separate ticket or counted incident.
+
+![Requester-approved closed ticket](../screenshots/217t-hd009-ticket-closed.webp)
+![Historical audit showing lifecycle transitions](../screenshots/217u-hd009-history-redacted.webp)
+
+### Evidence register
+
+| Capture | What it verifies |
+| --- | --- |
+| [217a](../screenshots/217a-hd009-agent-connectivity.webp) | Windows agent service and TCP connectivity baseline |
+| [217b](../screenshots/217b-hd009-agent-log-reconnection.webp) | Historical connection errors followed by successful reconnection |
+| [217c](../screenshots/217c-indexer-startup-timeout.webp) | Indexer failed with systemd timeout |
+| [217d](../screenshots/217d-indexer-journal.webp) | Indexer journal diagnostics and Java warnings |
+| [217e](../screenshots/217e-indexer-resource-diagnostics.webp) | Memory, filesystem capacity and current-boot kernel OOM search |
+| [217f](../screenshots/217f-indexer-systemd-override.webp) | Vendor 180-second timeout and persistent 300-second drop-in |
+| [217g](../screenshots/217g-indexer-startup-success.webp) | Effective five-minute startup timeout, success and running state |
+| [217h](../screenshots/217h-wazuh-services-agents-redacted.webp) | All three services, listeners and active agents after recovery |
+| [217i](../screenshots/217i-hd009-intake-redacted.webp) | Ticket #39 classification, asset, assignment and P3 deadlines |
+| [217j](../screenshots/217j-wazuh-post-reboot-services-redacted.webp) | Post-reboot manager/indexer effective timeout, listeners, active agents and RAM |
+| [217k](../screenshots/217k-hd009-windows-agent-audit-redacted.webp) | Windows agent Running/Automatic; logon audit; failed runas password prompt |
+| [217l](../screenshots/217l-wazuh-reboot-verification.webp) | Boot timestamp, uptime and three active services |
+| [217m](../screenshots/217m-hd009-failed-logon-test.webp) | No local Security 4625 events following attempted test |
+| [217n](../screenshots/217n-wazuh-endpoints-redacted.webp) | Dashboard shows two active Windows endpoints and zero disconnected |
+| [217o](../screenshots/217o-hd009-wazuh-event-correlation-redacted.webp) | Three Rule 60642 matches for agent 001 |
+| [217p](../screenshots/217p-hd009-windows-event-correlation.webp) | Local Application Event 16384 records with matching timestamps |
+| [217q](../screenshots/217q-hd009-technician-followup.webp) | Security Analyst follow-up and investigation notes |
+| [217r](../screenshots/217r-hd009-ticket-solved.webp) | Technician solution and Solved status |
+| [217s](../screenshots/217s-hd009-requester-accepted.webp) | Employee06 acceptance from Self-Service |
+| [217t](../screenshots/217t-hd009-ticket-closed.webp) | Closed status, solution and acceptance |
+| [217u](../screenshots/217u-hd009-history-redacted.webp) | 18 historical audit entries and role-separated transitions |
+
 ## Checkpoint outcome and next gate
 
-- Five controlled cases, all requester-approved and Closed; 13 of 18 planned cases now have GLPI records (eight retrospective, four controlled technical incidents, one diagnostic case without persistent fault reproduction). Separate test #33 and unplanned Employee05 authentication recovery are not counted.
+- Six lab cases, all requester-approved and Closed; 14 of 18 planned cases now have GLPI records (eight retrospective, four controlled technical incidents, one diagnostic case without persistent fault reproduction, one Wazuh availability case). The Indexer timeout is nested within #39. Separate test #33 and unplanned Employee05 authentication recovery are not counted.
 - Technical evidence, group/technician assignment, asset links, solutions, requester acceptance and audit trails documented.
 - Captures are dated as supplied; sensitive local identifiers are masked and redundant views omitted. No measured operating SLA compliance, production incident counts or throughput claimed.
-- Confirm current spooler state and proceed to Step 12.7; remaining scenarios, knowledge articles, security escalations and reporting are not complete.
+- Confirm current spooler state and proceed to Step 12.8; remaining scenarios, knowledge articles, security escalations and reporting are not complete.
 
 [Back to project README](../README.md) · [Case register](README.md) · [Screenshot index](../screenshots/README.md) · [Validation register](../validation/project-validation.md)

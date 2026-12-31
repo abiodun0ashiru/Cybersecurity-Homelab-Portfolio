@@ -224,3 +224,8 @@ Add screenshots of:
 - Sysmon process creation events
 
 [Previous: Agent Troubleshooting](05-agent-troubleshooting.md) | [Return to Project Overview](../README.md)
+
+
+## December 31 recovery validation — scope limitation
+
+For HD-009, the attempted failed-logon test did not generate a local Security Event 4625; the dashboard searches also returned no results. This later test did not independently verify failed-logon detection. Instead, naturally occurring Application Event 16384 was correlated with Rule 60642, including a fresh post-reboot alert. This verifies Application telemetry and indexing, not Security-channel failed-authentication coverage. [Detailed incident evidence](../../05-Help-Desk-Ticketing/tickets/step12-technical-incidents-runbook.md#hd-009--wazuh-agent-disconnected).
