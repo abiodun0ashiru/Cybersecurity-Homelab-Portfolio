@@ -1,6 +1,6 @@
-# Step 12 — Technical incident execution (through 12.8)
+# Step 12 — Technical incident execution (through 12.9)
 
-**Checkpoint: 2026-12-31.** Five controlled homelab incidents, one diagnostic case and one prior Wazuh availability incident with fresh recovery verification on WIN11-HELPDESK, managed in GLPI via separate fictional employee and technician accounts. Technical execution and ticket lifecycle are documented separately from the eight retrospective AD records and earlier configuration/workflow tests. GLPI history timestamps below are as displayed (timezone not independently verified); later screenshots are supplemental retests, not newly created tickets or backdated audit entries.
+**Checkpoint: 2027-01-01.** Six controlled homelab incidents, one diagnostic case and one prior Wazuh availability incident with fresh recovery verification on WIN11-HELPDESK, managed in GLPI via separate fictional employee and technician accounts. Technical execution and ticket lifecycle are documented separately from the eight retrospective AD records and earlier configuration/workflow tests. GLPI history timestamps below are as displayed (timezone not independently verified); later screenshots are supplemental retests, not newly created tickets or backdated audit entries.
 
 ## Step 12.1 — Baseline queue
 
@@ -15,8 +15,9 @@ The pre-execution queue showed 20 tickets, 11 assigned and nine closed (eight re
 | 12.6 | HD-008 Windows Update Failure | 38 | Employee05 | L1 IT Service Desk / Help Desk Technician | Closed |
 | 12.7 | HD-009 Wazuh Agent Disconnected | 39 | Employee06 | Security / Security Analyst | Closed |
 | 12.8 | HD-010 Untrusted TLS Certificate | 40 | Employee07 | Security / Security Analyst | Closed |
+| 12.9 | HD-012 Suspicious Authentication Activity | 42 | Employee08 | Security / Security Analyst | Closed |
 
-All seven are Medium-priority incidents linked to WIN11-HELPDESK; #34, #36, #37, #38, #39 and #40 show P3 SLA assignment/deadlines. The technical tests were controlled, not production outages.
+The first seven are Medium-priority incidents linked to WIN11-HELPDESK; #34, #36, #37, #38, #39 and #40 show P3 SLA assignment/deadlines. HD-012 is High priority with P2 deadlines and the same linked workstation. The technical tests were controlled, not production outages.
 
 ## HD-003 — Network connectivity failure
 
@@ -308,11 +309,21 @@ The 15:41 event occurred after the 15:13 reboot; this verifies fresh endpoint Ap
 
 **Supplemental Wazuh kernel soft lockup:** watchdog reported CPU#0 stuck for 22 seconds. Subsequent service/agent check was healthy; cause, lasting remediation and recurrence are not established. [Standalone observation and future diagnostic plan](../../06-Linux-Administration/troubleshooting/wazuh-kernel-soft-lockup/README.md). Not a separate case or evidence of a cause for HD-009/HD-010.
 
+## HD-012 — Suspicious authentication activity
+
+**Step 12.9 · GLPI #42 · 2027-01-01 · Security > Suspicious Authentication**
+
+- Before the test, actual remoted listener failure isolated to stale PID record/PID reuse; manager restart restored agent 001 connection. [Standalone investigation](../../06-Linux-Administration/troubleshooting/wazuh-remoted-stale-pid/README.md).
+- Local Event 4625 record 100511 (13:36:41 EST) matched Wazuh rule 60122 level 5; 4624 record 100515 (13:37:24 EST) matched rule 60118 level 3. Controlled local incorrect password followed by successful authentication; no unauthorized access indicated by reviewed evidence.
+- Health verified, Security Analyst solution and Employee08 acceptance; Closed 19:07:20 GLPI displayed time. [Case study and evidence](../case-studies/HD-012-suspicious-authentication-activity.md).
+
+![Closed GLPI ticket](../screenshots/219n-hd012-closed.webp)
+
 ## Checkpoint outcome and next gate
 
-- Seven lab cases, all requester-approved and Closed; 15 of 18 planned cases now have GLPI records (eight retrospective, five controlled technical incidents, one diagnostic case without persistent fault reproduction, one Wazuh availability case). The Indexer timeout is nested within #39. Separate test #33 and unplanned Employee05 authentication recovery are not counted.
+- Eight lab cases, all requester-approved and Closed; 16 of 18 planned cases now have GLPI records (eight retrospective, six controlled technical incidents, one diagnostic case without persistent fault reproduction, one Wazuh availability case). The Indexer timeout is nested within #39. Separate test #33 and unplanned Employee05 authentication recovery are not counted.
 - Technical evidence, group/technician assignment, asset links, solutions, requester acceptance and audit trails documented.
 - Captures are dated as supplied; sensitive local identifiers are masked and redundant views omitted. No measured operating SLA compliance, production incident counts or throughput claimed.
-- Confirm current spooler state and proceed to Step 12.9 (HD-012 Suspicious Authentication Activity); remaining scenarios, knowledge articles, security escalations and reporting are not complete.
+- Confirm current spooler state and proceed to Step 12.10 (HD-013 Insufficient Disk Space); remaining scenarios, knowledge articles, security escalations and reporting are not complete.
 
 [Back to project README](../README.md) · [Case register](README.md) · [Screenshot index](../screenshots/README.md) · [Validation register](../validation/project-validation.md)

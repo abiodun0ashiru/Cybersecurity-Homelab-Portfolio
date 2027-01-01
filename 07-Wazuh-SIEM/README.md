@@ -10,7 +10,7 @@ Throughout the project, I implemented network segmentation, configured secure da
 
 ## Project Status
 
-**Windows endpoint enrollment verified. Wazuh services recovered after a later outage; reboot persistence and fresh Windows Application telemetry verified in HD-009; trusted client HTTPS restored in HD-010.**
+**Windows endpoint enrollment verified. Wazuh services recovered after a later outage; reboot persistence and fresh Windows Application telemetry verified in HD-009; trusted client HTTPS restored in HD-010; remoted stale PID recovered and matched Windows Security events verified in HD-012.**
 
 ## Objectives
 
@@ -119,7 +119,7 @@ This project was conducted in an authorized cybersecurity home lab for education
 
 ## Next validation
 
-Reboot and fresh Windows Application telemetry validation completed on December 31. Two Windows agents are Active. Continue targeted Security-channel failed-logon testing, file integrity monitoring, Sysmon collection and monitoring rules.
+Reboot and fresh Windows Application telemetry validation completed on December 31. Two Windows agents are Active. Targeted Security-channel failed and successful logons verified January 1. Continue file integrity monitoring, Sysmon collection and monitoring rules.
 
 
 [HD-009 service desk case and event correlation](../05-Help-Desk-Ticketing/case-studies/HD-009-wazuh-agent-disconnected.md) · [Additional Indexer startup timeout](../06-Linux-Administration/troubleshooting/wazuh-indexer-startup/README.md).
@@ -128,3 +128,8 @@ Reboot and fresh Windows Application telemetry validation completed on December 
 ## December 31 TLS trust validation and kernel observation
 
 [HD-010 case study](../05-Help-Desk-Ticketing/case-studies/HD-010-untrusted-tls-certificate.md): existing dashboard certificate verified against authorized lab root and correct IP; public CA transfer hash matched; imported only into affected Windows user's Root store. Trusted browser access and two active agents verified; Windows curl revocation availability limitation documented. [Supplemental kernel watchdog soft lockup](../06-Linux-Administration/troubleshooting/wazuh-kernel-soft-lockup/README.md) recorded separately with later active service/agent snapshot; root cause and permanent remediation unverified.
+
+
+## January 1 remoted recovery and authentication correlation
+
+[Actual stale PID finding](../06-Linux-Administration/troubleshooting/wazuh-remoted-stale-pid/README.md): service status misleading, stale PID 6119 belonged to another process; manager restart restored remoted PID 8392 and TCP 1514. [HD-012](../05-Help-Desk-Ticketing/case-studies/HD-012-suspicious-authentication-activity.md) matched Windows Security Event 4625 record 100511 and Event 4624 record 100515 to Wazuh rules 60122 and 60118. Verified two agents active and fresh telemetry; separate requester-approved GLPI closure. Long-term recurrence and any link to kernel soft lockup unverified.

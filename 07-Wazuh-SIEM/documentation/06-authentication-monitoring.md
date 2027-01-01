@@ -229,3 +229,8 @@ Add screenshots of:
 ## December 31 recovery validation — scope limitation
 
 For HD-009, the attempted failed-logon test did not generate a local Security Event 4625; the dashboard searches also returned no results. This later test did not independently verify failed-logon detection. Instead, naturally occurring Application Event 16384 was correlated with Rule 60642, including a fresh post-reboot alert. This verifies Application telemetry and indexing, not Security-channel failed-authentication coverage. [Detailed incident evidence](../../05-Help-Desk-Ticketing/tickets/step12-technical-incidents-runbook.md#hd-009--wazuh-agent-disconnected).
+
+
+## January 1, 2027 — fresh Security-channel verification (Step 12.9)
+
+The December 31 scope limitation remains historical; a later controlled local failed logon generated Event 4625 record 100511 at 13:36:41 EST, matched by Wazuh agent 001 rule 60122 level 5 and raw manager alert. Successful interactive Event 4624 record 100515 at 13:37:24 EST matched rule 60118 level 3 at 13:37:24.868. Logon type 2, loopback source for the local events; incorrect-password substatus 0xC000006A. No unauthorized access indicated by this controlled test. [Windows and Wazuh evidence, GLPI #42 closure](../../05-Help-Desk-Ticketing/case-studies/HD-012-suspicious-authentication-activity.md).

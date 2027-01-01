@@ -330,7 +330,7 @@ These authentic captures support VM provisioning, OS installation, verified pack
 - Retain the authentic date and state of each exercise; mark later documentation as retrospective.
 
 
-## Step 12 — technical incident evidence (through 12.8)
+## Step 12 — technical incident evidence (through 12.9)
 
 [Case walkthrough](../tickets/step12-technical-incidents-runbook.md). Capture dates reflect original filenames, not necessarily GLPI UI dates. Sensitive identifiers masked; redundant screenshots omitted. Original closures and supplemental retests remain distinct.
 
@@ -442,3 +442,38 @@ Personal workstation name and administrative identifiers masked where visible; W
 | [218u-hd010-history-redacted.webp](218u-hd010-history-redacted.webp) | 18 audit entries showing separated actor transitions |
 
 21 selected captures. Redacted identifiable workstation names, local profile path and personal administrator identifiers; login page omitted as redundant with the authenticated HTTPS dashboard. Private lab IPs and public certificate metadata retained. The kernel stall is unresolved, not a counted incident. [Case study](../case-studies/HD-010-untrusted-tls-certificate.md).
+
+
+## Step 12.9 — HD-012 authentication investigation and supplemental remoted recovery
+
+27 selected captures (January 1, 2027). Duplicate views omitted; identifying values permanently masked; raw manager alert cropped. [HD-012 case](../case-studies/HD-012-suspicious-authentication-activity.md) · [Stale PID case](../../06-Linux-Administration/troubleshooting/wazuh-remoted-stale-pid/README.md).
+
+| Evidence | What it verifies |
+| --- | --- |
+| [219a](219a-hd012-requester-intake.webp) | Employee08 self-service intake |
+| [219b](219b-hd012-classification-redacted.webp) | Ticket classification, assignment, asset and P2 targets |
+| [219c](219c-hd012-audit-policy.webp) | Success/failure auditing; local lockout threshold 10 |
+| [219d](219d-hd012-failed-sign-in-redacted.webp) | Controlled incorrect password prompt |
+| [219e](219e-hd012-windows-4625-redacted.webp) | Local 4625 record 100511 |
+| [219f](219f-hd012-wazuh-4625-redacted.webp) | Wazuh rule 60122 level 5 at 13:36:41.706 |
+| [219g](219g-hd012-manager-raw-alert-redacted.webp) | Manager JSON excerpt, event record 100511 |
+| [219h](219h-hd012-windows-4624-redacted.webp) | Local 4624 record 100515 |
+| [219i](219i-hd012-wazuh-4624-redacted.webp) | Wazuh rule 60118 level 3, records 100515/100514 |
+| [219j](219j-hd012-endpoint-health.webp) | Endpoint WazuhSvc Running and TCP 1514 succeeds |
+| [219k](219k-hd012-server-health-redacted.webp) | Three services and two agents active; PID 8392 listening |
+| [219l](219l-hd012-technician-solved.webp) | Technician follow-up and Solved solution |
+| [219m](219m-hd012-requester-accepted.webp) | Separate requester approval |
+| [219n](219n-hd012-closed.webp) | Closed ticket, timestamps and P2 deadlines |
+| [219o](219o-hd012-history-redacted.webp) | 20 audit entries, lifecycle and actor roles |
+| [219x01](219x01-endpoint-port-failure-redacted.webp) | Windows agent Running; ping succeeds but TCP 1514 fails |
+| [219x02](219x02-manager-listener-agent-disconnected-redacted.webp) | Manager has no TCP 1514 listener; agent 001 disconnected |
+| [219x03](219x03-agent-connection-refused-redacted.webp) | Agent log: refused connections and duplicate-name enrollment retries |
+| [219x04](219x04-agent-config.webp) | Windows agent address and TCP 1514 configuration |
+| [219x05](219x05-misleading-daemon-status.webp) | Status says running; process/listener queries empty |
+| [219x06](219x06-manager-startup-journal.webp) | Startup journal reports remoted already running |
+| [219x07](219x07-manager-remote-config.webp) | Manager secure TCP 1514 configuration |
+| [219x08](219x08-resource-kernel-check.webp) | 7.7 GiB RAM, 2.2 GiB available, no swap; current boot kernel filter empty |
+| [219x09](219x09-stale-pid-mismatch.webp) | Stale PID 6119 belongs to wazuh-execd, remoted process absent |
+| [219x10](219x10-manager-restart-listener.webp) | Manager restart restores process 8392 and TCP 1514 listener |
+| [219x11](219x11-agent-reconnected-redacted.webp) | Endpoint TCP success and agent online; scans complete |
+| [219x12](219x12-pid-record-corrected.webp) | New PID file matches actual process 8392 |

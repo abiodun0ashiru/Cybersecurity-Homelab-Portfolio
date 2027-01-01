@@ -1,6 +1,6 @@
 # Project 2 — Ticket register
 
-**Register status:** Fifteen of 18 planned cases are Closed in GLPI: eight retrospective, five controlled technical incidents, one diagnostic case and one Wazuh availability case; remaining scenarios are planned. Target IDs (HD-xxx) are distinct from GLPI IDs. Separate controlled tests are not operational incidents or SLA evidence.
+**Register status:** Sixteen of 18 planned cases are Closed in GLPI: eight retrospective, six controlled technical incidents, one diagnostic case and one Wazuh availability case; remaining scenarios are planned. Target IDs (HD-xxx) are distinct from GLPI IDs. Separate controlled tests are not operational incidents or SLA evidence.
 
 | Target ID | Planned scenario | Legacy evidence | GLPI status |
 | --- | --- | --- | --- |
@@ -15,7 +15,7 @@
 | HD-009 | Wazuh agent disconnected | [Step 12 case](step12-technical-incidents-runbook.md#hd-009--wazuh-agent-disconnected) | [#39](../screenshots/217t-hd009-ticket-closed.webp) — Closed (post-reboot telemetry verified) |
 | HD-010 | Untrusted TLS certificate | [Case study](../case-studies/HD-010-untrusted-tls-certificate.md) | [#40](../screenshots/218t-hd010-ticket-closed.webp) — Closed (trusted HTTPS restored) |
 | HD-011 | New employee onboarding | [Project 1 onboarding](../../03-Active-Directory/troubleshooting/employee-onboarding.md) | [#28](../screenshots/203-hd011-onboarding-closed-redacted.webp) — Closed (retrospective) |
-| HD-012 | Suspicious authentication activity | [AD event correlation](../../03-Active-Directory/README.md) | Not created / unverified |
+| HD-012 | Suspicious authentication activity | [Case study](../case-studies/HD-012-suspicious-authentication-activity.md) | [#42](../screenshots/219n-hd012-closed.webp) — Closed (controlled authentication investigation) |
 | HD-013 | Insufficient disk space | — | Not created / unverified |
 | HD-014 | Linux service unavailable | — | Not created / unverified |
 | HD-015 | Domain authentication / DC discovery failure | [Documented case](HD-015-domain-discovery.md) | [#29](../screenshots/204-hd015-domain-discovery-closed-redacted.webp) — Closed (retrospective) |
@@ -82,9 +82,11 @@ The initial attempts (#8–11) did not demonstrate correct classification/automa
 [Technician solution (Solved)](../screenshots/210d-closure-technician-solved.webp) · [Requester acceptance](../screenshots/210f-closure-requester-accepted.webp) · [Role-separated audit](../screenshots/210g-closure-role-separated-audit-redacted.webp). Not an operational technical incident; excluded from performance measures.
 
 
-## Step 12 technical incidents (through 12.8)
+## Step 12 technical incidents (through 12.9)
 
-[Diagnostic walkthrough and evidence](step12-technical-incidents-runbook.md) covers #34–40, separate technician solutions and requester approvals, and later retests. All seven are lab cases, excluded from production performance measures. The [Employee05 authentication recovery](step12-technical-incidents-runbook.md#additional-troubleshooting--employee05-authentication-recovery) is unplanned and not part of the 18-case count.
+[Diagnostic walkthrough and evidence](step12-technical-incidents-runbook.md) covers #34–40 and #42, separate technician solutions and requester approvals, and later retests. All eight are lab cases, excluded from production performance measures. The [Employee05 authentication recovery](step12-technical-incidents-runbook.md#additional-troubleshooting--employee05-authentication-recovery) is unplanned and not part of the 18-case count.
 
 
 The additional Indexer startup timeout is nested within HD-009, not a separate ticket. Fifteen of 18 planned scenarios are documented. The [kernel soft lockup](../../06-Linux-Administration/troubleshooting/wazuh-kernel-soft-lockup/README.md) is a supplemental observation, not a separate ticket or verified resolution.
+
+[Stale PID recovery](../../06-Linux-Administration/troubleshooting/wazuh-remoted-stale-pid/README.md) is a supplemental infrastructure finding, not a separate counted ticket.

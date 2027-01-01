@@ -300,3 +300,8 @@ The vendor unit specifies `TimeoutSec=45`. A persistent systemd drop-in at `/etc
 ### Final verification — 2026-12-31 (Step 12.7)
 
 The previous pending checks are now verified: following an additional Indexer startup timeout and its persistent 180 → 300-second override, the controlled reboot at 20:13 UTC left Manager, Indexer and Dashboard active, communication ports listening and both enrolled agents Active. Manager and Indexer both reported a five-minute effective start timeout and successful result. Windows Application Event 16384 at 15:41:13 Eastern was matched to Rule 60642 in Threat Hunting after the reboot. The failed-logon test did not generate local 4625 and is not claimed as a successful detection. GLPI #39 was solved by Security Analyst and closed by Employee06. [Full case and timestamped evidence](../../05-Help-Desk-Ticketing/tickets/step12-technical-incidents-runbook.md#hd-009--wazuh-agent-disconnected) · [Indexer-specific troubleshooting](../../06-Linux-Administration/troubleshooting/wazuh-indexer-startup/README.md).
+
+
+## Incident 04 — Missing remoted TCP listener despite active manager (2027-01-01)
+
+Agent 001 disconnected with TCP 1514 refused. Manager status reported remoted running despite no process or listener; stale PID record 6119 referenced actual wazuh-execd process. Manager restart restored remoted PID 8392, TCP 1514 and existing agent connectivity; fresh Windows Security events verified. [Full Linux troubleshooting case](../../06-Linux-Administration/troubleshooting/wazuh-remoted-stale-pid/README.md) · [HD-012 correlation](../../05-Help-Desk-Ticketing/case-studies/HD-012-suspicious-authentication-activity.md). Origin of stale file and relationship to previous kernel stall not established.
