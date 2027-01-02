@@ -330,7 +330,7 @@ These authentic captures support VM provisioning, OS installation, verified pack
 - Retain the authentic date and state of each exercise; mark later documentation as retrospective.
 
 
-## Step 12 — technical incident evidence (through 12.9)
+## Step 12 — technical incident evidence (through 12.10)
 
 [Case walkthrough](../tickets/step12-technical-incidents-runbook.md). Capture dates reflect original filenames, not necessarily GLPI UI dates. Sensitive identifiers masked; redundant screenshots omitted. Original closures and supplemental retests remain distinct.
 
@@ -477,3 +477,36 @@ Personal workstation name and administrative identifiers masked where visible; W
 | [219x10](219x10-manager-restart-listener.webp) | Manager restart restores process 8392 and TCP 1514 listener |
 | [219x11](219x11-agent-reconnected-redacted.webp) | Endpoint TCP success and agent online; scans complete |
 | [219x12](219x12-pid-record-corrected.webp) | New PID file matches actual process 8392 |
+
+## Step 12.10 — HD-013 disk capacity and VHDX troubleshooting
+
+26 selected captures (January 2, 2027), including four annotated GLPI captures (original ticket body unchanged, corrected storage values shown in a labeled post-capture banner). Identifying values masked/cropped and duplicate views omitted. [Case study](../case-studies/HD-013-insufficient-disk-space.md).
+
+| Capture | Verification |
+| --- | --- |
+| [220a](220a-hd013-baseline.webp) | Pre-test C: healthy, 33.54 GiB free; Print Spooler and WazuhSvc Running (also closes prior spooler retest verification gap). |
+| [220b](220b-hd013-vhdx-creation.webp) | Fixed-size 512 MiB VHDX configuration in Disk Management. |
+| [220c](220c-hd013-drive-letter-assigned.webp) | R: assigned to HD013-TEST, healthy NTFS test volume. |
+| [220d](220d-hd013-test-volume-baseline.webp) | Healthy 494 MiB R: volume, 480.07 MiB free (97.18%). |
+| [220e](220e-hd013-controlled-low-space.webp) | Guarded test fill file creation: 32 MiB free, 93.52% used. |
+| [220f](220f-hd013-explorer-low-space-redacted.webp) | Explorer red capacity bar, 32 MB free; personal sidebar label masked. |
+| [220g](220g-hd013-transfer-failure.webp) | 64 MiB copy fails; an additional 32 MB is needed. |
+| [220h](220h-hd013-requester-intake.webp) | Employee09 self-service incident intake. |
+| [220i](220i-hd013-classification-redacted.webp) | Classification, medium priority, L2 group routing, linked asset and P3 deadlines; named technician mistakenly listed as requester. |
+| [220j](220j-hd013-root-cause.webp) | PowerShell confirms 448.06 MiB fill file, 32 MiB free versus 64 MiB requested, SufficientSpace False. |
+| [220k](220k-hd013-safe-cleanup.webp) | Previewed exact file deletion with WhatIf, removed only disposable test file; 448.06 MiB recovered. |
+| [220l](220l-hd013-copy-success-redacted.webp) | Successful 64 MiB transfer on R:; personal sidebar label masked. |
+| [220m](220m-hd013-sha256-match.webp) | Matching source and destination SHA-256 hashes (HashesMatch True). |
+| [220n](220n-hd013-post-remediation-health.webp) | C: and R: healthy; R: 416.06 MiB free; both services Running and TCP 1514 succeeds. |
+| [220o](220o-hd013-technician-followup-annotated.webp) | Technician investigation follow-up; post-capture numeric correction above original ticket. |
+| [220p](220p-hd013-solution-annotated.webp) | Technician solution, Solved; annotated verified values above original placeholders. |
+| [220q](220q-hd013-requester-approval-annotated.webp) | Employee09 acceptance, with post-capture storage correction. |
+| [220r](220r-hd013-closed-ticket-annotated.webp) | Closed #43, resolution and closure timestamps, P3 deadlines; annotated numeric correction. |
+| [220s](220s-hd013-history-redacted.webp) | 18 audit entries document group assignment, asset link, requester-role discrepancy, solution and Employee09 closure. |
+| [220t](220t-hd013-cleanup-volume-absent.webp) | Cleanup R: absent, C: Healthy with 33.03 GiB free. |
+| [220u](220u-hd013-cleanup-detached.webp) | Explicit final Get-DiskImage Attached False; source VHDX still exists. |
+| [220x01](220x01-hd013-volume-without-letter.webp) | Initial NTFS volume shown without drive letter. |
+| [220x02](220x02-hd013-missing-drive-error.webp) | Get-Volume R fails before R: assignment. |
+| [220x03](220x03-hd013-drive-disappeared.webp) | Later R: disappears; folder creation fails but source transfer file on C: is successfully created. |
+| [220x04](220x04-hd013-vhdx-detached-redacted.webp) | Get-DiskImage Attached False, only system disk present; cropped and serial masked. |
+| [220x05](220x05-hd013-vhdx-remounted.webp) | Mount-DiskImage restores Attached True, online virtual disk and healthy R:; test folder created and Test-Path True. |

@@ -1,6 +1,6 @@
-# Step 12 — Technical incident execution (through 12.9)
+# Step 12 — Technical incident execution (through 12.10)
 
-**Checkpoint: 2027-01-01.** Six controlled homelab incidents, one diagnostic case and one prior Wazuh availability incident with fresh recovery verification on WIN11-HELPDESK, managed in GLPI via separate fictional employee and technician accounts. Technical execution and ticket lifecycle are documented separately from the eight retrospective AD records and earlier configuration/workflow tests. GLPI history timestamps below are as displayed (timezone not independently verified); later screenshots are supplemental retests, not newly created tickets or backdated audit entries.
+**Checkpoint: 2027-01-02.** Seven controlled homelab incidents, one diagnostic case and one prior Wazuh availability incident with fresh recovery verification on WIN11-HELPDESK, managed in GLPI via separate fictional employee and technician accounts. Technical execution and ticket lifecycle are documented separately from the eight retrospective AD records and earlier configuration/workflow tests. GLPI history timestamps below are as displayed (timezone not independently verified); later screenshots are supplemental retests, not newly created tickets or backdated audit entries.
 
 ## Step 12.1 — Baseline queue
 
@@ -16,8 +16,9 @@ The pre-execution queue showed 20 tickets, 11 assigned and nine closed (eight re
 | 12.7 | HD-009 Wazuh Agent Disconnected | 39 | Employee06 | Security / Security Analyst | Closed |
 | 12.8 | HD-010 Untrusted TLS Certificate | 40 | Employee07 | Security / Security Analyst | Closed |
 | 12.9 | HD-012 Suspicious Authentication Activity | 42 | Employee08 | Security / Security Analyst | Closed |
+| 12.10 | HD-013 Insufficient Disk Space | 43 | Employee09 | L2 - Infrastructure / technician performed work; requester-field discrepancy | Closed |
 
-The first seven are Medium-priority incidents linked to WIN11-HELPDESK; #34, #36, #37, #38, #39 and #40 show P3 SLA assignment/deadlines. HD-012 is High priority with P2 deadlines and the same linked workstation. The technical tests were controlled, not production outages.
+The first seven are Medium-priority incidents linked to WIN11-HELPDESK; #34, #36, #37, #38, #39 and #40 show P3 SLA assignment/deadlines. HD-012 is High priority with P2 deadlines and the same linked workstation; HD-013 is Medium with P3 deadlines. The technical tests were controlled, not production outages.
 
 ## HD-003 — Network connectivity failure
 
@@ -86,7 +87,7 @@ The first seven are Medium-priority incidents linked to WIN11-HELPDESK; #34, #36
 - Investigation: `Get-Service Spooler` identifies the stopped Windows Print Spooler during a controlled fault. Dec 30 supplemental reproduction shows Running → Stopped and the Notepad print dialog error `0x800706ba` with Print disabled.
 - Original remediation: `Start-Service Spooler`; `Get-Service Spooler` verified Running, and `Get-Printer | Select-Object Name, PrinterStatus` showed Microsoft Print to PDF Normal. A test document was successfully printed to PDF and opened; this validates the local virtual print path, not physical printer hardware or network printing.
 - GLPI audit (Dec 28): submitted 11:54, linked technician/asset 11:57, follow-up and solution 11:59, Employee03 accepted and Closed 12:01.
-- **Retest cleanup:** Dec 30 captures do not show the service being restarted after the supplemental stopped-spooler test. Confirm the Print Spooler is Running on the VM before moving on; original Dec 28 recovery remains evidenced. No need to reopen the historical ticket solely to capture a later retest.
+- **Retest cleanup:** Dec 30 captures do not show the service being restarted after the supplemental stopped-spooler test. The [January 2 baseline](../screenshots/220a-hd013-baseline.webp) confirms Print Spooler Running after the retest; no new print job was verified. Original Dec 28 recovery remains evidenced. No need to reopen the historical ticket solely to capture a later retest.
 
 ![Notepad printing error](../screenshots/214h-hd006-printing-error.webp)
 
@@ -319,11 +320,24 @@ The 15:41 event occurred after the 15:13 reboot; this verifies fresh endpoint Ap
 
 ![Closed GLPI ticket](../screenshots/219n-hd012-closed.webp)
 
+## HD-013 — Insufficient disk space
+
+**Step 12.10 · GLPI #43 · 2027-01-02 · Files and Permissions > Disk Space**
+
+- Created bounded VHDX test volume, diagnosed missing R: and detached disk image, remounted and verified NTFS and test folder access.
+- Reproduced failure: 32 MiB free versus 64 MiB needed, 93.52% used; identified disposable 448.06 MiB fill file. Previewed exact deletion then recovered 448.06 MiB, leaving 480.06 MiB free.
+- Retried copy and confirmed SHA-256 match, 416.06 MiB free after transfer. Both volumes healthy, Spooler/WazuhSvc Running, TCP 1514 reachable. Final VHDX Attached False.
+- GLPI P3, L2 - Infrastructure group, linked WIN11-HELPDESK; separate technician follow-up/solution and Employee09 approval/closure. Technician mistakenly added as requester; original ticket numeric placeholders remain visible with clearly labeled post-capture correction. No individual assignment or operating SLA claim.
+
+[HD-013 case study and evidence](../case-studies/HD-013-insufficient-disk-space.md).
+
+![Measured cleanup](../screenshots/220k-hd013-safe-cleanup.webp)
+
 ## Checkpoint outcome and next gate
 
-- Eight lab cases, all requester-approved and Closed; 16 of 18 planned cases now have GLPI records (eight retrospective, six controlled technical incidents, one diagnostic case without persistent fault reproduction, one Wazuh availability case). The Indexer timeout is nested within #39. Separate test #33 and unplanned Employee05 authentication recovery are not counted.
-- Technical evidence, group/technician assignment, asset links, solutions, requester acceptance and audit trails documented.
+- Nine lab cases, all requester-approved and Closed; 17 of 18 planned cases now have GLPI records (eight retrospective, seven controlled technical incidents, one diagnostic case without persistent fault reproduction, one Wazuh availability case). The Indexer timeout is nested within #39. Separate test #33 and unplanned Employee05 authentication recovery are not counted.
+- Technical evidence, group routing, technician actions, asset links, solutions, requester acceptance and audit trails documented; #43 individual actor-field discrepancy noted.
 - Captures are dated as supplied; sensitive local identifiers are masked and redundant views omitted. No measured operating SLA compliance, production incident counts or throughput claimed.
-- Confirm current spooler state and proceed to Step 12.10 (HD-013 Insufficient Disk Space); remaining scenarios, knowledge articles, security escalations and reporting are not complete.
+- Proceed to Step 12.11 (HD-014 Linux Service Unavailable); remaining scenario, knowledge articles, security escalations and reporting are not complete.
 
 [Back to project README](../README.md) · [Case register](README.md) · [Screenshot index](../screenshots/README.md) · [Validation register](../validation/project-validation.md)
